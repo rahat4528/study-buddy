@@ -1,0 +1,40 @@
+name: study_buddy
+description: Study Buddy — Exam Support for Muslim Students grounded in the Holy Quran and Sahih Bukhari/Muslim.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^2.6.1
+  go_router: ^14.6.2
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  adhan: ^2.0.0+1
+  flutter_local_notifications: ^18.0.1
+  timezone: ^0.10.0
+  http: ^1.2.2
+  intl: ^0.20.2
+  google_fonts: ^6.2.1
+  share_plus: ^10.1.2
+  audioplayers: ^6.1.0
+  path_provider: ^2.1.5
+  flutter_secure_storage: ^9.2.2
+  url_launcher: ^6.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/seed/
