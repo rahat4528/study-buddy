@@ -1,112 +1,718 @@
 [
   {
-    "slug": "protect-your-sleep-before-exams",
-    "category": "sleep",
-    "title_en": "Protecting Your Sleep During Exam Season",
-    "title_bn": "পরীক্ষার সময় ঘুমের সঠিক যত্ন",
-    "summary_en": "Why 7-8 hours of sleep strengthens memory consolidation better than all-night cramming.",
-    "body_en": "Pulling an all-nighter feels productive in the moment, but your brain moves new concepts from short-term working memory into long-term recall during deep and REM sleep. Aim for a steady sleep window after Isha and consider a brief 20-minute Qaylulah (midday rest) after Dhuhr when schedules allow. Keep screens away 30 minutes before bed and finish the night calmly.",
-    "body_bn": "রাত জেগে পড়া সাময়িকভাবে কার্যকর মনে হলেও গভীর ঘুমের সময়ই মস্তিষ্ক নতুন তথ্য দীর্ঘমেয়াদী স্মৃতিতে সংরক্ষণ করে। ইশার পর নিয়মিত ঘুমানোর চেষ্টা করুন এবং সম্ভব হলে যোহরের পর ২০ মিনিটের বিশ্রাম নিন।",
-    "read_time_minutes": 3,
+    "slug": "active-recall-over-rereading",
+    "category": "study_strategy",
+    "card_type": "Study tip",
+    "title_en": "Use Active Recall Instead of Passive Rereading",
+    "title_bn": "পড়া মুখস্থ না করে নিজে নিজে মনে করার অনুশীলন",
+    "summary_en": "Closing your notes and explaining one concept from memory builds far stronger exam recall.",
+    "body_en": "Close your book after 15 minutes and write or speak the main points from memory. Check what you missed and repeat. Active retrieval strengthens memory faster than highlighting.",
+    "body_bn": "পড়ার পর বই বন্ধ করে মূল পয়েন্টগুলো খাতায় লিখুন বা মনে করার চেষ্টা করুন। এটি শুধু বারবার পড়ার চেয়ে অনেক বেশি কার্যকর।",
+    "read_time_minutes": 2,
+    "tags": [
+      "seeking_knowledge",
+      "hard_work"
+    ],
+    "mood_tags": [
+      "procrastinating",
+      "tired"
+    ],
+    "source_checksum": "2a6cadf8a296627658e263f8aacd128ce539388d327189b461bba28f20109c9d",
+    "status": "published",
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
+  },
+  {
+    "slug": "spaced-repetition-schedule",
+    "category": "study_strategy",
+    "card_type": "Study tip",
+    "title_en": "Space Your Reviews Across 1, 3, and 7 Days",
+    "title_bn": "১, ৩ ও ৭ দিনের ব্যবধানে রিভিশন দিন",
+    "summary_en": "Short spaced reviews lock material into long-term memory without midnight cramming.",
+    "body_en": "Instead of studying one chapter for 5 hours in one night, review it for 30 minutes on Day 1, 15 minutes on Day 3, and 10 minutes on Day 7.",
+    "body_bn": "এক রাতে টানা ৫ ঘণ্টা পড়ার বদলে ১ম, ৩য় ও ৭ম দিনে অল্প সময় করে রিভিশন দিন। এতে মনে থাকে দীর্ঘদিন।",
+    "read_time_minutes": 2,
     "tags": [
       "time_management",
       "hard_work"
     ],
-    "source_checksum": "b83097ec5d5f3eb5494a567aa2e9ea89856122e6cd1fcef0969f8729b26df2f8",
+    "mood_tags": [
+      "overwhelmed",
+      "procrastinating"
+    ],
+    "source_checksum": "5c75e12a0bda58367bdfb6870d5bc03e74e5a835ea3977cad6f25067ee5da952",
     "status": "published",
-    "verified_by": "Study Buddy Editorial Review",
-    "reviewed_at": "2026-12-06T21:22:38.817753+00:00"
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
+  },
+  {
+    "slug": "interleaving-subjects",
+    "category": "study_strategy",
+    "card_type": "Study tip",
+    "title_en": "Mix Problem Types (Interleaving)",
+    "title_bn": "বিভিন্ন ধরনের প্রশ্ন মিশিয়ে অনুশীলন",
+    "summary_en": "Switching between topic styles trains your brain to spot which method fits each exam question.",
+    "body_en": "During practice sets, alternate between two or three problem types rather than doing 20 identical questions in a row. It feels harder during practice and pays off in the exam hall.",
+    "body_bn": "অনুশীলনের সময় একই ধরনের ২০টি অঙ্ক না করে বিভিন্ন অধ্যায়ের প্রশ্ন মিশিয়ে সমাধান করুন।",
+    "read_time_minutes": 2,
+    "tags": [
+      "seeking_knowledge",
+      "hard_work"
+    ],
+    "mood_tags": [
+      "procrastinating",
+      "proud"
+    ],
+    "source_checksum": "0084a91aec5eaa7bc51bdd7a8179039a4ed243d4419005f39015cfb238c149d7",
+    "status": "published",
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
+  },
+  {
+    "slug": "past-paper-practice",
+    "category": "study_strategy",
+    "card_type": "Study tip",
+    "title_en": "Practice Under Gentle Timed Past-Paper Conditions",
+    "title_bn": "বিগত বছরের প্রশ্ন দেখে সময়ের অনুশীলন",
+    "summary_en": "Past papers reduce exam-hall surprise by showing real question phrasing and pacing.",
+    "body_en": "Take one past paper section with a calm timer, mark your gaps kindly without self-criticism, and focus your next block only on those weak spots.",
+    "body_bn": "বিগত পরীক্ষার একটি অংশ সময় ধরে সমাধান করুন এবং কোন জায়গায় ঘাটতি আছে তা নোট করে নিন।",
+    "read_time_minutes": 2,
+    "tags": [
+      "time_management",
+      "hard_work"
+    ],
+    "mood_tags": [
+      "anxious",
+      "discouraged"
+    ],
+    "source_checksum": "5d4ac34e67f7ab014c7910897580d4b5a0535722d75e877f7efad3a4e0d3baaa",
+    "status": "published",
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
+  },
+  {
+    "slug": "protect-sleep-before-exams",
+    "category": "sleep",
+    "card_type": "Wellbeing tip",
+    "title_en": "Protect 7-8 Hours of Sleep Before Exams",
+    "title_bn": "পরীক্ষার আগে ৭-৮ ঘণ্টা ঘুম নিশ্চিত করুন",
+    "summary_en": "Deep sleep consolidates everything you studied; all-nighters reduce recall and raise panic.",
+    "body_en": "Aim for a consistent sleep time after Isha and avoid screens for 30 minutes before bed. A short 20-minute midday Qaylulah rest can refresh your afternoon focus.",
+    "body_bn": "ইশার পর নিয়মিত ঘুমানোর চেষ্টা করুন। গভীর ঘুম মস্তিষ্কে পড়া স্থায়ী করতে সাহায্য করে।",
+    "read_time_minutes": 2,
+    "tags": [
+      "time_management",
+      "seeking_help_and_treatment"
+    ],
+    "mood_tags": [
+      "tired",
+      "anxious"
+    ],
+    "source_checksum": "cee13ea102fbb5d597d7d5790ef64d320486dde8f122d823a3913995dda500ee",
+    "status": "published",
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
   },
   {
     "slug": "fueling-your-brain-nutrition",
     "category": "nutrition",
-    "title_en": "Simple Exam-Day Nutrition & Hydration",
-    "title_bn": "পরীক্ষার দিনে সহজ পুষ্টি ও পানিশূন্যতা রোধ",
-    "summary_en": "Steady energy foods that prevent mid-exam crashes—plus tips for fasting students in Ramadan.",
-    "body_en": "Heavy sugary snacks cause a rapid energy spike followed by brain fog. Choose complex carbohydrates (oats, whole-grain toast, rice with lentils), protein (eggs, yogurt, nuts), dates, and plenty of water. If fasting during Ramadan, prioritize slow-digesting protein and hydration at Suhoor and schedule demanding problem-solving during morning hours.",
-    "body_bn": "অতিরিক্ত চিনিযুক্ত খাবারের বদলে ওটস, ডাল, ডিম, বাদাম, খেজুর ও পর্যাপ্ত পানি বেছে নিন। রমজানে রোজা রাখলে সেহরিতে ধীরে হজম হয় এমন খাবার ও পর্যাপ্ত পানি নিন।",
-    "read_time_minutes": 3,
+    "card_type": "Wellbeing tip",
+    "title_en": "Steady Nutrition & Hydration (Including Ramadan)",
+    "title_bn": "পরীক্ষার সময় সহজ পুষ্টি ও পানি পান",
+    "summary_en": "Complex carbs, protein, dates, and water prevent mid-afternoon brain fog.",
+    "body_en": "Choose oats, lentils, eggs, yogurt, nuts, dates, and water over heavy sugar rushes. In Ramadan, prioritize protein and hydration at Suhoor.",
+    "body_bn": "অতিরিক্ত মিষ্টির বদলে ওটস, ডাল, ডিম, বাদাম, খেজুর ও পর্যাপ্ত পানি বেছে নিন।",
+    "read_time_minutes": 2,
     "tags": [
-      "hard_work",
-      "gratitude"
+      "gratitude",
+      "hard_work"
     ],
-    "source_checksum": "10bda8e5d0521ce21a7fe654ea3604fc7e34a05f877373b09a252f902b5d8712",
+    "mood_tags": [
+      "tired",
+      "grateful"
+    ],
+    "source_checksum": "ff84eeff335df7dfa756e09d111d78984272c5ab8ab5604daec27b745b3d61b7",
     "status": "published",
-    "verified_by": "Study Buddy Editorial Review",
-    "reviewed_at": "2026-12-06T21:22:38.817753+00:00"
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
   },
   {
-    "slug": "movement-and-walking-for-focus",
+    "slug": "movement-and-walking-reset",
     "category": "exercise",
-    "title_en": "Short Walks & Movement to Reset Exam Stress",
-    "title_bn": "মানসিক চাপ কমাতে হাঁটা ও হালকা ব্যায়াম",
-    "summary_en": "How a 15-minute brisk walk between study blocks lowers cortisol and sharpens recall.",
-    "body_en": "Sitting over notes for 6 hours straight lowers focus and raises physical tension. Between two 45-minute study blocks, stand up, stretch your shoulders, make wudu, or take a brisk 15-minute walk outside without your phone. Physical movement clears stress hormones and helps you return to your desk calmer.",
-    "body_bn": "টানা দীর্ঘ সময় বসে থাকলে মনোযোগ কমে যায়। দুটি পড়াশোনার সেশনের মাঝে ১৫ মিনিট হাঁটুন, স্ট্রেচিং করুন বা অযু করে আসুন।",
+    "card_type": "Wellbeing tip",
+    "title_en": "15-Minute Walk Between Heavy Study Blocks",
+    "title_bn": "দুই সেশনের মাঝে ১৫ মিনিট হাঁটা",
+    "summary_en": "Light physical movement lowers stress hormones and restores concentration.",
+    "body_en": "Between two 45-minute sessions, step away from your desk, stretch, make wudu, or walk briskly for 10-15 minutes without scrolling.",
+    "body_bn": "দুটি পড়ার সেশনের মাঝে ১০-১৫ মিনিট হাঁটুন বা হাত-পা প্রসারিত করুন। মন সতেজ হবে।",
     "read_time_minutes": 2,
     "tags": [
       "anxiety_and_worry",
       "hard_work"
     ],
-    "source_checksum": "87d4fd5755a339c1adafbebc15cfa76c902a790d396cb480478bf58b5bc10dc5",
+    "mood_tags": [
+      "tired",
+      "overwhelmed"
+    ],
+    "source_checksum": "5fee2e33af4c1aafdce1bd59e5a8e653e9ffe4af52a2d99a0d005f276e09a2dd",
     "status": "published",
-    "verified_by": "Study Buddy Editorial Review",
-    "reviewed_at": "2026-12-06T21:22:38.817753+00:00"
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
   },
   {
-    "slug": "overcoming-procrastination-bismillah",
+    "slug": "start-with-ten-minutes",
     "category": "procrastination",
-    "title_en": "Overcoming Procrastination One Small Step at a Time",
-    "title_bn": "আলস্য কাটিয়ে ছোট পদক্ষেপে পড়া শুরু করা",
-    "summary_en": "Breaking perfectionism and starting with 10 calm minutes after saying Bismillah.",
-    "body_en": "Procrastination during exam season is usually fear of a huge syllabus, not laziness. Shrink the starting line: pick one tiny sub-topic, say Bismillah, and commit to just 10 minutes on the timer. Momentum follows action, and steady sincere steps are beloved to Allah.",
-    "body_bn": "পরীক্ষার সময় আলস্যের মূল কারণ প্রায়ই বিশাল সিলেবাস নিয়ে ভয়। সিলেবাসকে ছোট অংশে ভাগ করুন, বিসমিল্লাহ বলুন এবং মাত্র ১০ মিনিটের জন্য শুরু করুন।",
-    "read_time_minutes": 3,
+    "card_type": "Study tip",
+    "title_en": "Beat Procrastination With a 10-Minute Start",
+    "title_bn": "মাত্র ১০ মিনিটের ছোট শুরু দিয়ে আলস্য কাটান",
+    "summary_en": "Starting feels hard because the whole syllabus looks huge; shrink the first step.",
+    "body_en": "Pick one tiny page, say Bismillah, and work for just 10 minutes. You are allowed to stop after 10 minutes—usually momentum carries you forward.",
+    "body_bn": "পুরো সিলেবাস না ভেবে শুধু একটি পাতা নিন, বিসমিল্লাহ বলুন এবং ১০ মিনিটের টাইমার দিন।",
+    "read_time_minutes": 2,
     "tags": [
       "hard_work",
       "sincerity"
     ],
-    "source_checksum": "9a7303fc529fe79366d7f5878d2f621e46a09d94a808c0de5ac0fdb2017ed58f",
+    "mood_tags": [
+      "procrastinating",
+      "overwhelmed"
+    ],
+    "source_checksum": "0e5aa98204c382631617e6fd05ed511adede14614cf9c327ebd9f88b14747d35",
     "status": "published",
-    "verified_by": "Study Buddy Editorial Review",
-    "reviewed_at": "2026-12-06T21:22:38.817753+00:00"
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
   },
   {
-    "slug": "avoiding-comparison-with-peers",
+    "slug": "stop-peer-comparison",
     "category": "comparison",
-    "title_en": "Letting Go of Comparing Yourself to Classmates",
-    "title_bn": "সহপাঠীদের সাথে তুলনা করা বন্ধ করার উপায়",
-    "summary_en": "Focusing on your own sincere effort and Allah's unique plan for your path.",
-    "body_en": "Hearing how many chapters someone else finished outside the library easily sparks panic. Everyone learns at a different pace and carries different responsibilities. Focus on your own plan, keep your niyyah sincere, and ask Allah for barakah in your own hours.",
-    "body_bn": "অন্যরা কত অধ্যায় শেষ করেছে তা নিয়ে চিন্তা করলে অহেতুক চাপ বাড়ে। নিজের পরিকল্পনা ও সময়ের বরকতের দিকে মনোযোগ দিন।",
-    "read_time_minutes": 3,
+    "card_type": "Wellbeing tip",
+    "title_en": "Let Go of Comparing Yourself to Classmates",
+    "title_bn": "সহপাঠীদের সাথে অহেতুক তুলনা বন্ধ করুন",
+    "summary_en": "Hearing others boast about study hours only fuels unnecessary panic.",
+    "body_en": "Everyone carries different coursework, energy, and family responsibilities. Focus on your own honest effort and ask Allah for barakah in your own hours.",
+    "body_bn": "অন্যরা কত ঘণ্টা পড়ছে তা নিয়ে অস্থির হবেন না। আপনার নিজের সাধ্যমতো সৎ চেষ্টায় মনোযোগ দিন।",
+    "read_time_minutes": 2,
     "tags": [
       "tawakkul",
-      "sincerity",
-      "gratitude"
+      "sincerity"
     ],
-    "source_checksum": "d3b7aa163852086c4759d0cfee883996c3423d24bfc1e1a2cf3df61128382719",
+    "mood_tags": [
+      "anxious",
+      "discouraged"
+    ],
+    "source_checksum": "5377bfa2fa6035132282f63486f9ec1755d22fa5850d1a84da4ac9657b8c6fff",
     "status": "published",
-    "verified_by": "Study Buddy Editorial Review",
-    "reviewed_at": "2026-12-06T21:22:38.817753+00:00"
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
   },
   {
-    "slug": "handling-a-bad-result-with-tawakkul",
+    "slug": "handling-a-bad-result",
     "category": "bad_result",
-    "title_en": "Handling a Disappointing Result with Faith & Resilience",
-    "title_bn": "খারাপ ফলাফল ধৈর্য ও তাওয়াক্কুলের সাথে সামলানো",
-    "summary_en": "Separating your worth from a single grade and turning setbacks into a structured retry.",
-    "body_en": "A grade measures one exam on one day—it does not measure your worth as a believer or your future. Allow yourself to feel disappointed without despair, make istighfar and dua, review your paper to spot concrete gaps, and rebuild a gentle study plan for the next opportunity.",
-    "body_bn": "একটি পরীক্ষার নম্বর আপনার সম্পূর্ণ জীবন বা মূল্য নির্ধারণ করে না। হতাশ না হয়ে আল্লাহর ওপর ভরসা রাখুন, ভুলগুলো বিশ্লেষণ করুন এবং নতুন পরিকল্পনায় এগিয়ে যান।",
-    "read_time_minutes": 4,
+    "card_type": "Wellbeing tip",
+    "title_en": "Recovering Calmly After a Disappointing Grade",
+    "title_bn": "খারাপ ফলাফল ধৈর্য ও নতুন পরিকল্পনায় সামলানো",
+    "summary_en": "A single exam score never defines your worth, intelligence, or faith.",
+    "body_en": "Allow yourself to feel disappointed without shame. Talk with someone you trust, review what went wrong objectively, and build a gentle recovery plan.",
+    "body_bn": "একটি পরীক্ষার নম্বর আপনার সম্পূর্ণ যোগ্যতা বা ঈমানের মাপকাঠি নয়। শান্ত হয়ে ভুলগুলো দেখুন।",
+    "read_time_minutes": 2,
     "tags": [
       "failure_and_retry",
-      "patience",
+      "patience"
+    ],
+    "mood_tags": [
+      "discouraged",
+      "overwhelmed"
+    ],
+    "source_checksum": "904b3eff1eb9b260e7e6a6fc9af474b534f49ceaa5a5a1cd2e5b483b7d57cf9c",
+    "status": "published",
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
+  },
+  {
+    "slug": "when-and-how-to-ask-for-help",
+    "category": "seeking_help",
+    "card_type": "Wellbeing tip",
+    "title_en": "When and How to Ask for Help (It Is Wise & Encouraged)",
+    "title_bn": "কখন ও কীভাবে সাহায্য চাইবেন — সাহায্য চাওয়া বুদ্ধিমানের কাজ",
+    "summary_en": "Reaching out to a parent, teacher, doctor, or counselor is normal, healthy, and encouraged.",
+    "body_en": "If stress keeps you from sleeping, eating, or functioning for days, please speak to a trusted adult, campus counselor, or doctor. Seeking care is part of taking care of the trust (amanah) of your health.",
+    "body_bn": "টানা কয়েক দিন ঘুম বা মন খুব অস্থির থাকলে মা-বাবা, শিক্ষক, চিকিৎসক বা কাউন্সেলরের সাথে কথা বলুন। চিকিৎসা ও পরামর্শ নেওয়া সুস্থতার অংশ।",
+    "read_time_minutes": 2,
+    "tags": [
+      "seeking_help_and_treatment",
+      "hope_and_ease"
+    ],
+    "mood_tags": [
+      "overwhelmed",
+      "anxious",
+      "discouraged"
+    ],
+    "source_checksum": "32d60e15add7bcadbfba65e7fdf152e70b69aa32d88e3893e6e64d63d7d3cee4",
+    "status": "published",
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
+  },
+  {
+    "slug": "feynman-teach-back",
+    "category": "study_strategy",
+    "card_type": "Study tip",
+    "title_en": "Explain a Topic Simply Out Loud",
+    "title_bn": "কঠিন বিষয় সহজ ভাষায় নিজেকে বুঝিয়ে বলুন",
+    "summary_en": "If you can explain a concept in plain words, you truly understand it.",
+    "body_en": "Pretend you are teaching a younger friend for 3 minutes. Wherever you stumble, reopen your notes and patch that exact gap.",
+    "body_bn": "সহজ ভাষায় ৩ মিনিটে বিষয়টি নিজে নিজে বোঝানোর চেষ্টা করুন; যেখানে আটকে যাবেন সেটিই আবার দেখে নিন।",
+    "read_time_minutes": 2,
+    "tags": [
+      "seeking_knowledge",
+      "hard_work"
+    ],
+    "mood_tags": [
+      "procrastinating"
+    ],
+    "source_checksum": "6f1b344c379ac642a24a946c52fc5f3dbe4c76a23d0ed42aa5ce6e059bd844a5",
+    "status": "published",
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
+  },
+  {
+    "slug": "pomodoro-with-prayer-breaks",
+    "category": "time_management",
+    "card_type": "Study tip",
+    "title_en": "Anchor Study Blocks Around the Five Prayers",
+    "title_bn": "পাঁচ ওয়াক্ত নামাজকে কেন্দ্র করে পড়ার রুটিন",
+    "summary_en": "Natural prayer breaks keep study days structured and give your mind regular pauses.",
+    "body_en": "Plan 1-2 focused blocks between Fajr and Dhuhr, between Asr and Maghrib, and a light review after Isha—leaving prayer windows completely protected.",
+    "body_bn": "ফজর, যোহর, আসর, মাগরিব ও ইশার সময়ের ফাঁকে ফাঁকে পড়ার সেশন সাজিয়ে নিন।",
+    "read_time_minutes": 2,
+    "tags": [
+      "time_management",
       "tawakkul"
     ],
-    "source_checksum": "272f2efeae914c7ece9d87cb450a6fef8bd67f8d820142c435117465dfc6f80f",
+    "mood_tags": [
+      "overwhelmed",
+      "procrastinating"
+    ],
+    "source_checksum": "652a5710b33fd88c3ec302316ac92e1dc69d039ee52cf8ba1e3b34c546f02b16",
     "status": "published",
-    "verified_by": "Study Buddy Editorial Review",
-    "reviewed_at": "2026-12-06T21:22:38.817753+00:00"
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
+  },
+  {
+    "slug": "ramadan-energy-pacing",
+    "category": "time_management",
+    "card_type": "Study tip",
+    "title_en": "Pace Heavy Study After Suhoor and After Taraweeh",
+    "title_bn": "রমজানে সেহরি ও তারাবির পরের সময় কাজে লাগান",
+    "summary_en": "Align demanding problem-solving with your highest hydration and energy windows.",
+    "body_en": "Tackle hard analytical work in the morning after Fajr when your mind is fresh, and save lighter flashcard reviews for late afternoon before Iftar.",
+    "body_bn": "সেহরি ও ফজরের পর কঠিন অধ্যায় পড়ুন এবং ইফতারের আগে হালকা রিভিশন রাখুন।",
+    "read_time_minutes": 2,
+    "tags": [
+      "time_management",
+      "patience"
+    ],
+    "mood_tags": [
+      "tired"
+    ],
+    "source_checksum": "0e09f50a7da5dd1ad64d9d0b8928a724544f05d83e221bb39fa03b6cda00a8ac",
+    "status": "published",
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
+  },
+  {
+    "slug": "pre-exam-worry-dump",
+    "category": "stress",
+    "card_type": "Wellbeing tip",
+    "title_en": "Write a 3-Minute Worry Dump Before Bed",
+    "title_bn": "ঘুমানোর আগে ৩ মিনিটে দুশ্চিন্তা কাগজে লিখে ফেলুন",
+    "summary_en": "Externalizing worries onto paper helps your brain stop looping at midnight.",
+    "body_en": "Write down everything on your mind, circle only what you can act on tomorrow morning, and entrust the rest to Allah before sleeping.",
+    "body_bn": "মনের সব চিন্তা কাগজে লিখে কাল সকালে কী করবেন তা দাগ দিন এবং বাকিটা আল্লাহর ওপর ছেড়ে দিন।",
+    "read_time_minutes": 2,
+    "tags": [
+      "anxiety_and_worry",
+      "tawakkul"
+    ],
+    "mood_tags": [
+      "anxious",
+      "overwhelmed"
+    ],
+    "source_checksum": "b7c10463cf78be81fd92e845d886a591e4f4409a27e5ce4cbb2b5b32343b2051",
+    "status": "published",
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
+  },
+  {
+    "slug": "box-breathing-reset",
+    "category": "stress",
+    "card_type": "Wellbeing tip",
+    "title_en": "Slow Exhale Breathing to Calm Racing Heartbeats",
+    "title_bn": "হৃৎস্পন্দন স্বাভাবিক করতে ধীর শ্বাস-প্রশ্বাস",
+    "summary_en": "Longer exhales signal your nervous system that you are safe.",
+    "body_en": "Inhale gently for 4 seconds, hold softly for 4 seconds, and exhale slowly for 6 seconds. Repeat 4 times before opening your exam paper.",
+    "body_bn": "৪ সেকেন্ড শ্বাস নিন, ৪ সেকেন্ড ধরে রাখুন এবং ৬ সেকেন্ড ধীরে ধীরে শ্বাস ছাড়ুন।",
+    "read_time_minutes": 2,
+    "tags": [
+      "anxiety_and_worry",
+      "hope_and_ease"
+    ],
+    "mood_tags": [
+      "anxious",
+      "overwhelmed"
+    ],
+    "source_checksum": "2b005c4fca864e9a56dbf35fda1f198496bee6aa6b4c27f73e5893a1eb336961",
+    "status": "published",
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
+  },
+  {
+    "slug": "grounding-54321",
+    "category": "stress",
+    "card_type": "Wellbeing tip",
+    "title_en": "5-4-3-2-1 Grounding When Panic Hits",
+    "title_bn": "হঠাৎ অস্থির লাগলে ৫-৪-৩-২-১ গ্রাউন্ডিং",
+    "summary_en": "Brings your attention back from 'what if' panic to the physical room around you.",
+    "body_en": "Notice 5 things you see, 4 things you can touch, 3 sounds you hear, 2 scents, and 1 calm breath.",
+    "body_bn": "চারপাশের ৫টি দেখা জিনিস, ৪টি স্পর্শ, ৩টি শব্দ, ২টি ঘ্রাণ ও ১টি শান্ত শ্বাসে মনোযোগ দিন।",
+    "read_time_minutes": 2,
+    "tags": [
+      "anxiety_and_worry",
+      "patience"
+    ],
+    "mood_tags": [
+      "overwhelmed",
+      "anxious"
+    ],
+    "source_checksum": "08a192202f278a182faa80aaebd7e0370ee9e97ca371c209498d750ab174cd50",
+    "status": "published",
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
+  },
+  {
+    "slug": "tidy-study-corner",
+    "category": "study_strategy",
+    "card_type": "Study tip",
+    "title_en": "Clear Your Desk to Clear Mental Clutter",
+    "title_bn": "পড়ার টেবিল গুছিয়ে মনোযোগ বাড়ান",
+    "summary_en": "A clean surface with only one book and one notebook reduces visual overwhelm.",
+    "body_en": "Put extra textbooks and your phone in another room or bag for just 25 minutes. Single-tasking lowers fatigue.",
+    "body_bn": "টেবিলে কেবল ১টি বই ও খাতা রাখুন; বাড়তি জিনিস সরিয়ে রাখলে মন শান্ত থাকে।",
+    "read_time_minutes": 2,
+    "tags": [
+      "time_management",
+      "hard_work"
+    ],
+    "mood_tags": [
+      "overwhelmed",
+      "procrastinating"
+    ],
+    "source_checksum": "b523406ea2fc012122fa4f639e36cc0ca9a2561f1ed93031c0278e73f9e86ad8",
+    "status": "published",
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
+  },
+  {
+    "slug": "phone-in-another-room",
+    "category": "procrastination",
+    "card_type": "Study tip",
+    "title_en": "Keep Your Phone Out of Arm's Reach During Focus",
+    "title_bn": "ফোকাস সময়ে ফোন দূরে রাখুন",
+    "summary_en": "Even silent notifications split your working memory.",
+    "body_en": "Place your phone across the room or on Do Not Disturb during your Pomodoro block, then check messages guilt-free on your break.",
+    "body_bn": "২৫ মিনিট পড়ার সময় ফোন দূরে রাখুন, বিরতিতে নির্দ্বিধায় দেখে নিন।",
+    "read_time_minutes": 2,
+    "tags": [
+      "hard_work",
+      "time_management"
+    ],
+    "mood_tags": [
+      "procrastinating"
+    ],
+    "source_checksum": "2304cc09a991c434959c7400e74c946abc00b50577193b43ebe93e224d2f10c2",
+    "status": "published",
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
+  },
+  {
+    "slug": "celebrate-small-wins",
+    "category": "motivation",
+    "card_type": "Wellbeing tip",
+    "title_en": "Count Small Honest Wins Without Guilt",
+    "title_bn": "ছোট ছোট অগ্রগতির জন্য আলহামদুলিল্লাহ বলুন",
+    "summary_en": "Finishing 20 pages when exhausted still matters.",
+    "body_en": "End your day by noting one thing you finished and saying Alhamdulillah. Rest days are part of sustainable effort, not failure.",
+    "body_bn": "দিন শেষে যেটুকু শেষ করেছেন তার জন্য আলহামদুলিল্লাহ বলুন; বিশ্রাম নেওয়া ব্যর্থতা নয়।",
+    "read_time_minutes": 2,
+    "tags": [
+      "gratitude",
+      "hope_and_ease"
+    ],
+    "mood_tags": [
+      "grateful",
+      "discouraged"
+    ],
+    "source_checksum": "c40e0a3bba0c3f5212e77d655da765ee44992a862c291d6b9fe149b032768343",
+    "status": "published",
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
+  },
+  {
+    "slug": "ask-instructor-early",
+    "category": "seeking_help",
+    "card_type": "Study tip",
+    "title_en": "Visit Office Hours or Ask a Classmate Early",
+    "title_bn": "কঠিন টপিক নিয়ে আগেই শিক্ষক বা সহপাঠীর সাহায্য নিন",
+    "summary_en": "Asking for clarification saves hours of stuck frustration.",
+    "body_en": "Bring one specific question to your lecturer, TA, or study partner instead of struggling alone for days.",
+    "body_bn": "একা একা আটকে না থেকে শিক্ষক বা সহপাঠীর কাছে নির্দিষ্ট প্রশ্ন নিয়ে সাহায্য চান।",
+    "read_time_minutes": 2,
+    "tags": [
+      "seeking_help_and_treatment",
+      "seeking_knowledge"
+    ],
+    "mood_tags": [
+      "discouraged",
+      "anxious"
+    ],
+    "source_checksum": "0ee83b117df9e492559e605334d5a6369080caea2d7199c4ae19e2ff7af6b720",
+    "status": "published",
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
+  },
+  {
+    "slug": "eye-strain-20-20-20",
+    "category": "health",
+    "card_type": "Wellbeing tip",
+    "title_en": "Use the 20-20-20 Rule for Tired Eyes",
+    "title_bn": "চোখের ক্লান্তি কমাতে ২০-২০-২০ নিয়ম",
+    "summary_en": "Long screen sessions cause headaches and fatigue.",
+    "body_en": "Every 20 minutes, look at something 20 feet away for 20 seconds, blink slowly, and sip water.",
+    "body_bn": "প্রতি ২০ মিনিট পর ২০ ফুট দূরের কোনো কিছুর দিকে ২০ সেকেন্ড তাকিয়ে চোখ বিশ্রাম দিন।",
+    "read_time_minutes": 2,
+    "tags": [
+      "seeking_help_and_treatment",
+      "hard_work"
+    ],
+    "mood_tags": [
+      "tired"
+    ],
+    "source_checksum": "01f949cf951cd219d5470545cadbd254addabba7fe2b90c06db48969cd8baa66",
+    "status": "published",
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
+  },
+  {
+    "slug": "morning-sunlight-and-fajr",
+    "category": "sleep",
+    "card_type": "Wellbeing tip",
+    "title_en": "Get Natural Morning Light After Fajr",
+    "title_bn": "ফজরের পর সকালের প্রাকৃতিক আলো নিন",
+    "summary_en": "Daylight sets your circadian rhythm so you fall asleep easier at night.",
+    "body_en": "Open a window or step outside for 5-10 minutes in the morning to boost alertness naturally.",
+    "body_bn": "সকালে ৫-১০ মিনিট প্রাকৃতিক আলোয় থাকলে রাতে ঘুম ভালো হয় ও মন সতেজ থাকে।",
+    "read_time_minutes": 2,
+    "tags": [
+      "time_management",
+      "gratitude"
+    ],
+    "mood_tags": [
+      "tired",
+      "grateful"
+    ],
+    "source_checksum": "9e6343e0f0b040d4747fd1fd4e83762a423d222909e285c6fa29ee3c3cfa921b",
+    "status": "published",
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
+  },
+  {
+    "slug": "kind-self-talk",
+    "category": "stress",
+    "card_type": "Wellbeing tip",
+    "title_en": "Speak to Yourself as Kindly as to a Close Friend",
+    "title_bn": "নিজের সাথে বন্ধুসুলভ ও সদয় কথা বলুন",
+    "summary_en": "Harsh self-criticism drains energy without improving memory.",
+    "body_en": "When you miss a target, replace 'I am hopeless' with 'Today was heavy; let me pick one small step after a short rest.'",
+    "body_bn": "নিজেকে দোষারোপ না করে বলুন—আজ চাপ বেশি ছিল, একটু বিশ্রাম নিয়ে আবার শুরু করব।",
+    "read_time_minutes": 2,
+    "tags": [
+      "hope_and_ease",
+      "patience"
+    ],
+    "mood_tags": [
+      "discouraged",
+      "overwhelmed"
+    ],
+    "source_checksum": "70eb14a07bb7d46bfedd6b75dc302a60ef9646ad3e7e938a754461d1a3ce9fdb",
+    "status": "published",
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
+  },
+  {
+    "slug": "separate-effort-from-outcome",
+    "category": "motivation",
+    "card_type": "Wellbeing tip",
+    "title_en": "Separate Your Effort from the Final Outcome",
+    "title_bn": "আপনার দায়িত্ব শুধু সৎ চেষ্টা, ফলাফল আল্লাহর হাতে",
+    "summary_en": "Tawakkul means doing honest preparation while leaving results to Allah.",
+    "body_en": "Stress drops when you stop trying to control exam grading and focus purely on today's honest study block.",
+    "body_bn": "রেজাল্টের দুশ্চিন্তা আল্লাহর ওপর রেখে আজকের সৎ প্রচেষ্টায় মনোযোগ দিন।",
+    "read_time_minutes": 2,
+    "tags": [
+      "tawakkul",
+      "sincerity"
+    ],
+    "mood_tags": [
+      "anxious",
+      "proud"
+    ],
+    "source_checksum": "df362e5054ea134a507139252bd6d3277a9ff1462d4db7689a149f509994f251",
+    "status": "published",
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
+  },
+  {
+    "slug": "night-before-exam-routine",
+    "category": "exam_prep",
+    "card_type": "Study tip",
+    "title_en": "Keep the Night Before an Exam Calm and Light",
+    "title_bn": "পরীক্ষার আগের রাত শান্ত ও হালকা রাখুন",
+    "summary_en": "Packing your bag and sleeping on time beats late-night panic cramming.",
+    "body_en": "Stop heavy studying 1 hour before sleep, lay out your student ID and pens, read your night adhkar, and rest.",
+    "body_bn": "ঘুমানোর ১ ঘণ্টা আগে কঠিন পড়া বন্ধ করে প্রয়োজনীয় কাগজ ও কলম গুছিয়ে রাখুন।",
+    "read_time_minutes": 2,
+    "tags": [
+      "time_management",
+      "tawakkul"
+    ],
+    "mood_tags": [
+      "anxious"
+    ],
+    "source_checksum": "4585a430fb76d52de3bf94c296208b8bf8e7d9711c1c6acfa7132d4f9f5f6078",
+    "status": "published",
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
+  },
+  {
+    "slug": "exam-morning-routine",
+    "category": "exam_prep",
+    "card_type": "Wellbeing tip",
+    "title_en": "Start Exam Morning With Water, Prayer, and Calm",
+    "title_bn": "পরীক্ষার সকাল শুরু করুন পানি, নামাজ ও শান্ত মনে",
+    "summary_en": "Arriving unhurried protects your focus for the paper.",
+    "body_en": "Eat a steady breakfast, pray on time, leave early, and avoid last-minute panicked hallway quizzing.",
+    "body_bn": "সময়ের আগেই বের হন, হালকা নাশতা ও নামাজ সেরে শান্ত মনে পরীক্ষা কেন্দ্রে যান।",
+    "read_time_minutes": 2,
+    "tags": [
+      "tawakkul",
+      "patience"
+    ],
+    "mood_tags": [
+      "anxious",
+      "overwhelmed"
+    ],
+    "source_checksum": "709b04620640f002f0542b7dcada8d84ad23eda2e36cc3ed09ff85643902be7b",
+    "status": "published",
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
+  },
+  {
+    "slug": "post-exam-reset",
+    "category": "exam_prep",
+    "card_type": "Wellbeing tip",
+    "title_en": "Close the Paper Mentally Once You Walk Out",
+    "title_bn": "পরীক্ষা শেষ হলে অহেতুক দুশ্চিন্তা বন্ধ করুন",
+    "summary_en": "Replaying every answer drains energy needed for your next exam.",
+    "body_en": "Once submitted, say Alhamdulillah, take a proper meal and nap, and shift gently to your next subject.",
+    "body_bn": "পরীক্ষা শেষ হলে আলহামদুলিল্লাহ বলুন, ভালোমতো খেয়ে বিশ্রাম নিয়ে পরের প্রস্তুতি শুরু করুন।",
+    "read_time_minutes": 2,
+    "tags": [
+      "tawakkul",
+      "failure_and_retry"
+    ],
+    "mood_tags": [
+      "overwhelmed",
+      "discouraged"
+    ],
+    "source_checksum": "9c029ba8497254b482cad7887f27543e93305b77f941b415a986f6f4a3b05615",
+    "status": "published",
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
+  },
+  {
+    "slug": "eid-and-rest-days",
+    "category": "motivation",
+    "card_type": "Wellbeing tip",
+    "title_en": "Honor Rest Days and Eid Joy Without Guilt",
+    "title_bn": "বিশ্রাম ও ঈদের দিনগুলো অপরাধবোধ ছাড়া উপভোগ করুন",
+    "summary_en": "Rest is part of worship and sustainable student life.",
+    "body_en": "Eid days are free by default in Study Buddy so you can celebrate with family and return refreshed.",
+    "body_bn": "বিশ্রাম ও ঈদের দিনগুলো অপরাধবোধ ছাড়াই পরিবারের সাথে আনন্দ করে কাটান।",
+    "read_time_minutes": 2,
+    "tags": [
+      "parents_and_family",
+      "gratitude"
+    ],
+    "mood_tags": [
+      "grateful",
+      "tired"
+    ],
+    "source_checksum": "9f6b4d72951bf6ebb363e34e2f3c19ee34e9198f985799f4fc3ddd9e74b8761f",
+    "status": "published",
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
+  },
+  {
+    "slug": "trusted-adult-check-in",
+    "category": "seeking_help",
+    "card_type": "Wellbeing tip",
+    "title_en": "Keep One Trusted Person on Speed Dial",
+    "title_bn": "একজন বিশ্বস্ত মানুষের সাথে নিয়মিত যোগাযোগ রাখুন",
+    "summary_en": "Sharing heavy feelings early prevents silent burnout.",
+    "body_en": "Save a parent, older sibling, mentor, or counselor in your Trusted Contact slot so support is always one tap away.",
+    "body_bn": "কঠিন সময়ে দ্রুত কথা বলার জন্য একজন বিশ্বস্ত অভিভাবক বা কাউন্সেলরের নম্বর সেভ রাখুন।",
+    "read_time_minutes": 2,
+    "tags": [
+      "seeking_help_and_treatment",
+      "parents_and_family"
+    ],
+    "mood_tags": [
+      "overwhelmed",
+      "anxious"
+    ],
+    "source_checksum": "4fd46024980f5500f19fd79518b9afbc86694dfdf0af4e9f08ef78ad74298002",
+    "status": "published",
+    "verified_by": "PENDING_COUNSELOR_SIGN_OFF",
+    "reviewer_role": "wellbeing_reviewer",
+    "reviewed_at": "2026-12-06T21:42:32.614345+00:00"
   }
 ]

@@ -79,16 +79,20 @@ docker-compose up --build
    flutter run
    ```
 
-## 6. Roadmap and Phases
-- [x] Phase 0 - Foundation: repo, CI, Docker, docs skeleton, content source licensing and import pipeline with validation (reject any item missing a reference), DB schema and migrations.
-- [x] Phase 1 - Core MVP: onboarding, localization and RTL, auth and guest mode, daily ayah/hadith/dua, content library with search, favorites, settings.
-- [x] Phase 2 - Study Planner and Focus: subjects, exams, prayer-aware weekly plan, Pomodoro, session logs, streaks, local notifications, Ramadan mode.
-- [x] Phase 3 - Exam Stress and Emotional Support: mood check-in, breathing and grounding tools, overwhelmed flow, encrypted journal, checklists, advice articles, crisis safety flow with Bengali and English keyword detection and tests.
-- [x] Phase 4 - Motivation and Polish: motivation cards, badges, weekly reflection, share-as-image, audio for duas, animations, empty and error states.
-- [x] Phase 5 - Admin Panel: roles, content CRUD, review workflow, audit log, helpline editor, feature flags, aggregate analytics.
-- [x] Phase 6 - Hardening: unit, widget, integration and end-to-end tests (target 80%+ coverage on backend and core logic), security review (OWASP, rate limiting, input validation, encryption check), accessibility audit, performance profiling, offline and low-network testing.
-- [x] Phase 7 - Release: production deployment, environment config, backups, monitoring, privacy policy and terms, store listing assets and text, signed release build, scholar review checklist, user testing checklist with 10 students.
-- [x] Phase 8 - Post-launch backlog (document only): more languages, widgets, study groups with moderation, parent/teacher view, optional AI retrieval assistant behind the safety rules.
+## 6. Roadmap and Phases (Release 1 & Release 2)
+**RELEASE 1 — Fully Offline**
+- [x] Phase 0 - Foundation. Repo, CI, Docker, docs skeleton, content licensing, import pipeline with validation script and checksums, reviewer pack export (`CSV` + `PDF`), `REVIEW_PLAN`, `CONTENT_STYLE`.
+- [ ] Phase 1 - Core app. Onboarding, age band (`<13`, `13-17`, `18+`), localization (`en`, `bn`) and RTL-ready architecture, bundled starter pack (`60` ayahs, `40` hadiths, `30` duas, `30` tip cards), daily ayah/hadith/dua, library with search and mood/topic filters, favorites, settings.
+- [ ] Phase 2 - Planner and Focus. Subjects, exams, prayer-aware weekly plan (with manual minute offsets + calculated estimate note), spaced revision, Pomodoro, session logs, gentle streaks, local notifications (Android 13+/iOS), Ramadan & Eid-free mode.
+- [ ] Phase 3 - Stress and Emotional Support. Mood check-in, calm tools, overwhelmed flow, local encrypted journal, checklists, advice articles, trusted contact (device-only call/SMS), safety flow with English/Bengali/transliterated Bengali detection, "Need support now?" on Home & Settings, data-driven helplines + generic fallback.
+- [ ] Phase 4 - Polish and Release 1 hardening. Motivation cards, badges, weekly reflection, share-as-image, optional audio (off until licensed), animations, empty/error states, accessibility audit, performance & low-end device checks, data export and delete-all, anonymous feedback.
+
+**RELEASE 2 — Connected**
+- [ ] Phase 5 - Backend, Admin and more languages. FastAPI backend, signed content-pack updates, Next.js admin panel with roles (`admin`, `content_editor`, `scholar_reviewer`, `wellbeing_reviewer`), review workflow, audit log, helpline editor, flags, aggregate analytics; Arabic and Urdu UI with full RTL.
+- [ ] Phase 6 - Opt-in encrypted sync and accounts. Account (`13+` only; `<13` stays local-only), client-side AES-256-GCM encrypted sync (`encrypted_blobs`), account deletion.
+- [ ] Phase 7 - Hardening. OWASP review, rate limiting, input validation, backend coverage `80%+`, end-to-end tests, load and low-network testing.
+- [ ] Phase 8 - Release. Production deployment, secrets and environment config, backups, monitoring, privacy policy and terms, Play Store data safety answers, store listing text and assets, signed release builds, `RELEASE_CHECKLIST.md` (scholar sign-off, counselor sign-off, verified helplines, license confirmations, 10-student user test).
+- [ ] Phase 9 - Backlog (document only). More languages, home-screen widgets, moderated study groups, parent/teacher view, possible retrieval-only assistant under safety rules.
 
 ## 7. Documentation Index
 - [docs/PROGRESS.md](docs/PROGRESS.md) — Phase-by-phase build checkpoint log
