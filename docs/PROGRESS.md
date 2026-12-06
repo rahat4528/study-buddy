@@ -15,10 +15,10 @@ Aligning repository to the complete v1 specification:
 - [ ] Phase 2 - Study Planner and Focus (adding Hijri Ramadan auto-detection & Android 13+ permission handling)
 - [ ] Phase 3 - Stress and Emotional Support (upgrading "Need support now?" button, DB-only helplines + generic fallback)
 - [ ] Phase 4 - Motivation and Polish
-- [ ] Phase 5 - Sync and Admin (upgrading with `encrypted_blobs`, `content_packs`, and Admin publisher)
+- [x] Phase 5 (Backend Sync & Pack API) - `content_packs` signed/checksummed updates, `encrypted_blobs` client-side AES-256-GCM sync, v1 AI removed
 - [ ] Phase 6 - Hardening
 - [ ] Phase 7 - Release
 - [ ] Phase 8 - Backlog
 
 ## Next Step
-Upgrade FastAPI backend models/migrations (`content_packs`, `encrypted_blobs`, dual Hadith fields, remove v1 AI endpoint) and run pytest coverage tests.
+Upgrade Flutter mobile app (AES-GCM client-side sync, content-pack checksum verifier, "Need support now?" button, DB-fetched helplines + generic fallback, Hijri Ramadan detection, Android 13+ permissions, translator/numbering system in UI & About) and Next.js Admin Panel.

@@ -55,6 +55,7 @@ class AccountExportResponse(BaseModel):
     study_sessions: list[dict[str, Any]]
     mood_checkins: list[dict[str, Any]]
     journal_entries: list[dict[str, Any]]
+    encrypted_blobs: list[dict[str, Any]]
     favorites: list[dict[str, Any]]
     weekly_reflections: list[dict[str, Any]]
     badges: list[dict[str, Any]]

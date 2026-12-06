@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import date, datetime
+from typing import Any
 from pydantic import BaseModel, Field
 
 
@@ -26,9 +27,13 @@ class QuranItemOut(BaseModel):
     translation_en: str
     translation_bn: str
     translation_ur: str
+    translator_en: str
+    translator_bn: str
+    translator_ur: str
     source_name: str
     source_license: str
     source_url: str
+    source_checksum: str
     status: str
     verified_by: str | None
     reviewed_at: datetime | None
@@ -43,15 +48,21 @@ class HadithItemOut(BaseModel):
     book_number: int
     book_name: str
     hadith_number: str
+    numbering_system: str
+    sunnah_reference: str
     reference: str
     narrator: str
     arabic_text: str
     translation_en: str
     translation_bn: str
     translation_ur: str
+    translator_en: str
+    translator_bn: str
+    translator_ur: str
     source_name: str
     source_license: str
     source_url: str
+    source_checksum: str
     status: str
     verified_by: str | None
     reviewed_at: datetime | None
@@ -70,9 +81,11 @@ class DuaItemOut(BaseModel):
     translation_en: str
     translation_bn: str
     translation_ur: str
+    translator_en: str
     reference: str
     source_name: str
     source_license: str
+    source_checksum: str
     audio_url: str | None
     status: str
     verified_by: str | None
@@ -92,6 +105,7 @@ class ArticleOut(BaseModel):
     body_en: str
     body_bn: str
     read_time_minutes: int
+    source_checksum: str
     status: str
     verified_by: str | None
     reviewed_at: datetime | None
@@ -125,6 +139,18 @@ class FavoriteOut(BaseModel):
     id: str
     content_type: str
     content_id: str
+    created_at: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class ContentPackOut(BaseModel):
+    id: str
+    version: int
+    sha256_checksum: str
+    hmac_signature: str
+    payload: dict[str, Any]
+    published_by: str
     created_at: datetime
 
     model_config = {"from_attributes": True}

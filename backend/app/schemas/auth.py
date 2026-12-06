@@ -5,10 +5,11 @@ from pydantic import BaseModel, EmailStr, Field
 
 
 class RegisterRequest(BaseModel):
+    """Optional cloud-sync registration. Note: religious self-confirmation is local-only and NEVER sent to server."""
+
     email: EmailStr
     password: str = Field(min_length=8, max_length=128)
     display_name: str = Field(default="Student", min_length=1, max_length=120)
-    self_confirmed_muslim_student: bool = True
     language: str = Field(default="en", pattern="^(en|bn|ar|ur)$")
     education_level: str = Field(default="university", max_length=64)
     country_code: str = Field(default="BD", min_length=2, max_length=8)

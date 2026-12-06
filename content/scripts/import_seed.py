@@ -2,10 +2,10 @@
 """
 Idempotent seed importer for Study Buddy.
 
-1. Runs strict content validation first (rejects any item missing references or authentic metadata).
-2. Imports verified tags, Quran items, Hadith items, Duas, advice articles, helplines,
-   default feature flags (ai_assistant_enabled=False), and default admin/editor/reviewer roles.
-3. Pass --as-draft in production staging so a qualified scholar publishes every item via Admin Panel.
+1. Runs strict content validation (including SHA-256 checksum verification against content/checksums.json).
+2. Imports verified tags, Quran items, Hadith items (Fath al-Bari / Abd al-Baqi + sunnah.com ref),
+   Duas (general labels only), articles, helplines, and default feature flags (audio_duas_enabled=False).
+3. Compiles and signs initial ContentPack v1 so mobile clients can verify updates by checksum.
 """
 
 from __future__ import annotations
@@ -32,6 +32,7 @@ from app.core.database import Base, SessionLocal, engine  # noqa: E402
 from app.core.security import hash_password  # noqa: E402
 from app.models import (  # noqa: E402
     Article,
+    ContentPack,
     ContentTag,
     DuaItem,
     FeatureFlag,
@@ -42,6 +43,7 @@ from app.models import (  # noqa: E402
     Tag,
     User,
 )
+from app.services.content_pack_service import publish_signed_content_pack  # noqa: E402
 
 
 def _parse_dt(val: str | None) -> datetime | None:
@@ -107,9 +109,13 @@ def seed_database(db_session=None, seed_dir: Path = SEED_DIR, as_draft: bool = F
                     translation_en=item["translation_en"],
                     translation_bn=item["translation_bn"],
                     translation_ur=item["translation_ur"],
+                    translator_en=item.get("translator_en", "Saheeh International"),
+                    translator_bn=item.get("translator_bn", "Muhiuddin Khan"),
+                    translator_ur=item.get("translator_ur", "Fateh Muhammad Jalandhry"),
                     source_name=item["source_name"],
                     source_license=item["source_license"],
                     source_url=item.get("source_url", ""),
+                    source_checksum=item.get("source_checksum", ""),
                     status="draft" if as_draft else item["status"],
                     verified_by="" if as_draft else item.get("verified_by", ""),
                     reviewed_at=None if as_draft else _parse_dt(item.get("reviewed_at")),
@@ -132,15 +138,21 @@ def seed_database(db_session=None, seed_dir: Path = SEED_DIR, as_draft: bool = F
                     book_number=int(item["book_number"]),
                     book_name=item["book_name"],
                     hadith_number=str(item["hadith_number"]),
+                    numbering_system=item["numbering_system"],
+                    sunnah_reference=item["sunnah_reference"],
                     narrator=item["narrator"],
                     reference=item["reference"],
                     arabic_text=item["arabic_text"],
                     translation_en=item["translation_en"],
                     translation_bn=item["translation_bn"],
                     translation_ur=item["translation_ur"],
+                    translator_en=item.get("translator_en", ""),
+                    translator_bn=item.get("translator_bn", ""),
+                    translator_ur=item.get("translator_ur", ""),
                     source_name=item["source_name"],
                     source_license=item["source_license"],
                     source_url=item.get("source_url", ""),
+                    source_checksum=item.get("source_checksum", ""),
                     status="draft" if as_draft else item["status"],
                     verified_by=None if as_draft else item.get("verified_by"),
                     reviewed_at=None if as_draft else _parse_dt(item.get("reviewed_at")),
@@ -167,9 +179,11 @@ def seed_database(db_session=None, seed_dir: Path = SEED_DIR, as_draft: bool = F
                     translation_en=item["translation_en"],
                     translation_bn=item["translation_bn"],
                     translation_ur=item["translation_ur"],
+                    translator_en=item.get("translator_en", ""),
                     reference=item["reference"],
                     source_name=item["source_name"],
                     source_license=item["source_license"],
+                    source_checksum=item.get("source_checksum", ""),
                     audio_url=item.get("audio_url"),
                     status="draft" if as_draft else item["status"],
                     verified_by=None if as_draft else item.get("verified_by"),
@@ -193,6 +207,7 @@ def seed_database(db_session=None, seed_dir: Path = SEED_DIR, as_draft: bool = F
                     body_en=item["body_en"],
                     body_bn=item["body_bn"],
                     read_time_minutes=item.get("read_time_minutes", 3),
+                    source_checksum=item.get("source_checksum", ""),
                     status="draft" if as_draft else item["status"],
                     verified_by=None if as_draft else item.get("verified_by"),
                     reviewed_at=None if as_draft else _parse_dt(item.get("reviewed_at")),
@@ -225,11 +240,10 @@ def seed_database(db_session=None, seed_dir: Path = SEED_DIR, as_draft: bool = F
                 )
                 counts["helplines"] += 1
 
-        # 7. Feature Flags (AI assistant strictly OFF by default)
+        # 7. Feature Flags (Rule 8: audio OFF until licensed; Rule 9: AI out of v1)
         default_flags = [
-            ("ai_assistant_enabled", False, "Optional retrieval-only Islamic content helper (OFF by default; never generates scripture)."),
-            ("ramadan_mode_banner", True, "Show optional Ramadan study schedule toggle in Study Planner."),
-            ("audio_duas_enabled", True, "Enable audio playback for verified Quranic duas."),
+            ("ramadan_mode_banner", True, "Show Hijri/manual Ramadan study schedule toggle in Study Planner."),
+            ("audio_duas_enabled", False, "Enable dua audio playback once recitation licenses are confirmed (Rule 8)."),
             ("community_study_groups", False, "Post-launch moderated study groups (disabled for v1)."),
         ]
         for key, enabled, desc in default_flags:
@@ -248,9 +262,11 @@ def seed_database(db_session=None, seed_dir: Path = SEED_DIR, as_draft: bool = F
                 u = User(email=email, password_hash=hash_password(pwd), role=role)
                 db.add(u)
                 db.flush()
-                db.add(Profile(user_id=u.id, display_name=name, wellbeing_disclaimer_accepted=True))
+                db.add(Profile(user_id=u.id, display_name=name, self_confirmed_muslim_student=False, wellbeing_disclaimer_accepted=True))
 
         db.commit()
+        if not as_draft and not db.query(ContentPack).first():
+            publish_signed_content_pack(db, published_by="seed_importer")
         return counts
     finally:
         if own_session:

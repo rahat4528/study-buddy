@@ -15,6 +15,9 @@ class AdminQuranCreate(BaseModel):
     translation_en: str = Field(min_length=1)
     translation_bn: str = Field(min_length=1)
     translation_ur: str = Field(min_length=1)
+    translator_en: str = Field(default="Saheeh International", min_length=1, max_length=160)
+    translator_bn: str = Field(default="Muhiuddin Khan", min_length=1, max_length=160)
+    translator_ur: str = Field(default="Fateh Muhammad Jalandhry", min_length=1, max_length=160)
     source_name: str = Field(min_length=1, max_length=200)
     source_license: str = Field(min_length=1, max_length=200)
     source_url: str = Field(default="", max_length=300)
@@ -26,12 +29,17 @@ class AdminHadithCreate(BaseModel):
     book_number: int = Field(ge=1)
     book_name: str = Field(min_length=1, max_length=200)
     hadith_number: str = Field(min_length=1, max_length=32)
+    numbering_system: str = Field(pattern="^(Fath al-Bari|Muhammad Fu'ad Abd al-Baqi)$")
+    sunnah_reference: str = Field(min_length=3, max_length=160)
     reference: str = Field(min_length=3, max_length=160)
     narrator: str = Field(min_length=1, max_length=200)
     arabic_text: str = Field(min_length=1)
     translation_en: str = Field(min_length=1)
     translation_bn: str = Field(min_length=1)
     translation_ur: str = Field(min_length=1)
+    translator_en: str = Field(default="", max_length=160)
+    translator_bn: str = Field(default="", max_length=160)
+    translator_ur: str = Field(default="", max_length=160)
     source_name: str = Field(min_length=1, max_length=200)
     source_license: str = Field(min_length=1, max_length=200)
     source_url: str = Field(default="", max_length=300)
@@ -39,7 +47,9 @@ class AdminHadithCreate(BaseModel):
 
 
 class AdminDuaCreate(BaseModel):
-    category: str = Field(pattern="^(before_study|increase_knowledge|ease_difficulty|exam_hall|anxiety|after_results)$")
+    category: str = Field(
+        pattern="^(before_beginning_work|for_increase_in_knowledge|for_ease_in_difficulty|for_anxiety_and_worry|for_reliance_on_allah)$"
+    )
     title_en: str = Field(min_length=1, max_length=200)
     title_bn: str = Field(min_length=1, max_length=200)
     arabic_text: str = Field(min_length=1)
@@ -47,6 +57,7 @@ class AdminDuaCreate(BaseModel):
     translation_en: str = Field(min_length=1)
     translation_bn: str = Field(min_length=1)
     translation_ur: str = Field(min_length=1)
+    translator_en: str = Field(default="", max_length=160)
     reference: str = Field(min_length=3, max_length=160)
     source_name: str = Field(min_length=1, max_length=200)
     source_license: str = Field(min_length=1, max_length=200)

@@ -14,6 +14,7 @@
 | `GET` | `/api/v1/account/export` | Export My Data | Bearer JWT |
 | `GET` | `/api/v1/admin/analytics` | Get Aggregate Analytics | Bearer JWT |
 | `GET` | `/api/v1/admin/audit-logs` | List Audit Logs | Bearer JWT |
+| `POST` | `/api/v1/admin/content-packs/publish` | Admin Publish Content Pack | Bearer JWT |
 | `POST` | `/api/v1/admin/content/article` | Create Article Draft | Bearer JWT |
 | `POST` | `/api/v1/admin/content/dua` | Create Dua Draft | Bearer JWT |
 | `POST` | `/api/v1/admin/content/hadith` | Create Hadith Draft | Bearer JWT |
@@ -27,7 +28,6 @@
 | `POST` | `/api/v1/admin/helplines` | Admin Create Helpline | Bearer JWT |
 | `PATCH` | `/api/v1/admin/helplines/{helpline_id}` | Admin Update Helpline | Bearer JWT |
 | `DELETE` | `/api/v1/admin/helplines/{helpline_id}` | Admin Delete Helpline | Bearer JWT |
-| `POST` | `/api/v1/assistant/retrieve` | Retrieve Islamic Guidance | Bearer JWT |
 | `POST` | `/api/v1/auth/login` | Login | Public / Optional |
 | `POST` | `/api/v1/auth/logout` | Logout | Bearer JWT |
 | `GET` | `/api/v1/auth/me` | Get Me | Bearer JWT |
@@ -40,6 +40,7 @@
 | `POST` | `/api/v1/content/favorites` | Add Favorite | Bearer JWT |
 | `DELETE` | `/api/v1/content/favorites/{content_type}/{content_id}` | Remove Favorite | Bearer JWT |
 | `GET` | `/api/v1/content/library` | Get Library | Public / Optional |
+| `GET` | `/api/v1/content/pack/latest` | Get Latest Content Pack | Public / Optional |
 | `GET` | `/api/v1/focus/motivation` | Get Daily Motivation | Bearer JWT |
 | `GET` | `/api/v1/focus/reflections` | List Reflections | Bearer JWT |
 | `POST` | `/api/v1/focus/reflections` | Create Reflection | Bearer JWT |
@@ -63,6 +64,9 @@
 | `POST` | `/api/v1/planner/topics/{topic_id}/spaced-revision` | Advance Spaced Revision | Bearer JWT |
 | `GET` | `/api/v1/profile` | Get Profile | Bearer JWT |
 | `PATCH` | `/api/v1/profile` | Update Profile | Bearer JWT |
+| `GET` | `/api/v1/sync/blobs` | List Encrypted Blobs | Bearer JWT |
+| `PUT` | `/api/v1/sync/blobs/{blob_key}` | Upsert Encrypted Blob | Bearer JWT |
+| `DELETE` | `/api/v1/sync/blobs/{blob_key}` | Delete Encrypted Blob | Bearer JWT |
 | `GET` | `/api/v1/wellbeing/helplines` | List Helplines | Public / Optional |
 | `GET` | `/api/v1/wellbeing/journal` | List Journal Entries | Bearer JWT |
 | `POST` | `/api/v1/wellbeing/journal` | Create Journal Entry | Bearer JWT |

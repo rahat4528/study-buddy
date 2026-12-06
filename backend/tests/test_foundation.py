@@ -21,7 +21,7 @@ from app.core.database import Base, get_db  # noqa: E402
 from app.core.encryption import decrypt_text, encrypt_text  # noqa: E402
 from app.core.security import create_access_token, decode_token, hash_password, verify_password  # noqa: E402
 from app.main import app  # noqa: E402
-from app.models import FeatureFlag, HadithItem, Helpline, QuranItem, Tag  # noqa: E402
+from app.models import ContentPack, EncryptedBlob, FeatureFlag, HadithItem, Helpline, QuranItem, Tag  # noqa: E402
 
 
 @pytest.fixture()
@@ -70,14 +70,18 @@ def test_validator_rejects_non_bukhari_muslim_hadith():
         "book_number": 1,
         "book_name": "Book 1",
         "hadith_number": "1",
+        "numbering_system": "Fath al-Bari",
+        "sunnah_reference": "sunnah.com/other:1",
         "narrator": "Narrator",
         "reference": "Unverified 1",
         "arabic_text": "إنما الأعمال بالنيات",
         "translation_en": "Actions are by intentions.",
         "translation_bn": "কাজ নিয়তের উপর নির্ভরশীল।",
         "translation_ur": "اعمال کا دارومدار نیتوں پر ہے۔",
+        "translator_en": "Translator",
         "source_name": "Test",
         "source_license": "MIT",
+        "source_checksum": "abc",
         "status": "published",
         "verified_by": "Scholar",
         "reviewed_at": "2026-12-06T00:00:00+00:00",
@@ -100,6 +104,8 @@ def test_schema_creates_all_required_tables(test_db):
         "plan_items",
         "mood_checkins",
         "journal_entries",
+        "encrypted_blobs",
+        "content_packs",
         "quran_items",
         "hadith_items",
         "dua_items",
@@ -115,7 +121,7 @@ def test_schema_creates_all_required_tables(test_db):
     assert required.issubset(tables)
 
 
-def test_seed_import_idempotent_and_flags_ai_off(test_db):
+def test_seed_import_idempotent_and_flags_audio_off(test_db):
     db, _ = test_db
     counts_first = seed_database(db_session=db)
     assert counts_first["quran"] >= 20
@@ -128,14 +134,20 @@ def test_seed_import_idempotent_and_flags_ai_off(test_db):
     counts_second = seed_database(db_session=db)
     assert all(v == 0 for v in counts_second.values())
 
-    # AI assistant flag MUST be OFF by default
-    ai_flag = db.query(FeatureFlag).filter_by(key="ai_assistant_enabled").first()
-    assert ai_flag is not None
-    assert ai_flag.enabled is False
+    # Rule 8: Audio flag MUST be OFF until recitation licenses are confirmed
+    audio_flag = db.query(FeatureFlag).filter_by(key="audio_duas_enabled").first()
+    assert audio_flag is not None
+    assert audio_flag.enabled is False
 
-    # Only Bukhari and Muslim in hadith_items
-    collections = {h.collection for h in db.query(HadithItem).all()}
-    assert collections.issubset({"Sahih al-Bukhari", "Sahih Muslim"})
+    # Signed content pack v1 created
+    pack = db.query(ContentPack).filter_by(is_active=True).first()
+    assert pack is not None and pack.version == 1
+
+    # Only Bukhari and Muslim in hadith_items with explicit numbering system
+    for h in db.query(HadithItem).all():
+        assert h.collection in {"Sahih al-Bukhari", "Sahih Muslim"}
+        assert h.numbering_system in {"Fath al-Bari", "Muhammad Fu'ad Abd al-Baqi"}
+        assert h.sunnah_reference.startswith("sunnah.com/")
     assert db.query(QuranItem).count() >= 20
     assert db.query(Tag).count() >= 11
     assert db.query(Helpline).filter_by(country_code="BD").count() >= 2

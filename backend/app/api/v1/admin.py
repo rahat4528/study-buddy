@@ -32,9 +32,10 @@ from app.schemas.admin import (
     HelplineCreate,
     ReviewTransitionRequest,
 )
-from app.schemas.content import ArticleOut, DuaItemOut, HadithItemOut, QuranItemOut
+from app.schemas.content import ArticleOut, ContentPackOut, DuaItemOut, HadithItemOut, QuranItemOut
 from app.schemas.wellbeing import HelplineOut
 from app.services.audit_service import record_audit, record_content_review
+from app.services.content_pack_service import publish_signed_content_pack
 from app.services.content_service import serialize_article, serialize_dua, serialize_hadith, serialize_quran
 
 router = APIRouter(prefix="/admin", tags=["Admin Panel (RBAC)"])
@@ -296,6 +297,24 @@ def update_feature_flag(
     db.commit()
     db.refresh(flag)
     return FeatureFlagOut.model_validate(flag)
+
+
+@router.post("/content-packs/publish", response_model=ContentPackOut, status_code=status.HTTP_201_CREATED)
+def admin_publish_content_pack(
+    staff: User = Depends(require_roles("admin", "reviewer")),
+    db: Session = Depends(get_db),
+):
+    pack = publish_signed_content_pack(db, published_by=staff.email)
+    record_audit(
+        db,
+        staff,
+        "publish_content_pack",
+        "content_pack",
+        pack.id,
+        {"version": pack.version, "sha256_checksum": pack.sha256_checksum},
+    )
+    db.commit()
+    return ContentPackOut.model_validate(pack)
 
 
 @router.get("/audit-logs", response_model=list[AuditLogOut])

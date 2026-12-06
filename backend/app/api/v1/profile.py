@@ -8,6 +8,7 @@ from app.api.deps import get_current_user
 from app.core.database import get_db
 from app.core.encryption import decrypt_journal_text
 from app.models import (
+    EncryptedBlob,
     Exam,
     Favorite,
     JournalEntry,
@@ -70,6 +71,7 @@ def export_my_data(user: User = Depends(get_current_user), db: Session = Depends
     sessions = db.query(StudySession).filter_by(user_id=user.id).all()
     moods = db.query(MoodCheckin).filter_by(user_id=user.id).all()
     journals = db.query(JournalEntry).filter_by(user_id=user.id).all()
+    blobs = db.query(EncryptedBlob).filter_by(user_id=user.id).all()
     favorites = db.query(Favorite).filter_by(user_id=user.id).all()
     reflections = db.query(WeeklyReflection).filter_by(user_id=user.id).all()
     badges = db.query(UserBadge).filter_by(user_id=user.id).all()
@@ -93,6 +95,17 @@ def export_my_data(user: User = Depends(get_current_user), db: Session = Depends
                 "created_at": j.created_at.isoformat(),
             }
             for j in journals
+        ],
+        encrypted_blobs=[
+            {
+                "id": b.id,
+                "blob_key": b.blob_key,
+                "alg": b.alg,
+                "nonce_b64": b.nonce_b64,
+                "ciphertext_b64": b.ciphertext_b64,
+                "updated_at": b.updated_at.isoformat(),
+            }
+            for b in blobs
         ],
         favorites=[{"id": f.id, "content_type": f.content_type, "content_id": f.content_id} for f in favorites],
         weekly_reflections=[{"id": r.id, "week_start": r.week_start.isoformat(), "wins": r.wins, "challenges": r.challenges, "gratitude_note": r.gratitude_note, "next_week_niyyah": r.next_week_niyyah} for r in reflections],

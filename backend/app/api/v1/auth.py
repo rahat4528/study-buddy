@@ -34,11 +34,6 @@ def _issue_token_pair(db: Session, user: User) -> TokenResponse:
 
 @router.post("/register", response_model=TokenResponse, status_code=status.HTTP_201_CREATED)
 def register(payload: RegisterRequest, db: Session = Depends(get_db)):
-    if not payload.self_confirmed_muslim_student:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Self-confirmation is required during onboarding.",
-        )
     email = payload.email.lower().strip()
     if db.query(User).filter(User.email == email).first():
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="An account with this email already exists")
@@ -50,7 +45,7 @@ def register(payload: RegisterRequest, db: Session = Depends(get_db)):
     profile = Profile(
         user_id=user.id,
         display_name=payload.display_name.strip(),
-        self_confirmed_muslim_student=True,
+        self_confirmed_muslim_student=False,  # Local-only; never sent to or verified by server
         language=payload.language,
         translation_lang="en" if payload.language == "ar" else payload.language,
         education_level=payload.education_level,

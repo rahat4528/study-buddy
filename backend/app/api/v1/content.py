@@ -5,9 +5,10 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user, get_optional_user
 from app.core.database import get_db
-from app.models import Article, DuaItem, Favorite, HadithItem, QuranItem, Tag, User
+from app.models import Article, ContentPack, DuaItem, Favorite, HadithItem, QuranItem, Tag, User
 from app.schemas.content import (
     ArticleOut,
+    ContentPackOut,
     DailyContentResponse,
     DuaItemOut,
     FavoriteCreateRequest,
@@ -78,6 +79,14 @@ def get_articles(
     if category:
         q = q.filter(Article.category == category)
     return [serialize_article(db, a) for a in q.all()]
+
+
+@router.get("/pack/latest", response_model=ContentPackOut)
+def get_latest_content_pack(db: Session = Depends(get_db)):
+    pack = db.query(ContentPack).filter_by(is_active=True).order_by(ContentPack.version.desc()).first()
+    if not pack:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="No published content pack available yet")
+    return ContentPackOut.model_validate(pack)
 
 
 @router.get("/favorites", response_model=list[FavoriteOut])

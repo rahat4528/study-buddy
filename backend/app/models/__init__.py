@@ -46,6 +46,7 @@ class User(Base):
     study_sessions: Mapped[list["StudySession"]] = relationship(back_populates="user", cascade="all, delete-orphan")
     mood_checkins: Mapped[list["MoodCheckin"]] = relationship(back_populates="user", cascade="all, delete-orphan")
     journal_entries: Mapped[list["JournalEntry"]] = relationship(back_populates="user", cascade="all, delete-orphan")
+    encrypted_blobs: Mapped[list["EncryptedBlob"]] = relationship(back_populates="user", cascade="all, delete-orphan")
     favorites: Mapped[list["Favorite"]] = relationship(back_populates="user", cascade="all, delete-orphan")
     daily_history: Mapped[list["DailyContentHistory"]] = relationship(back_populates="user", cascade="all, delete-orphan")
     reflections: Mapped[list["WeeklyReflection"]] = relationship(back_populates="user", cascade="all, delete-orphan")
@@ -231,9 +232,13 @@ class QuranItem(Base):
     translation_en: Mapped[str] = mapped_column(Text, nullable=False)
     translation_bn: Mapped[str] = mapped_column(Text, nullable=False)
     translation_ur: Mapped[str] = mapped_column(Text, nullable=False)
+    translator_en: Mapped[str] = mapped_column(String(160), default="Saheeh International", nullable=False)
+    translator_bn: Mapped[str] = mapped_column(String(160), default="Muhiuddin Khan", nullable=False)
+    translator_ur: Mapped[str] = mapped_column(String(160), default="Fateh Muhammad Jalandhry", nullable=False)
     source_name: Mapped[str] = mapped_column(String(200), nullable=False)
     source_license: Mapped[str] = mapped_column(String(200), nullable=False)
     source_url: Mapped[str] = mapped_column(String(300), default="", nullable=False)
+    source_checksum: Mapped[str] = mapped_column(String(128), default="", nullable=False)
     status: Mapped[str] = mapped_column(String(24), default="draft", nullable=False, index=True)
     verified_by: Mapped[str | None] = mapped_column(String(200), nullable=True)
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
@@ -252,15 +257,21 @@ class HadithItem(Base):
     book_number: Mapped[int] = mapped_column(Integer, nullable=False)
     book_name: Mapped[str] = mapped_column(String(200), nullable=False)
     hadith_number: Mapped[str] = mapped_column(String(32), nullable=False)
+    numbering_system: Mapped[str] = mapped_column(String(120), default="Fath al-Bari", nullable=False)
+    sunnah_reference: Mapped[str] = mapped_column(String(160), default="", nullable=False)
     reference: Mapped[str] = mapped_column(String(160), nullable=False, index=True)
     narrator: Mapped[str] = mapped_column(String(200), nullable=False)
     arabic_text: Mapped[str] = mapped_column(Text, nullable=False)
     translation_en: Mapped[str] = mapped_column(Text, nullable=False)
     translation_bn: Mapped[str] = mapped_column(Text, nullable=False)
     translation_ur: Mapped[str] = mapped_column(Text, nullable=False)
+    translator_en: Mapped[str] = mapped_column(String(160), default="", nullable=False)
+    translator_bn: Mapped[str] = mapped_column(String(160), default="", nullable=False)
+    translator_ur: Mapped[str] = mapped_column(String(160), default="", nullable=False)
     source_name: Mapped[str] = mapped_column(String(200), nullable=False)
     source_license: Mapped[str] = mapped_column(String(200), nullable=False)
     source_url: Mapped[str] = mapped_column(String(300), default="", nullable=False)
+    source_checksum: Mapped[str] = mapped_column(String(128), default="", nullable=False)
     status: Mapped[str] = mapped_column(String(24), default="draft", nullable=False, index=True)
     verified_by: Mapped[str | None] = mapped_column(String(200), nullable=True)
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
@@ -280,9 +291,11 @@ class DuaItem(Base):
     translation_en: Mapped[str] = mapped_column(Text, nullable=False)
     translation_bn: Mapped[str] = mapped_column(Text, nullable=False)
     translation_ur: Mapped[str] = mapped_column(Text, nullable=False)
+    translator_en: Mapped[str] = mapped_column(String(160), default="", nullable=False)
     reference: Mapped[str] = mapped_column(String(160), nullable=False, index=True)
     source_name: Mapped[str] = mapped_column(String(200), nullable=False)
     source_license: Mapped[str] = mapped_column(String(200), nullable=False)
+    source_checksum: Mapped[str] = mapped_column(String(128), default="", nullable=False)
     audio_url: Mapped[str | None] = mapped_column(String(300), nullable=True)
     status: Mapped[str] = mapped_column(String(24), default="draft", nullable=False, index=True)
     verified_by: Mapped[str | None] = mapped_column(String(200), nullable=True)
@@ -302,6 +315,7 @@ class Article(Base):
     body_en: Mapped[str] = mapped_column(Text, nullable=False)
     body_bn: Mapped[str] = mapped_column(Text, nullable=False)
     read_time_minutes: Mapped[int] = mapped_column(Integer, default=3, nullable=False)
+    source_checksum: Mapped[str] = mapped_column(String(128), default="", nullable=False)
     status: Mapped[str] = mapped_column(String(24), default="draft", nullable=False, index=True)
     verified_by: Mapped[str | None] = mapped_column(String(200), nullable=True)
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
@@ -427,3 +441,37 @@ class AuditLog(Base):
     target_id: Mapped[str] = mapped_column(String(64), nullable=False)
     details: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, index=True, nullable=False)
+
+
+class ContentPack(Base):
+    """Signed, versioned offline content bundle delivered to mobile clients."""
+
+    __tablename__ = "content_packs"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    version: Mapped[int] = mapped_column(Integer, unique=True, nullable=False)
+    sha256_checksum: Mapped[str] = mapped_column(String(128), nullable=False)
+    hmac_signature: Mapped[str] = mapped_column(String(128), nullable=False)
+    payload: Mapped[dict] = mapped_column(JSON, nullable=False)
+    published_by: Mapped[str] = mapped_column(String(255), nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, nullable=False)
+
+
+class EncryptedBlob(Base):
+    """Opaque client-side AES-256-GCM encrypted sync blob (server never sees plaintext)."""
+
+    __tablename__ = "encrypted_blobs"
+    __table_args__ = (UniqueConstraint("user_id", "blob_key", name="uq_user_blob_key"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    user_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
+    blob_key: Mapped[str] = mapped_column(String(64), nullable=False)
+    alg: Mapped[str] = mapped_column(String(32), default="AES-256-GCM", nullable=False)
+    nonce_b64: Mapped[str] = mapped_column(String(128), nullable=False)
+    salt_b64: Mapped[str] = mapped_column(String(128), default="", nullable=False)
+    ciphertext_b64: Mapped[str] = mapped_column(Text, nullable=False)
+    client_version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, onupdate=_utcnow, nullable=False)
+
+    user: Mapped["User"] = relationship(back_populates="encrypted_blobs")

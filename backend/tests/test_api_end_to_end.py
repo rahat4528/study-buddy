@@ -1,10 +1,16 @@
 from __future__ import annotations
 
+import base64
+import hashlib
+import hmac
+import json
+import os
 import sys
 from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
@@ -15,9 +21,10 @@ sys.path.insert(0, str(ROOT_DIR / "content" / "scripts"))
 
 from import_seed import seed_database  # noqa: E402
 
+from app.core.config import get_settings  # noqa: E402
 from app.core.database import Base, get_db  # noqa: E402
 from app.main import app  # noqa: E402
-from app.models import JournalEntry, MoodCheckin, QuranItem  # noqa: E402
+from app.models import EncryptedBlob, JournalEntry, MoodCheckin, QuranItem  # noqa: E402
 
 
 @pytest.fixture()
@@ -49,7 +56,6 @@ def _register_student(client: TestClient, email: str = "student1@uni.edu", passw
             "email": email,
             "password": password,
             "display_name": "Amina",
-            "self_confirmed_muslim_student": True,
             "language": "en",
             "education_level": "university",
             "country_code": "BD",
@@ -144,11 +150,20 @@ def test_content_library_daily_rotation_and_draft_isolation(client_and_db):
     favs = client.get("/api/v1/content/favorites", headers=headers)
     assert len(favs.json()) == 1
 
-    # Duas & Articles
-    duas = client.get("/api/v1/content/duas?category=exam_hall")
+    # Duas & Articles (Rule 3: accurate general Dua labels)
+    duas = client.get("/api/v1/content/duas?category=for_increase_in_knowledge")
     assert duas.status_code == 200 and len(duas.json()) >= 1
     arts = client.get("/api/v1/content/articles")
     assert arts.status_code == 200 and len(arts.json()) >= 6
+
+    # Signed, versioned content pack checksum + HMAC verification
+    pack_resp = client.get("/api/v1/content/pack/latest")
+    assert pack_resp.status_code == 200
+    pack = pack_resp.json()
+    canonical = json.dumps(pack["payload"], sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    assert hashlib.sha256(canonical).hexdigest() == pack["sha256_checksum"]
+    expected_sig = hmac.new(get_settings().jwt_secret_key.encode("utf-8"), canonical, hashlib.sha256).hexdigest()
+    assert hmac.compare_digest(expected_sig, pack["hmac_signature"])
 
 
 def _compute_end_time(start_time: str, duration_minutes: int) -> str:
@@ -299,7 +314,54 @@ def test_data_export_and_account_deletion_end_to_end(client_and_db):
     assert me_after.status_code == 401
 
 
-def test_admin_rbac_workflow_helplines_flags_and_assistant(client_and_db):
+def test_client_side_aes_gcm_sync_server_never_sees_plaintext(client_and_db):
+    """Rule 7 proof: Journal & mood data are encrypted client-side with AES-256-GCM before upload."""
+    client, db = client_and_db
+    reg = _register_student(client, email="sync_privacy@uni.edu")
+    headers = {"Authorization": f"Bearer {reg['access_token']}"}
+    user_id = reg["user"]["id"]
+
+    # Client derives AES-256-GCM key from device secret + optional passphrase
+    key = hashlib.pbkdf2_hmac("sha256", b"student-passphrase", b"device-salt-16b!", 100_000, dklen=32)
+    aesgcm = AESGCM(key)
+    nonce = os.urandom(12)
+    secret_journal = "SUPER_SECRET_PROSE: Struggling with thesis anxiety before finals"
+    secret_mood = "MOOD_SECRET: Felt overwhelmed at 3am"
+    plaintext_payload = json.dumps({"journal": secret_journal, "mood": secret_mood}).encode("utf-8")
+    ciphertext = aesgcm.encrypt(nonce, plaintext_payload, None)
+
+    up = client.put(
+        "/api/v1/sync/blobs/journal_and_mood",
+        headers=headers,
+        json={
+            "alg": "AES-256-GCM",
+            "nonce_b64": base64.b64encode(nonce).decode("ascii"),
+            "salt_b64": base64.b64encode(b"device-salt-16b!").decode("ascii"),
+            "ciphertext_b64": base64.b64encode(ciphertext).decode("ascii"),
+            "client_version": 1,
+        },
+    )
+    assert up.status_code == 200
+
+    # Inspect raw database row: ZERO plaintext on server
+    raw_blob = db.query(EncryptedBlob).filter_by(user_id=user_id, blob_key="journal_and_mood").first()
+    assert raw_blob is not None
+    assert "SUPER_SECRET_PROSE" not in raw_blob.ciphertext_b64
+    assert "MOOD_SECRET" not in raw_blob.ciphertext_b64
+    assert db.query(JournalEntry).filter_by(user_id=user_id).count() == 0
+    assert db.query(MoodCheckin).filter_by(user_id=user_id).count() == 0
+
+    # Client fetches opaque blob and decrypts locally
+    fetched = client.get("/api/v1/sync/blobs", headers=headers).json()[0]
+    decrypted = aesgcm.decrypt(
+        base64.b64decode(fetched["nonce_b64"]),
+        base64.b64decode(fetched["ciphertext_b64"]),
+        None,
+    )
+    assert json.loads(decrypted.decode("utf-8"))["journal"] == secret_journal
+
+
+def test_admin_rbac_workflow_helplines_flags_and_no_v1_ai(client_and_db):
     client, _ = client_and_db
     student = _register_student(client, email="s@uni.edu")
     student_headers = {"Authorization": f"Bearer {student['access_token']}"}
@@ -310,8 +372,8 @@ def test_admin_rbac_workflow_helplines_flags_and_assistant(client_and_db):
     # Student blocked from admin
     assert client.get("/api/v1/admin/analytics", headers=student_headers).status_code == 403
 
-    # AI Assistant OFF by default
-    assert client.post("/api/v1/assistant/retrieve", json={"message": "I am stressed about finals"}).status_code == 403
+    # Rule 9: AI Chat is strictly OUT of v1
+    assert client.post("/api/v1/assistant/retrieve", json={"message": "I am stressed"}).status_code == 404
 
     # Editor creates draft article -> Reviewer moves draft -> reviewed -> published
     art = client.post(
@@ -352,17 +414,10 @@ def test_admin_rbac_workflow_helplines_flags_and_assistant(client_and_db):
     )
     assert rev2.status_code == 200
 
-    # Admin enables assistant flag temporarily -> fatwa refusal & language-matched Islamic reply
-    toggle = client.patch("/api/v1/admin/feature-flags/ai_assistant_enabled", headers=admin_headers, json={"enabled": True})
-    assert toggle.status_code == 200
-    fatwa = client.post("/api/v1/assistant/retrieve", json={"message": "Is it haram to listen to music while studying?"})
-    assert fatwa.status_code == 200
-    assert "qualified scholar" in fatwa.json()["reply"]
-
-    ans_en = client.post("/api/v1/assistant/retrieve", json={"message": "I failed my midterm and feel lazy"})
-    assert ans_en.status_code == 200
-    assert ans_en.json()["language"] == "en"
-    assert len(ans_en.json()["quran_items"]) >= 1
+    # Admin publishes new signed content pack version 2
+    pack_pub = client.post("/api/v1/admin/content-packs/publish", headers=admin_headers)
+    assert pack_pub.status_code == 201
+    assert pack_pub.json()["version"] == 2
 
     # Aggregate analytics & audit logs
     analytics = client.get("/api/v1/admin/analytics", headers=admin_headers)
