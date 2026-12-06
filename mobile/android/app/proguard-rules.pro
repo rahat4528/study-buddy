@@ -1,0 +1,2 @@
+-keep class io.flutter.** { *; }
+-dontwarn com.google.errorprone.annotations.**

@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: study-buddy-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: study-buddy-db
+          property: connectionString
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: JOURNAL_ENCRYPTION_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        value: https://study-buddy-admin.vercel.app
+
+databases:
+  - name: study-buddy-db
+    plan: starter
+    postgresMajorVersion: "16"

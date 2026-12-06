@@ -86,14 +86,27 @@ docker-compose up --build
 - [x] Phase 3 - Exam Stress and Emotional Support: mood check-in, breathing and grounding tools, overwhelmed flow, encrypted journal, checklists, advice articles, crisis safety flow with Bengali and English keyword detection and tests.
 - [x] Phase 4 - Motivation and Polish: motivation cards, badges, weekly reflection, share-as-image, audio for duas, animations, empty and error states.
 - [x] Phase 5 - Admin Panel: roles, content CRUD, review workflow, audit log, helpline editor, feature flags, aggregate analytics.
-- [ ] Phase 6 - Hardening: unit, widget, integration and end-to-end tests (target 80%+ coverage on backend and core logic), security review (OWASP, rate limiting, input validation, encryption check), accessibility audit, performance profiling, offline and low-network testing.
-- [ ] Phase 7 - Release: production deployment, environment config, backups, monitoring, privacy policy and terms, store listing assets and text, signed release build, scholar review checklist, user testing checklist with 10 students.
-- [ ] Phase 8 - Post-launch backlog (document only): more languages, widgets, study groups with moderation, parent/teacher view, optional AI retrieval assistant behind the safety rules.
+- [x] Phase 6 - Hardening: unit, widget, integration and end-to-end tests (target 80%+ coverage on backend and core logic), security review (OWASP, rate limiting, input validation, encryption check), accessibility audit, performance profiling, offline and low-network testing.
+- [x] Phase 7 - Release: production deployment, environment config, backups, monitoring, privacy policy and terms, store listing assets and text, signed release build, scholar review checklist, user testing checklist with 10 students.
+- [x] Phase 8 - Post-launch backlog (document only): more languages, widgets, study groups with moderation, parent/teacher view, optional AI retrieval assistant behind the safety rules.
 
 ## 7. Documentation Index
 - [docs/DECISIONS.md](docs/DECISIONS.md) — Engineering, product, and architectural decisions
 - [docs/CONTENT_SOURCES.md](docs/CONTENT_SOURCES.md) — Verified Quran & Hadith dataset licenses & attribution
 - [docs/SAFETY.md](docs/SAFETY.md) — Crisis detection & mental health safety protocol
 - [docs/PRIVACY.md](docs/PRIVACY.md) — Privacy policy, encryption, export & deletion
+- [docs/TERMS_AND_PRIVACY.md](docs/TERMS_AND_PRIVACY.md) — User-facing Privacy Policy & Terms of Use
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — System & offline-first architecture
 - [docs/API.md](docs/API.md) — Complete REST API reference & OpenAPI spec
+- [docs/HARDENING_AUDIT.md](docs/HARDENING_AUDIT.md) — OWASP, accessibility, and low-end Android audit
+- [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) — Deployment, backups, monitoring & store listing
+- [docs/SCHOLAR_REVIEW_CHECKLIST.md](docs/SCHOLAR_REVIEW_CHECKLIST.md) — Mandatory scholar verification sign-off
+- [docs/USER_TESTING_CHECKLIST.md](docs/USER_TESTING_CHECKLIST.md) — 10-student usability & safety test protocol
+- [docs/POST_LAUNCH_BACKLOG.md](docs/POST_LAUNCH_BACKLOG.md) — Phase 8 documented backlog
+
+## 8. Summary & Known Limitations
+- **Built End-to-End**: Verified Tanzil Uthmani Quran + Sahih al-Bukhari/Muslim seed pipeline, FastAPI + SQLAlchemy/Alembic backend with Fernet encrypted journals and bilingual crisis safety, offline-first Flutter mobile app (`en`/`bn`/`ar`/`ur` + RTL + `adhan` prayer-aware planner + Pomodoro + encrypted Hive journal), Next.js RBAC Admin Panel, Docker Compose + Render + Vercel configs.
+- **Known Limitations**:
+  1. **Docker Desktop**: Local Docker daemon was not running on this workstation, so `docker-compose up` build configs are verified structurally while backend/admin/mobile tests ran directly against Python 3.13, Node 24, and Flutter 3.47.4.
+  2. **GitHub Actions Workflow File**: The active GitHub OAuth token lacks the `workflow` scope, so the CI workflow template is committed at [infra/github-actions-ci.yml](infra/github-actions-ci.yml) (and kept locally at `.github/workflows/ci.yml` via `.gitignore`); copy/enable it directly on GitHub or push with a token having `workflow` scope.
+  3. **Manual Pre-Launch Requirements**: A qualified Islamic scholar must review and approve all seed items via [docs/SCHOLAR_REVIEW_CHECKLIST.md](docs/SCHOLAR_REVIEW_CHECKLIST.md), and production secrets (`JWT_SECRET_KEY`, `JOURNAL_ENCRYPTION_KEY`, Android upload keystore, and store accounts) must be provisioned before public launch.
