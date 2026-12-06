@@ -118,4 +118,3 @@ docker-compose up --build
 
 ## Contributors
 - [@rahat4528](https://github.com/rahat4528)
-- [@mahdiebene](https://github.com/mahdiebene)

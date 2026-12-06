@@ -4,7 +4,7 @@ This file records every choice made where the specification allowed flexibility.
 
 ## 1. Repository Root Layout
 - **Decision**: Place the repository root directly in the active workspace (`README.md`, `docs/`, `mobile/`, `backend/`, `admin/`, `content/`, `docker-compose.yml`, `.github/workflows/ci.yml`) rather than adding a redundant nested `study-buddy/` subdirectory.
-- **Reason**: Standard GitHub repository convention (`mahdiebene/study-buddy`) so CI workflows, Docker Compose, and IDE tooling work cleanly at the workspace root.
+- **Reason**: Standard GitHub repository convention (`rahat4528/study-buddy`) so CI workflows, Docker Compose, and IDE tooling work cleanly at the workspace root.
 
 ## 2. Verified Islamic Content Sources & Authenticity Pipeline
 - **Decision**: Fetch all Quranic Arabic text verbatim from **Tanzil Uthmani** via `api.alquran.cloud` (`quran-uthmani`), with verified translations (`en.sahih` Sahih International, `bn.bengali` Muhiuddin Khan, `ur.jalandhry` Fateh Muhammad Jalandhry). Fetch all Hadith text verbatim from **`fawazahmed0/hadith-api`** (Sunnah.com-aligned **Sahih al-Bukhari** and **Sahih Muslim** in Arabic, English, Bengali, and Urdu).
