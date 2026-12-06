@@ -68,12 +68,14 @@ class AdminDuaCreate(BaseModel):
 class AdminArticleCreate(BaseModel):
     slug: str = Field(min_length=2, max_length=160)
     category: str = Field(min_length=2, max_length=64)
+    card_type: str = Field(default="Wellbeing tip", pattern="^(Study tip|Wellbeing tip)$")
     title_en: str = Field(min_length=1, max_length=200)
     title_bn: str = Field(min_length=1, max_length=200)
     summary_en: str = Field(min_length=1)
     body_en: str = Field(min_length=1)
     body_bn: str = Field(min_length=1)
     read_time_minutes: int = Field(default=3, ge=1, le=30)
+    mood_tags: list[str] = Field(default_factory=lambda: ["overwhelmed"])
     tags: list[str] = Field(default_factory=list)
 
 

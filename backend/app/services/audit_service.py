@@ -42,6 +42,7 @@ def record_content_review(
             content_id=content_id,
             reviewer_id=reviewer.id,
             reviewer_name=reviewer_name,
+            reviewer_role=reviewer.role,
             from_status=from_status,
             to_status=to_status,
             notes=notes,

@@ -126,7 +126,12 @@ def get_daily_bundle(db: Session, user_id: str | None) -> tuple[QuranItem | None
     return ayah, hadith, dua, today
 
 
-def search_published_library(db: Session, query: str | None = None, tag_slug: str | None = None):
+def search_published_library(
+    db: Session,
+    query: str | None = None,
+    tag_slug: str | None = None,
+    mood_tag: str | None = None,
+):
     def filter_by_tag(model, ctype: str):
         q = db.query(model).filter(model.status == "published")
         if tag_slug:
@@ -181,11 +186,16 @@ def search_published_library(db: Session, query: str | None = None, tag_slug: st
             )
         )
 
+    def _by_mood(items):
+        if not mood_tag:
+            return items
+        return [x for x in items if mood_tag in (x.mood_tags or [])]
+
     return (
-        [serialize_quran(db, x) for x in quran_q.all()],
-        [serialize_hadith(db, x) for x in hadith_q.all()],
-        [serialize_dua(db, x) for x in dua_q.all()],
-        [serialize_article(db, x) for x in art_q.all()],
+        [serialize_quran(db, x) for x in _by_mood(quran_q.all())],
+        [serialize_hadith(db, x) for x in _by_mood(hadith_q.all())],
+        [serialize_dua(db, x) for x in _by_mood(dua_q.all())],
+        [serialize_article(db, x) for x in _by_mood(art_q.all())],
     )
 
 

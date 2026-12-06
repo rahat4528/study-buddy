@@ -72,7 +72,7 @@ export default function AdminDashboardPage() {
       setContentList(cl);
       setFlags(fl);
 
-      if (user?.role === "admin" || user?.role === "reviewer") {
+      if (user?.role === "admin" || user?.role === "reviewer" || user?.role === "scholar_reviewer" || user?.role === "wellbeing_reviewer") {
         const [hl, logs] = await Promise.all([
           apiRequest<any[]>("/api/v1/admin/helplines", {}, activeToken),
           apiRequest<any[]>("/api/v1/admin/audit-logs?limit=40", {}, activeToken),
@@ -99,8 +99,8 @@ export default function AdminDashboardPage() {
         "/api/v1/auth/login",
         { method: "POST", body: JSON.stringify({ email, password }) }
       );
-      if (!["admin", "content_editor", "reviewer"].includes(data.user.role)) {
-        throw new Error("Staff role required (admin, content_editor, or reviewer).");
+      if (!["admin", "content_editor", "reviewer", "scholar_reviewer", "wellbeing_reviewer"].includes(data.user.role)) {
+        throw new Error("Staff role required (admin, content_editor, scholar_reviewer, or wellbeing_reviewer).");
       }
       window.localStorage.setItem("sb_admin_token", data.access_token);
       window.localStorage.setItem("sb_admin_user", JSON.stringify(data.user));
@@ -407,6 +407,11 @@ export default function AdminDashboardPage() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <span className="font-semibold">{item.reference || item.title_en}</span>
+                      {item.card_type && (
+                        <span className="ml-2 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs text-emerald-800">
+                          {item.card_type}
+                        </span>
+                      )}
                       <span className="ml-2 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs uppercase">
                         {item.status}
                       </span>

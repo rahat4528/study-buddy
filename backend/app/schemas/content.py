@@ -37,6 +37,7 @@ class QuranItemOut(BaseModel):
     status: str
     verified_by: str | None
     reviewed_at: datetime | None
+    mood_tags: list[str] = Field(default_factory=list)
     tags: list[str] = Field(default_factory=list)
 
     model_config = {"from_attributes": True}
@@ -66,6 +67,7 @@ class HadithItemOut(BaseModel):
     status: str
     verified_by: str | None
     reviewed_at: datetime | None
+    mood_tags: list[str] = Field(default_factory=list)
     tags: list[str] = Field(default_factory=list)
 
     model_config = {"from_attributes": True}
@@ -90,6 +92,7 @@ class DuaItemOut(BaseModel):
     status: str
     verified_by: str | None
     reviewed_at: datetime | None
+    mood_tags: list[str] = Field(default_factory=list)
     tags: list[str] = Field(default_factory=list)
 
     model_config = {"from_attributes": True}
@@ -99,6 +102,7 @@ class ArticleOut(BaseModel):
     id: str
     slug: str
     category: str
+    card_type: str = "Wellbeing tip"
     title_en: str
     title_bn: str
     summary_en: str
@@ -109,6 +113,7 @@ class ArticleOut(BaseModel):
     status: str
     verified_by: str | None
     reviewed_at: datetime | None
+    mood_tags: list[str] = Field(default_factory=list)
     tags: list[str] = Field(default_factory=list)
 
     model_config = {"from_attributes": True}

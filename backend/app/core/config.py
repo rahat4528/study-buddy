@@ -34,6 +34,10 @@ class Settings(BaseSettings):
     default_editor_password: str = "EditorPass123!"
     default_reviewer_email: str = "reviewer@studybuddy.app"
     default_reviewer_password: str = "ReviewerPass123!"
+    default_scholar_email: str = "scholar@studybuddy.app"
+    default_scholar_password: str = "ScholarPass123!"
+    default_wellbeing_email: str = "wellbeing@studybuddy.app"
+    default_wellbeing_password: str = "WellbeingPass123!"
 
     def resolved_fernet_key(self) -> bytes:
         if self.journal_encryption_key:

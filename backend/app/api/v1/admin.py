@@ -60,7 +60,7 @@ def _attach_tags(db: Session, content_type: str, content_id: str, slugs: list[st
 def list_all_content_for_admin(
     content_type: str,
     status_filter: str | None = Query(default=None),
-    _staff: User = Depends(require_roles("admin", "content_editor", "reviewer")),
+    _staff: User = Depends(require_roles("admin", "content_editor", "reviewer", "scholar_reviewer", "wellbeing_reviewer")),
     db: Session = Depends(get_db),
 ):
     model = CONTENT_MODELS.get(content_type)
@@ -153,12 +153,25 @@ def transition_content_status(
     content_type: str,
     content_id: str,
     payload: ReviewTransitionRequest,
-    staff: User = Depends(require_roles("admin", "reviewer")),
+    staff: User = Depends(require_roles("admin", "reviewer", "scholar_reviewer", "wellbeing_reviewer")),
     db: Session = Depends(get_db),
 ):
     model = CONTENT_MODELS.get(content_type)
     if not model:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Unknown content type")
+
+    # Rule 6: Islamic scholar reviews Quran/Hadith/Dua; licensed counselor reviews wellbeing articles
+    if content_type in ("quran", "hadith", "dua") and staff.role == "wellbeing_reviewer":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Religious content requires a qualified scholar_reviewer or admin.",
+        )
+    if content_type == "article" and staff.role == "scholar_reviewer":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Wellbeing articles require a wellbeing_reviewer or admin.",
+        )
+
     item = db.query(model).filter_by(id=content_id).first()
     if not item:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Content item not found")
@@ -215,7 +228,7 @@ def delete_content_item(
 
 @router.get("/helplines", response_model=list[HelplineOut])
 def admin_list_helplines(
-    _staff: User = Depends(require_roles("admin", "reviewer")),
+    _staff: User = Depends(require_roles("admin", "reviewer", "scholar_reviewer", "wellbeing_reviewer")),
     db: Session = Depends(get_db),
 ):
     return [HelplineOut.model_validate(h) for h in db.query(Helpline).order_by(Helpline.country_code.asc()).all()]
@@ -273,7 +286,7 @@ def admin_delete_helpline(
 
 @router.get("/feature-flags", response_model=list[FeatureFlagOut])
 def list_feature_flags(
-    _staff: User = Depends(require_roles("admin", "content_editor", "reviewer")),
+    _staff: User = Depends(require_roles("admin", "content_editor", "reviewer", "scholar_reviewer", "wellbeing_reviewer")),
     db: Session = Depends(get_db),
 ):
     return [FeatureFlagOut.model_validate(f) for f in db.query(FeatureFlag).order_by(FeatureFlag.key.asc()).all()]
@@ -301,7 +314,7 @@ def update_feature_flag(
 
 @router.post("/content-packs/publish", response_model=ContentPackOut, status_code=status.HTTP_201_CREATED)
 def admin_publish_content_pack(
-    staff: User = Depends(require_roles("admin", "reviewer")),
+    staff: User = Depends(require_roles("admin", "reviewer", "scholar_reviewer")),
     db: Session = Depends(get_db),
 ):
     pack = publish_signed_content_pack(db, published_by=staff.email)
@@ -320,7 +333,7 @@ def admin_publish_content_pack(
 @router.get("/audit-logs", response_model=list[AuditLogOut])
 def list_audit_logs(
     limit: int = Query(default=100, ge=1, le=500),
-    _staff: User = Depends(require_roles("admin", "reviewer")),
+    _staff: User = Depends(require_roles("admin", "reviewer", "scholar_reviewer", "wellbeing_reviewer")),
     db: Session = Depends(get_db),
 ):
     rows = db.query(AuditLog).order_by(AuditLog.created_at.desc()).limit(limit).all()
@@ -329,7 +342,7 @@ def list_audit_logs(
 
 @router.get("/analytics", response_model=AggregateAnalyticsOut)
 def get_aggregate_analytics(
-    _staff: User = Depends(require_roles("admin", "content_editor", "reviewer")),
+    _staff: User = Depends(require_roles("admin", "content_editor", "reviewer", "scholar_reviewer", "wellbeing_reviewer")),
     db: Session = Depends(get_db),
 ):
     """Anonymous aggregate counts only. Zero individual journal or mood records."""

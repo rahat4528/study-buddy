@@ -46,10 +46,11 @@ def get_daily_content(
 def get_library(
     q: str | None = Query(default=None, max_length=120),
     tag: str | None = Query(default=None, max_length=64),
+    mood: str | None = Query(default=None, max_length=32),
     db: Session = Depends(get_db),
 ):
     tags = [TagOut.model_validate(t) for t in db.query(Tag).order_by(Tag.name_en.asc()).all()]
-    quran_items, hadith_items, dua_items, articles = search_published_library(db, query=q, tag_slug=tag)
+    quran_items, hadith_items, dua_items, articles = search_published_library(db, query=q, tag_slug=tag, mood_tag=mood)
     return LibraryResponse(
         tags=tags,
         quran_items=quran_items,

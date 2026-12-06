@@ -135,8 +135,8 @@ def test_content_library_daily_rotation_and_draft_isolation(client_and_db):
     assert lib.status_code == 200
     assert len(lib.json()["quran_items"]) == 0
 
-    # Tag filter & search
-    tagged = client.get("/api/v1/content/library?tag=patience")
+    # Tag & mood filter & search
+    tagged = client.get("/api/v1/content/library?tag=patience&mood=overwhelmed")
     assert tagged.status_code == 200
     assert len(tagged.json()["quran_items"]) >= 1
 
@@ -154,7 +154,7 @@ def test_content_library_daily_rotation_and_draft_isolation(client_and_db):
     duas = client.get("/api/v1/content/duas?category=for_increase_in_knowledge")
     assert duas.status_code == 200 and len(duas.json()) >= 1
     arts = client.get("/api/v1/content/articles")
-    assert arts.status_code == 200 and len(arts.json()) >= 6
+    assert arts.status_code == 200 and len(arts.json()) == 30
 
     # Signed, versioned content pack checksum + HMAC verification
     pack_resp = client.get("/api/v1/content/pack/latest")
@@ -367,21 +367,23 @@ def test_admin_rbac_workflow_helplines_flags_and_no_v1_ai(client_and_db):
     student_headers = {"Authorization": f"Bearer {student['access_token']}"}
     admin_headers = _login_staff(client, "admin@studybuddy.app", "AdminPass123!")
     editor_headers = _login_staff(client, "editor@studybuddy.app", "EditorPass123!")
-    reviewer_headers = _login_staff(client, "reviewer@studybuddy.app", "ReviewerPass123!")
+    scholar_headers = _login_staff(client, "scholar@studybuddy.app", "ScholarPass123!")
+    wellbeing_headers = _login_staff(client, "wellbeing@studybuddy.app", "WellbeingPass123!")
 
     # Student blocked from admin
     assert client.get("/api/v1/admin/analytics", headers=student_headers).status_code == 403
 
-    # Rule 9: AI Chat is strictly OUT of v1
+    # Rule 12: AI Chat is strictly OUT of v1
     assert client.post("/api/v1/assistant/retrieve", json={"message": "I am stressed"}).status_code == 404
 
-    # Editor creates draft article -> Reviewer moves draft -> reviewed -> published
+    # Editor creates draft article -> scholar_reviewer blocked from wellbeing article; wellbeing_reviewer approves!
     art = client.post(
         "/api/v1/admin/content/article",
         headers=editor_headers,
         json={
             "slug": "exam-morning-checklist",
             "category": "exam_day",
+            "card_type": "Wellbeing tip",
             "title_en": "Exam Morning Checklist",
             "title_bn": "পরীক্ষার সকালের চেকলিস্ট",
             "summary_en": "Simple calm steps before entering the exam hall.",
@@ -393,24 +395,32 @@ def test_admin_rbac_workflow_helplines_flags_and_no_v1_ai(client_and_db):
     assert art.status_code == 201
     art_id = art.json()["id"]
 
+    # Scholar cannot sign off wellbeing articles
+    wrong_role = client.post(
+        f"/api/v1/admin/content/article/{art_id}/review",
+        headers=scholar_headers,
+        json={"to_status": "reviewed", "verified_by": "Scholar"},
+    )
+    assert wrong_role.status_code == 403
+
     # Cannot skip 'reviewed' straight to 'published'
     skip = client.post(
         f"/api/v1/admin/content/article/{art_id}/review",
-        headers=reviewer_headers,
-        json={"to_status": "published", "verified_by": "Ustadh Tariq"},
+        headers=wellbeing_headers,
+        json={"to_status": "published", "verified_by": "Dr. Ayesha (Counselor)"},
     )
     assert skip.status_code == 400
 
     rev1 = client.post(
         f"/api/v1/admin/content/article/{art_id}/review",
-        headers=reviewer_headers,
-        json={"to_status": "reviewed", "verified_by": "Ustadh Tariq"},
+        headers=wellbeing_headers,
+        json={"to_status": "reviewed", "verified_by": "Dr. Ayesha (Counselor)"},
     )
     assert rev1.status_code == 200
     rev2 = client.post(
         f"/api/v1/admin/content/article/{art_id}/review",
-        headers=reviewer_headers,
-        json={"to_status": "published", "verified_by": "Ustadh Tariq"},
+        headers=wellbeing_headers,
+        json={"to_status": "published", "verified_by": "Dr. Ayesha (Counselor)"},
     )
     assert rev2.status_code == 200
 

@@ -124,17 +124,17 @@ def test_schema_creates_all_required_tables(test_db):
 def test_seed_import_idempotent_and_flags_audio_off(test_db):
     db, _ = test_db
     counts_first = seed_database(db_session=db)
-    assert counts_first["quran"] >= 20
-    assert counts_first["hadith"] >= 10
-    assert counts_first["duas"] >= 6
-    assert counts_first["articles"] >= 6
+    assert counts_first["quran"] == 60
+    assert counts_first["hadith"] == 40
+    assert counts_first["duas"] == 30
+    assert counts_first["articles"] == 30
     assert counts_first["helplines"] >= 8
 
     # Running twice is idempotent
     counts_second = seed_database(db_session=db)
     assert all(v == 0 for v in counts_second.values())
 
-    # Rule 8: Audio flag MUST be OFF until recitation licenses are confirmed
+    # Rule 11: Audio flag MUST be OFF until recitation licenses are confirmed
     audio_flag = db.query(FeatureFlag).filter_by(key="audio_duas_enabled").first()
     assert audio_flag is not None
     assert audio_flag.enabled is False
@@ -143,13 +143,15 @@ def test_seed_import_idempotent_and_flags_audio_off(test_db):
     pack = db.query(ContentPack).filter_by(is_active=True).first()
     assert pack is not None and pack.version == 1
 
-    # Only Bukhari and Muslim in hadith_items with explicit numbering system
+    # Bukhari 5678 (treatment) present and only Bukhari/Muslim used
+    bukhari_5678 = db.query(HadithItem).filter_by(collection="Sahih al-Bukhari", hadith_number="5678").first()
+    assert bukhari_5678 is not None and bukhari_5678.numbering_system == "Fath al-Bari"
     for h in db.query(HadithItem).all():
         assert h.collection in {"Sahih al-Bukhari", "Sahih Muslim"}
         assert h.numbering_system in {"Fath al-Bari", "Muhammad Fu'ad Abd al-Baqi"}
         assert h.sunnah_reference.startswith("sunnah.com/")
-    assert db.query(QuranItem).count() >= 20
-    assert db.query(Tag).count() >= 11
+    assert db.query(QuranItem).count() == 60
+    assert db.query(Tag).count() >= 12
     assert db.query(Helpline).filter_by(country_code="BD").count() >= 2
 
 

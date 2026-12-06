@@ -1,21 +1,22 @@
 # Study Buddy Build Progress (PROGRESS.md)
 
 ## Status Summary
-All v1 phases (`Phase 0` through `Phase 7`) and Phase 8 backlog documentation are **COMPLETE** and verified by automated tests.
+- **Stage A (Content, Docs, Reviewer Pack)**: Complete and pushed (`f1f5b45`).
+- **Stage B (Backend Models, Dual Reviewer Roles, Mood Filtering, Admin Portal)**: Complete and verified (`18/18` pytest at `87.82%` coverage; Playwright admin E2E passed).
+- **Stage C (Flutter Mobile Release 1 & 2 Final Features + Contributor Credit)**: Next.
 
 ## Phase Checklist
-- [x] Phase 0 - Foundation: Repo, CI, Docker, docs, checksum manifest (`content/checksums.json`), dual Hadith numbering (`Fath al-Bari` / `Muhammad Fu'ad Abd al-Baqi` + `sunnah.com` ref), accurate general Dua labels, translator attribution, Alembic `0001` + `0002` migrations.
-- [x] Phase 1 - Core MVP: Onboarding (local-only Muslim student self-confirmation), localization & RTL (`en`/`bn`/`ar`/`ur`), guest mode & optional auth, daily rotating ayah/hadith/dua, library search & topic filters, favorites, settings.
-- [x] Phase 2 - Study Planner and Focus: Subjects, topics, exam countdowns, prayer-aware weekly plan (0 overlaps verified), Hijri Ramadan auto-detection, Pomodoro with prayer auto-pause, streaks, Android 13+/iOS local notifications.
-- [x] Phase 3 - Stress and Emotional Support: Mood check-in, breathing/grounding/dhikr tools, overwhelmed flow, local AES-256 encrypted journal, checklists, advice articles, bilingual English/Bengali crisis safety detection, `"Need support now?"` always visible, DB-only helplines + generic emergency fallback.
-- [x] Phase 4 - Motivation and Polish: Niyyah & "why I study" cards, consistency badges, weekly reflection, share-as-image cards, audio feature-flagged off until recitation licensing confirmed.
-- [x] Phase 5 - Sync and Admin: Opt-in client-side AES-256-GCM encrypted sync (`encrypted_blobs` — server never sees plaintext, proven by automated test), signed versioned `content_packs` with SHA-256 checksum verification, Next.js RBAC Admin Panel, review workflow, audit log, helpline editor, aggregate analytics.
-- [x] Phase 6 - Hardening: 18/18 pytest tests (`87.72%` coverage), 8/8 Flutter tests + `flutter analyze` (0 issues), Playwright E2E pass, rate limiting, BOLA isolation, security headers, accessibility & low-end Android R8 shrink config.
-- [x] Phase 7 - Release: `render.yaml`, `admin/vercel.json`, `docker-compose.yml`, `.env.example`, `key.properties.example`, `docs/RELEASE_CHECKLIST.md`, `docs/SCHOLAR_REVIEW_CHECKLIST.md`, `docs/USER_TESTING_CHECKLIST.md`, `docs/TERMS_AND_PRIVACY.md`.
-- [x] Phase 8 - Backlog (documented in `docs/POST_LAUNCH_BACKLOG.md`).
+- [x] Phase 0 - Foundation: Repo, docs (`CONTENT_STYLE.md`, `REVIEW_PLAN.md`, `PRIVACY.md`, `DECISIONS.md`), checksum manifest (`content/checksums.json`), 60 Quran ayahs / 40 Bukhari & Muslim hadiths (incl. Bukhari 5678) / 30 Duas / 30 Tip cards, reviewer CSV & PDF pack, Alembic `0001`–`0003` migrations.
+- [ ] Phase 1 - Core MVP (Mobile): Age band (`under_13`/`13_to_17`/`18_plus`) & local-only `<13` enforcement, trusted contact on device, mood filter chips, `"Study tip"` / `"Wellbeing tip"` separation.
+- [ ] Phase 2 - Study Planner & Focus (Mobile): Prayer minute offsets, Eid-free days, calculated-estimate note.
+- [ ] Phase 3 - Stress & Safety (Mobile): Trusted contact one-tap Call/SMS on SafetyScreen, data-file helplines offline (`assets/content/helplines.json`), mood-matched overwhelmed flow, 3-path crisis trigger tests.
+- [ ] Phase 4 - Motivation & Polish (Mobile): Anonymous `mailto:` feedback, Contributors section in `README.md`.
+- [x] Phase 5 - Backend & Sync: FastAPI + PostgreSQL/SQLite, AES-256-GCM encrypted sync (`encrypted_blobs`), signed `content_packs`, `?mood=` filter, separate `scholar_reviewer` / `wellbeing_reviewer` RBAC.
+- [x] Phase 6 - Admin Portal: Next.js RBAC portal supporting `admin`, `content_editor`, `scholar_reviewer`, `wellbeing_reviewer`, `card_type` badges, workflow transitions, signed pack publishing, Playwright E2E pass.
+- [ ] Phase 7 - Final Verification & Release Sign-off: Full `flutter analyze`, `flutter test --coverage`, `pytest`, `validate_content.py`, final push.
 
 ## Known Issues / Manual Pre-Launch Items
-1. Qualified Islamic scholar sign-off required before public launch (`docs/SCHOLAR_REVIEW_CHECKLIST.md`).
+1. Qualified Islamic scholar and wellbeing reviewer sign-off required before public launch (`docs/REVIEW_PLAN.md`, `docs/SCHOLAR_REVIEW_CHECKLIST.md`).
 2. Local helpline phone numbers must be verified per target country (`docs/RELEASE_CHECKLIST.md`).
 3. Production secrets (`JWT_SECRET_KEY`, `JOURNAL_ENCRYPTION_KEY`, Android upload keystore) must be provisioned.
 4. GitHub OAuth token lacks `workflow` scope; CI workflow template lives at `infra/github-actions-ci.yml`.

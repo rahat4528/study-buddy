@@ -2,10 +2,11 @@
 """
 Idempotent seed importer for Study Buddy.
 
-1. Runs strict content validation (including SHA-256 checksum verification against content/checksums.json).
-2. Imports verified tags, Quran items, Hadith items (Fath al-Bari / Abd al-Baqi + sunnah.com ref),
-   Duas (general labels only), articles, helplines, and default feature flags (audio_duas_enabled=False).
-3. Compiles and signs initial ContentPack v1 so mobile clients can verify updates by checksum.
+Imports verified starter pack:
+- 12 topic tags (including seeking_help_and_treatment)
+- 60 Quran ayahs, 40 Bukhari/Muslim hadiths (incl. Bukhari 5678), 30 Duas, 30 Study/Wellbeing tip cards
+- 9 country helplines, default feature flags, and RBAC staff accounts
+  (admin, content_editor, scholar_reviewer, wellbeing_reviewer)
 """
 
 from __future__ import annotations
@@ -66,7 +67,6 @@ def seed_database(db_session=None, seed_dir: Path = SEED_DIR, as_draft: bool = F
 
     counts = {"tags": 0, "quran": 0, "hadith": 0, "duas": 0, "articles": 0, "helplines": 0, "flags": 0}
     try:
-        # 1. Tags
         tags_data = json.loads((seed_dir / "tags.json").read_text(encoding="utf-8"))
         tag_map: dict[str, Tag] = {}
         for t in tags_data:
@@ -83,21 +83,12 @@ def seed_database(db_session=None, seed_dir: Path = SEED_DIR, as_draft: bool = F
                 tag = tag_map.get(slug)
                 if not tag:
                     continue
-                exists = (
-                    db.query(ContentTag)
-                    .filter_by(content_type=content_type, content_id=content_id, tag_id=tag.id)
-                    .first()
-                )
+                exists = db.query(ContentTag).filter_by(content_type=content_type, content_id=content_id, tag_id=tag.id).first()
                 if not exists:
                     db.add(ContentTag(content_type=content_type, content_id=content_id, tag_id=tag.id))
 
-        # 2. Quran items
         for item in json.loads((seed_dir / "quran_items.json").read_text(encoding="utf-8")):
-            existing = (
-                db.query(QuranItem)
-                .filter_by(surah_number=item["surah_number"], ayah_number=item["ayah_number"])
-                .first()
-            )
+            existing = db.query(QuranItem).filter_by(surah_number=item["surah_number"], ayah_number=item["ayah_number"]).first()
             if not existing:
                 existing = QuranItem(
                     surah_number=item["surah_number"],
@@ -116,6 +107,7 @@ def seed_database(db_session=None, seed_dir: Path = SEED_DIR, as_draft: bool = F
                     source_license=item["source_license"],
                     source_url=item.get("source_url", ""),
                     source_checksum=item.get("source_checksum", ""),
+                    mood_tags=item.get("mood_tags", []),
                     status="draft" if as_draft else item["status"],
                     verified_by="" if as_draft else item.get("verified_by", ""),
                     reviewed_at=None if as_draft else _parse_dt(item.get("reviewed_at")),
@@ -125,13 +117,8 @@ def seed_database(db_session=None, seed_dir: Path = SEED_DIR, as_draft: bool = F
                 counts["quran"] += 1
             attach_tags("quran", existing.id, item.get("tags", []))
 
-        # 3. Hadith items
         for item in json.loads((seed_dir / "hadith_items.json").read_text(encoding="utf-8")):
-            existing = (
-                db.query(HadithItem)
-                .filter_by(collection=item["collection"], hadith_number=str(item["hadith_number"]))
-                .first()
-            )
+            existing = db.query(HadithItem).filter_by(collection=item["collection"], hadith_number=str(item["hadith_number"])).first()
             if not existing:
                 existing = HadithItem(
                     collection=item["collection"],
@@ -153,6 +140,7 @@ def seed_database(db_session=None, seed_dir: Path = SEED_DIR, as_draft: bool = F
                     source_license=item["source_license"],
                     source_url=item.get("source_url", ""),
                     source_checksum=item.get("source_checksum", ""),
+                    mood_tags=item.get("mood_tags", []),
                     status="draft" if as_draft else item["status"],
                     verified_by=None if as_draft else item.get("verified_by"),
                     reviewed_at=None if as_draft else _parse_dt(item.get("reviewed_at")),
@@ -162,13 +150,8 @@ def seed_database(db_session=None, seed_dir: Path = SEED_DIR, as_draft: bool = F
                 counts["hadith"] += 1
             attach_tags("hadith", existing.id, item.get("tags", []))
 
-        # 4. Dua items
         for item in json.loads((seed_dir / "dua_items.json").read_text(encoding="utf-8")):
-            existing = (
-                db.query(DuaItem)
-                .filter_by(category=item["category"], reference=item["reference"])
-                .first()
-            )
+            existing = db.query(DuaItem).filter_by(category=item["category"], reference=item["reference"]).first()
             if not existing:
                 existing = DuaItem(
                     category=item["category"],
@@ -185,6 +168,7 @@ def seed_database(db_session=None, seed_dir: Path = SEED_DIR, as_draft: bool = F
                     source_license=item["source_license"],
                     source_checksum=item.get("source_checksum", ""),
                     audio_url=item.get("audio_url"),
+                    mood_tags=item.get("mood_tags", []),
                     status="draft" if as_draft else item["status"],
                     verified_by=None if as_draft else item.get("verified_by"),
                     reviewed_at=None if as_draft else _parse_dt(item.get("reviewed_at")),
@@ -194,13 +178,13 @@ def seed_database(db_session=None, seed_dir: Path = SEED_DIR, as_draft: bool = F
                 counts["duas"] += 1
             attach_tags("dua", existing.id, item.get("tags", []))
 
-        # 5. Articles
         for item in json.loads((seed_dir / "articles.json").read_text(encoding="utf-8")):
             existing = db.query(Article).filter_by(slug=item["slug"]).first()
             if not existing:
                 existing = Article(
                     slug=item["slug"],
                     category=item["category"],
+                    card_type=item.get("card_type", "Wellbeing tip"),
                     title_en=item["title_en"],
                     title_bn=item["title_bn"],
                     summary_en=item["summary_en"],
@@ -208,6 +192,7 @@ def seed_database(db_session=None, seed_dir: Path = SEED_DIR, as_draft: bool = F
                     body_bn=item["body_bn"],
                     read_time_minutes=item.get("read_time_minutes", 3),
                     source_checksum=item.get("source_checksum", ""),
+                    mood_tags=item.get("mood_tags", []),
                     status="draft" if as_draft else item["status"],
                     verified_by=None if as_draft else item.get("verified_by"),
                     reviewed_at=None if as_draft else _parse_dt(item.get("reviewed_at")),
@@ -217,13 +202,8 @@ def seed_database(db_session=None, seed_dir: Path = SEED_DIR, as_draft: bool = F
                 counts["articles"] += 1
             attach_tags("article", existing.id, item.get("tags", []))
 
-        # 6. Helplines
         for item in json.loads((seed_dir / "helplines.json").read_text(encoding="utf-8")):
-            existing = (
-                db.query(Helpline)
-                .filter_by(country_code=item["country_code"], name=item["name"])
-                .first()
-            )
+            existing = db.query(Helpline).filter_by(country_code=item["country_code"], name=item["name"]).first()
             if not existing:
                 db.add(
                     Helpline(
@@ -240,22 +220,22 @@ def seed_database(db_session=None, seed_dir: Path = SEED_DIR, as_draft: bool = F
                 )
                 counts["helplines"] += 1
 
-        # 7. Feature Flags (Rule 8: audio OFF until licensed; Rule 9: AI out of v1)
         default_flags = [
             ("ramadan_mode_banner", True, "Show Hijri/manual Ramadan study schedule toggle in Study Planner."),
-            ("audio_duas_enabled", False, "Enable dua audio playback once recitation licenses are confirmed (Rule 8)."),
-            ("community_study_groups", False, "Post-launch moderated study groups (disabled for v1)."),
+            ("audio_duas_enabled", False, "Enable dua audio playback once recitation licenses are confirmed (Rule 11)."),
+            ("community_study_groups", False, "Post-launch moderated study groups (disabled for v1/v2)."),
         ]
         for key, enabled, desc in default_flags:
             if not db.query(FeatureFlag).filter_by(key=key).first():
                 db.add(FeatureFlag(key=key, enabled=enabled, description=desc, updated_at=datetime.now(timezone.utc)))
                 counts["flags"] += 1
 
-        # 8. Seed Staff Accounts (local dev / testing)
         staff_accounts = [
             (settings.default_admin_email, settings.default_admin_password, "admin", "Study Buddy Admin"),
             (settings.default_editor_email, settings.default_editor_password, "content_editor", "Content Editor"),
-            (settings.default_reviewer_email, settings.default_reviewer_password, "reviewer", "Scholar Reviewer"),
+            (settings.default_reviewer_email, settings.default_reviewer_password, "reviewer", "Legacy Reviewer"),
+            (settings.default_scholar_email, settings.default_scholar_password, "scholar_reviewer", "Qualified Scholar Reviewer"),
+            (settings.default_wellbeing_email, settings.default_wellbeing_password, "wellbeing_reviewer", "Licensed Counselor Reviewer"),
         ]
         for email, pwd, role, name in staff_accounts:
             if not db.query(User).filter_by(email=email).first():
@@ -275,7 +255,7 @@ def seed_database(db_session=None, seed_dir: Path = SEED_DIR, as_draft: bool = F
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Import verified Study Buddy seed data")
-    parser.add_argument("--as-draft", action="store_true", help="Import all religious items as draft awaiting scholar review")
+    parser.add_argument("--as-draft", action="store_true", help="Import all items as draft awaiting scholar/counselor review")
     args = parser.parse_args()
     counts = seed_database(as_draft=args.as_draft)
     print(f"Seed import complete: {counts}")
