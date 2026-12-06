@@ -1,0 +1,69 @@
+name: Study Buddy CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  content-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate verified Quran, Hadith, Dua, Article & Helpline seed data
+        run: python content/scripts/validate_content.py
+
+  backend-tests:
+    runs-on: ubuntu-latest
+    needs: content-validation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt
+      - name: Run Alembic migration check
+        working-directory: backend
+        env:
+          DATABASE_URL: sqlite:///./ci_test.db
+        run: alembic upgrade head
+      - name: Run pytest with coverage (80%+ gate)
+        working-directory: backend
+        run: pytest --cov=app --cov-report=term-missing --cov-fail-under=80
+
+  mobile-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+      - name: Check Flutter project if initialized
+        run: |
+          if [ -f "mobile/pubspec.yaml" ]; then
+            cd mobile
+            flutter pub get
+            flutter analyze
+            flutter test
+          fi
+
+  admin-tests:
+    runs-on: ubuntu-latest
+    needs: backend-tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build & test admin panel if initialized
+        run: |
+          if [ -f "admin/package.json" ]; then
+            cd admin
+            npm ci
+            npm run build
+          fi
