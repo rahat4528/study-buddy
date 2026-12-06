@@ -91,6 +91,7 @@ docker-compose up --build
 - [x] Phase 8 - Post-launch backlog (document only): more languages, widgets, study groups with moderation, parent/teacher view, optional AI retrieval assistant behind the safety rules.
 
 ## 7. Documentation Index
+- [docs/PROGRESS.md](docs/PROGRESS.md) — Phase-by-phase build checkpoint log
 - [docs/DECISIONS.md](docs/DECISIONS.md) — Engineering, product, and architectural decisions
 - [docs/CONTENT_SOURCES.md](docs/CONTENT_SOURCES.md) — Verified Quran & Hadith dataset licenses & attribution
 - [docs/SAFETY.md](docs/SAFETY.md) — Crisis detection & mental health safety protocol

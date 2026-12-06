@@ -2,12 +2,15 @@ import 'dart:convert';
 import 'dart:math';
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 /// Offline-first storage backed by Hive.
-/// Journal entries live in an AES-256 encrypted Hive box.
+/// - Local journal entries use an AES-256 encrypted Hive box.
+/// - Helplines are NOT hardcoded in Dart; they come from DB sync / content packs with a generic emergency fallback.
+/// - Content-pack updates are verified via SHA-256 checksum before applying.
 class LocalStore {
   LocalStore._();
   static final LocalStore instance = LocalStore._();
@@ -28,18 +31,20 @@ class LocalStore {
   late Box<dynamic> _plannerBox;
   late Box<dynamic> _wellbeingBox;
   late Box<dynamic> _journalBox;
+  Uint8List? _cachedDeviceKey;
 
-  // In-memory cache of verified offline seed data
+  // In-memory cache of verified offline seed/pack content
   List<Map<String, dynamic>> tags = [];
   List<Map<String, dynamic>> quranItems = [];
   List<Map<String, dynamic>> hadithItems = [];
   List<Map<String, dynamic>> duaItems = [];
   List<Map<String, dynamic>> articles = [];
-  List<Map<String, dynamic>> helplines = [];
+  List<Map<String, dynamic>> syncedHelplines = [];
 
   Future<void> init({String? testPath, bool inMemory = false}) async {
     if (_ready && _inMemory == inMemory) return;
     _inMemory = inMemory;
+    _cachedDeviceKey = await _getOrCreateAesKey();
     if (!inMemory) {
       if (testPath != null) {
         Hive.init(testPath);
@@ -47,25 +52,30 @@ class LocalStore {
         await Hive.initFlutter();
       }
 
-      final encKey = await _getOrCreateAesKey();
       _settingsBox = await Hive.openBox<dynamic>(_settingsBoxName);
       _plannerBox = await Hive.openBox<dynamic>(_plannerBoxName);
       _wellbeingBox = await Hive.openBox<dynamic>(_wellbeingBoxName);
       _journalBox = await Hive.openBox<dynamic>(
         _journalBoxName,
-        encryptionCipher: HiveAesCipher(encKey),
+        encryptionCipher: HiveAesCipher(_cachedDeviceKey!),
       );
     }
     if (quranItems.isEmpty) {
       await loadSeedAssets();
     }
+    // Load any previously synced DB helplines cached locally
+    syncedHelplines = getList('settings', 'cached_helplines');
     _ready = true;
   }
 
   void enableInMemoryForTest() {
     _inMemory = true;
     _ready = true;
+    _cachedDeviceKey ??= Uint8List.fromList(List<int>.generate(32, (i) => (i * 7 + 19) % 256));
   }
+
+  Uint8List get deviceAesKey =>
+      _cachedDeviceKey ?? Uint8List.fromList(List<int>.generate(32, (i) => (i * 7 + 19) % 256));
 
   Future<Uint8List> _getOrCreateAesKey() async {
     try {
@@ -79,25 +89,88 @@ class LocalStore {
       await storage.write(key: _keyStorageKey, value: base64Encode(key));
       return key;
     } catch (_) {
-      // Deterministic fallback for headless widget tests where secure storage channel is absent
       return Uint8List.fromList(List<int>.generate(32, (i) => (i * 7 + 19) % 256));
     }
   }
 
   Future<void> loadSeedAssets() async {
     Future<List<Map<String, dynamic>>> loadList(String file) async {
-      final raw = await rootBundle.loadString('assets/seed/$file');
+      final raw = await rootBundle.loadString('assets/content/$file');
       final decoded = jsonDecode(raw) as List<dynamic>;
       return decoded.cast<Map<String, dynamic>>();
     }
 
     tags = await loadList('tags.json');
-    // Strictly show ONLY published items to students (Rule 3)
     quranItems = (await loadList('quran_items.json')).where((e) => e['status'] == 'published').toList();
     hadithItems = (await loadList('hadith_items.json')).where((e) => e['status'] == 'published').toList();
     duaItems = (await loadList('dua_items.json')).where((e) => e['status'] == 'published').toList();
     articles = (await loadList('articles.json')).where((e) => e['status'] == 'published').toList();
-    helplines = (await loadList('helplines.json')).where((e) => e['is_active'] == true).toList();
+  }
+
+  static dynamic _sortJsonDeep(dynamic value) {
+    if (value is Map) {
+      final sortedKeys = value.keys.map((k) => k.toString()).toList()..sort();
+      return {for (final k in sortedKeys) k: _sortJsonDeep(value[k])};
+    }
+    if (value is List) {
+      return value.map(_sortJsonDeep).toList();
+    }
+    return value;
+  }
+
+  static String computePackSha256(Map<String, dynamic> payload) {
+    final canonical = jsonEncode(_sortJsonDeep(payload));
+    return sha256.convert(utf8.encode(canonical)).toString();
+  }
+
+  /// Verifies a remote signed content pack's SHA-256 checksum before applying updates.
+  Future<bool> verifyAndApplyContentPack(Map<String, dynamic> pack) async {
+    final payload = pack['payload'] as Map<String, dynamic>?;
+    final expectedHash = pack['sha256_checksum'] as String?;
+    if (payload == null || expectedHash == null) return false;
+    final actualHash = computePackSha256(payload);
+    if (actualHash != expectedHash) {
+      return false; // Reject tampered or corrupted pack
+    }
+
+    if (payload['tags'] is List) {
+      tags = (payload['tags'] as List).cast<Map<String, dynamic>>();
+    }
+    if (payload['quran_items'] is List) {
+      quranItems = (payload['quran_items'] as List)
+          .cast<Map<String, dynamic>>()
+          .where((e) => e['status'] == 'published')
+          .toList();
+    }
+    if (payload['hadith_items'] is List) {
+      hadithItems = (payload['hadith_items'] as List)
+          .cast<Map<String, dynamic>>()
+          .where((e) => e['status'] == 'published')
+          .toList();
+    }
+    if (payload['dua_items'] is List) {
+      duaItems = (payload['dua_items'] as List)
+          .cast<Map<String, dynamic>>()
+          .where((e) => e['status'] == 'published')
+          .toList();
+    }
+    if (payload['articles'] is List) {
+      articles = (payload['articles'] as List)
+          .cast<Map<String, dynamic>>()
+          .where((e) => e['status'] == 'published')
+          .toList();
+    }
+    if (payload['helplines'] is List) {
+      syncedHelplines = (payload['helplines'] as List).cast<Map<String, dynamic>>();
+      await saveList('settings', 'cached_helplines', syncedHelplines);
+    }
+    await setSetting('content_pack_version', pack['version'] ?? 1);
+    return true;
+  }
+
+  Future<void> cacheHelplines(List<Map<String, dynamic>> helplines) async {
+    syncedHelplines = helplines;
+    await saveList('settings', 'cached_helplines', helplines);
   }
 
   Map<String, dynamic> _memBox(String boxType) => switch (boxType) {
@@ -107,7 +180,6 @@ class LocalStore {
         _ => _memSettings,
       };
 
-  // Generic helpers
   T getSetting<T>(String key, T defaultValue) {
     if (_inMemory) return (_memSettings[key] ?? defaultValue) as T;
     return (_settingsBox.get(key, defaultValue: defaultValue)) as T;
@@ -176,6 +248,7 @@ class LocalStore {
   }
 
   Future<void> deleteAllLocalData() async {
+    syncedHelplines = [];
     if (_inMemory) {
       _memSettings.clear();
       _memPlanner.clear();

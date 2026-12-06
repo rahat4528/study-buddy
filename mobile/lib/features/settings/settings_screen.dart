@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:study_buddy/core/crypto/sync_crypto.dart';
 import 'package:study_buddy/core/l10n/app_localizations.dart';
 import 'package:study_buddy/core/providers/app_providers.dart';
 
@@ -26,8 +27,8 @@ class SettingsScreen extends ConsumerWidget {
           Card(
             child: ListTile(
               leading: const Icon(Icons.health_and_safety, color: Color(0xFF1E6B4F)),
-              title: Text(l10n.t('crisisSupportBtn')),
-              subtitle: const Text('Immediate calm support & country helplines'),
+              title: Text(l10n.t('needSupportNow')),
+              subtitle: const Text('Immediate calm support & local emergency resources'),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push('/safety'),
             ),
@@ -111,6 +112,51 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const Divider(height: 24),
           ListTile(
+            leading: const Icon(Icons.cloud_sync_outlined),
+            title: const Text('Opt-in AES-GCM Encrypted Sync'),
+            subtitle: const Text('Encrypts journal & mood data on-device before upload; server never sees plaintext'),
+            onTap: () async {
+              final api = ref.read(apiClientProvider);
+              if (api.accessToken == null) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Using offline guest mode. Sign in during onboarding or settings to enable sync.')),
+                );
+                return;
+              }
+              final payload = {
+                'journal_entries': store.getList('journal', 'entries'),
+                'mood_checkins': store.getList('wellbeing', 'mood_checkins'),
+              };
+              final encrypted = await SyncCrypto.encryptPayload(data: payload, deviceKeyBytes: store.deviceAesKey);
+              final ok = await api.uploadEncryptedBlob('journal_and_mood', encrypted);
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(ok ? 'Encrypted backup uploaded (AES-256-GCM).' : 'Sync failed (offline).')),
+                );
+              }
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.system_update_outlined),
+            title: const Text('Check Verified Content Pack Update'),
+            subtitle: const Text('Downloads latest signed content pack and verifies SHA-256 checksum'),
+            onTap: () async {
+              final pack = await ref.read(apiClientProvider).fetchLatestContentPack();
+              if (pack == null) {
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Offline or no pack reachable.')));
+                }
+                return;
+              }
+              final applied = await store.verifyAndApplyContentPack(pack);
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(applied ? 'Verified content pack v${pack['version']} applied.' : 'Checksum verification failed!')),
+                );
+              }
+            },
+          ),
+          ListTile(
             leading: const Icon(Icons.download_outlined),
             title: Text(l10n.t('exportData')),
             subtitle: const Text('Copies complete JSON export of your profile, plans, and decrypted journal'),
@@ -161,7 +207,9 @@ class SettingsScreen extends ConsumerWidget {
             title: Text('About & Content Sources'),
             subtitle: Text(
               'Quran Arabic text: Tanzil Project (Uthmani, CC BY 3.0, tanzil.net). '
-              'Hadith: Sahih al-Bukhari & Sahih Muslim via fawazahmed0/hadith-api (Unlicense). '
+              'Quran Translators: Saheeh International (EN), Muhiuddin Khan (BN), Fateh Muhammad Jalandhry (UR). '
+              'Hadith: Sahih al-Bukhari (Fath al-Bari numbering; Tr. Dr. M. Muhsin Khan) & '
+              'Sahih Muslim (Muhammad Fu\'ad Abd al-Baqi numbering; Tr. Abdul Hamid Siddiqui) with Sunnah.com references via fawazahmed0/hadith-api (Unlicense). '
               'Study Buddy is non-commercial and requires scholar sign-off before public release.',
             ),
           ),

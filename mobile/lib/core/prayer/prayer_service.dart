@@ -1,4 +1,5 @@
 import 'package:adhan/adhan.dart';
+import 'package:hijri/hijri_calendar.dart';
 
 class PrayerWindow {
   PrayerWindow({
@@ -92,6 +93,16 @@ class OfflinePrayerService {
       ]);
     }
     return windows;
+  }
+
+  static bool isRamadanHijri([DateTime? date]) {
+    final hijri = HijriCalendar.fromDate(date ?? DateTime.now());
+    return hijri.hMonth == 9;
+  }
+
+  static String currentHijriLabel([DateTime? date]) {
+    final hijri = HijriCalendar.fromDate(date ?? DateTime.now());
+    return '${hijri.hDay} ${hijri.longMonthName} ${hijri.hYear} AH';
   }
 
   static String? activePrayerNow({String method = 'karachi', String madhab = 'hanafi'}) {

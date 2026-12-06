@@ -110,7 +110,14 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Chip(label: Text(item['reference'] as String)),
+                                      Expanded(
+                                        child: Chip(
+                                          label: Text(
+                                            '${item['reference']} • ${item['translator_${settings.translationLang}'] ?? item['translator_en'] ?? ''}',
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                      ),
                                       Row(
                                         children: [
                                           IconButton(
@@ -162,7 +169,14 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Expanded(child: Chip(label: Text('${item['reference']} • ${item['narrator']}'))),
+                                      Expanded(
+                                        child: Chip(
+                                          label: Text(
+                                            '${item['reference']} | ${item['sunnah_reference'] ?? ''} • ${item['narrator']}',
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                      ),
                                       IconButton(
                                         icon: Icon(favs.contains('hadith:${item['reference']}') ? Icons.bookmark : Icons.bookmark_border),
                                         onPressed: () => ref.read(favoritesProvider.notifier).toggle('hadith:${item['reference']}'),

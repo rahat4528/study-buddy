@@ -18,13 +18,13 @@ class _DuasScreenState extends ConsumerState<DuasScreen> {
   String? _selectedCategory;
   String? _playingRef;
 
+  // Rule 3: Accurate general labels only (never "for exams" or "for results")
   static const _categories = {
-    'before_study': 'Before Study',
-    'increase_knowledge': 'Increase Knowledge',
-    'ease_difficulty': 'Ease in Difficulty',
-    'exam_hall': 'Exam Hall',
-    'anxiety': 'Anxiety & Grief',
-    'after_results': 'After Results',
+    'before_beginning_work': 'Before Beginning Work',
+    'for_increase_in_knowledge': 'For Increase in Knowledge',
+    'for_ease_in_difficulty': 'For Ease in Difficulty',
+    'for_anxiety_and_worry': 'For Anxiety & Worry',
+    'for_reliance_on_allah': 'For Reliance on Allah',
   };
 
   @override
@@ -34,12 +34,7 @@ class _DuasScreenState extends ConsumerState<DuasScreen> {
   }
 
   Future<void> _toggleAudio(String refKey, String? url) async {
-    if (url == null || url.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Audio recitation is not available for this Hadith dua yet.')),
-      );
-      return;
-    }
+    if (url == null || url.isEmpty) return;
     try {
       if (_playingRef == refKey) {
         await _player.stop();
@@ -51,7 +46,7 @@ class _DuasScreenState extends ConsumerState<DuasScreen> {
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Connect to internet to stream Quranic dua audio.')),
+          const SnackBar(content: Text('Connect to internet to play verified audio.')),
         );
       }
     }
@@ -120,11 +115,12 @@ class _DuasScreenState extends ConsumerState<DuasScreen> {
                                 style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                               ),
                             ),
-                            IconButton(
-                              tooltip: 'Play Audio',
-                              icon: Icon(_playingRef == refStr ? Icons.stop_circle : Icons.play_circle_outline),
-                              onPressed: () => _toggleAudio(refStr, audioUrl),
-                            ),
+                            if (audioUrl != null && audioUrl.isNotEmpty)
+                              IconButton(
+                                tooltip: 'Play Audio',
+                                icon: Icon(_playingRef == refStr ? Icons.stop_circle : Icons.play_circle_outline),
+                                onPressed: () => _toggleAudio(refStr, audioUrl),
+                              ),
                           ],
                         ),
                         const SizedBox(height: 8),

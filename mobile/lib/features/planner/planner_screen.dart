@@ -48,7 +48,7 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          // Offline Prayer Times Bar
+          // Offline Prayer Times + Hijri Date Bar
           Card(
             color: const Color(0xFFE7F1EC),
             child: Padding(
@@ -56,7 +56,11 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Today’s Offline Prayer Schedule (No GPS sent to server)', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                  Text(
+                    'Hijri: ${OfflinePrayerService.currentHijriLabel()}${OfflinePrayerService.isRamadanHijri() ? ' (Ramadan Detected)' : ''}',
+                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                  ),
+                  const Text('Today’s Offline Prayer Schedule (No GPS sent to server)', style: TextStyle(fontSize: 12)),
                   const SizedBox(height: 6),
                   Wrap(
                     spacing: 8,

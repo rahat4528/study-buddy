@@ -67,7 +67,7 @@ class HomeScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          // Immediate Overwhelmed CTA + Motivation Strip
+          // Immediate Need Support Now + Overwhelmed + Journal Strip (Rule 6)
           Row(
             children: [
               Expanded(
@@ -77,13 +77,22 @@ class HomeScreen extends ConsumerWidget {
                   label: Text(l10n.t('overwhelmedBtn')),
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 8),
               OutlinedButton.icon(
                 onPressed: () => context.push('/journal'),
                 icon: const Icon(Icons.lock_outline),
                 label: Text(l10n.t('journal')),
               ),
             ],
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: () => context.push('/safety'),
+              icon: const Icon(Icons.health_and_safety, color: Color(0xFF1E6B4F)),
+              label: Text(l10n.t('needSupportNow')),
+            ),
           ),
           const SizedBox(height: 14),
 
@@ -153,7 +162,8 @@ class HomeScreen extends ConsumerWidget {
               heading: l10n.t('dailyAyah'),
               arabicText: dailyAyah['arabic_text'] as String,
               translationText: _pickTranslation(dailyAyah, settings.translationLang),
-              reference: dailyAyah['reference'] as String,
+              reference:
+                  '${dailyAyah['reference']} • Translator: ${dailyAyah['translator_${settings.translationLang}'] ?? dailyAyah['translator_en'] ?? 'Saheeh International'}',
               fontChoice: settings.arabicFont,
               isFavorite: favs.contains('quran:${dailyAyah['reference']}'),
               onToggleFavorite: () => ref.read(favoritesProvider.notifier).toggle('quran:${dailyAyah['reference']}'),
@@ -172,7 +182,8 @@ class HomeScreen extends ConsumerWidget {
               heading: l10n.t('dailyHadith'),
               arabicText: dailyHadith['arabic_text'] as String,
               translationText: _pickTranslation(dailyHadith, settings.translationLang),
-              reference: '${dailyHadith['reference']} • Narrator: ${dailyHadith['narrator']}',
+              reference:
+                  '${dailyHadith['reference']} | ${dailyHadith['sunnah_reference'] ?? ''} • Narrator: ${dailyHadith['narrator']} • Translator: ${dailyHadith['translator_${settings.translationLang}'] ?? dailyHadith['translator_en'] ?? ''}',
               fontChoice: settings.arabicFont,
               isFavorite: favs.contains('hadith:${dailyHadith['reference']}'),
               onToggleFavorite: () => ref.read(favoritesProvider.notifier).toggle('hadith:${dailyHadith['reference']}'),

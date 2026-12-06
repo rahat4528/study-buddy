@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:study_buddy/core/notifications/notification_service.dart';
 import 'package:study_buddy/core/providers/app_providers.dart';
 
 class OnboardingScreen extends ConsumerStatefulWidget {
@@ -70,6 +71,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         email = _emailController.text.trim();
       }
     }
+    if (_notifications) {
+      await NotificationService.instance.requestPermissions();
+    }
+    // Store self-confirmation strictly on device only (never sent to server)
+    await ref.read(localStoreProvider).setSetting('self_confirmed_local_only', true);
 
     await settingsNotifier.update(
       onboarded: true,

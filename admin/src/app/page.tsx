@@ -218,6 +218,22 @@ export default function AdminDashboardPage() {
     }
   }
 
+  async function publishContentPack() {
+    if (!token) return;
+    setError("");
+    try {
+      const pack = await apiRequest<{ version: number; sha256_checksum: string }>(
+        "/api/v1/admin/content-packs/publish",
+        { method: "POST" },
+        token
+      );
+      setNotice(`Signed Content Pack v${pack.version} published (SHA-256: ${pack.sha256_checksum.slice(0, 12)}...).`);
+      await refreshAll(token);
+    } catch (e: any) {
+      setError(e.message);
+    }
+  }
+
   if (!token || !user) {
     return (
       <main className="mx-auto mt-20 max-w-md rounded-2xl border border-emerald-100 bg-white p-8 shadow-sm">
@@ -335,9 +351,17 @@ export default function AdminDashboardPage() {
                   </button>
                 ))}
               </div>
-              <span className="text-xs text-slate-500">
-                Workflow: draft → reviewed → published (only published reaches students)
-              </span>
+              <div className="flex items-center gap-3">
+                <span className="text-xs text-slate-500">
+                  Workflow: draft → reviewed → published (only published reaches students)
+                </span>
+                <button
+                  onClick={publishContentPack}
+                  className="rounded-lg bg-brand-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-600"
+                >
+                  Publish Signed Content Pack
+                </button>
+              </div>
             </div>
 
             <form onSubmit={createArticleDraft} className="rounded-xl border bg-white p-4 space-y-3">
@@ -407,6 +431,11 @@ export default function AdminDashboardPage() {
                     </div>
                   </div>
                   <p className="mt-2 text-sm text-slate-700">{item.translation_en || item.summary_en}</p>
+                  {item.sunnah_reference && (
+                    <p className="mt-1 text-xs text-slate-500">
+                      Numbering: {item.numbering_system} • {item.sunnah_reference}
+                    </p>
+                  )}
                   {item.verified_by && (
                     <p className="mt-1 text-xs text-slate-500">Verified by: {item.verified_by}</p>
                   )}

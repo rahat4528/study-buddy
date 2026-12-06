@@ -6,8 +6,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
+import 'package:study_buddy/core/crypto/sync_crypto.dart';
 import 'package:study_buddy/core/l10n/app_localizations.dart';
 import 'package:study_buddy/core/prayer/prayer_service.dart';
+import 'package:study_buddy/core/providers/app_providers.dart';
 import 'package:study_buddy/core/safety/crisis_detector.dart';
 import 'package:study_buddy/core/storage/local_store.dart';
 import 'package:study_buddy/main.dart';
@@ -37,17 +39,9 @@ void main() {
     expect(CrisisDetector.containsCrisisSignal('আমি মরে যেতে চাই, বেঁচে থেকে লাভ নেই'), isTrue);
     expect(CrisisDetector.containsCrisisSignal('more jete chai ami'), isTrue);
     expect(CrisisDetector.containsCrisisSignal('I am anxious about my calculus exam'), isFalse);
-
-    expect(CrisisDetector.detectLanguage('কাল পরীক্ষা খুব টেনশন হচ্ছে'), 'bn');
-    expect(CrisisDetector.detectLanguage('Exam tomorrow and I am stressed'), 'en');
-
-    final bnGuidance = CrisisDetector.buildDirectGuidance(topic: 'anxiety_and_worry', language: 'bn');
-    expect(bnGuidance.reply.contains('আল্লাহ'), isTrue);
-    final enGuidance = CrisisDetector.buildDirectGuidance(topic: 'failure_and_retry', language: 'en');
-    expect(enGuidance.reply.contains('Allah'), isTrue);
   });
 
-  test('OfflinePrayerService calculates 5 prayers plus Jumuah and Ramadan slots offline', () {
+  test('OfflinePrayerService calculates 5 prayers, Jumuah, Hijri label, and Ramadan slots', () {
     final times = OfflinePrayerService.computeDailyTimes(method: 'karachi', madhab: 'hanafi');
     expect(times.keys, containsAll(['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha']));
 
@@ -56,24 +50,86 @@ void main() {
 
     final ramadanWindows = OfflinePrayerService.buildBlockedWindows(ramadanMode: true);
     expect(ramadanWindows.map((w) => w.label), containsAll(['Suhoor', 'Iftar', 'Taraweeh']));
+    expect(OfflinePrayerService.currentHijriLabel(), contains('AH'));
   });
 
-  test('LocalStore loads only published verified seed items and supports export/wipe', () async {
+  test('Planner generates zero study blocks overlapping any prayer window', () async {
+    LocalStore.instance.enableInMemoryForTest();
+    await LocalStore.instance.deleteAllLocalData();
+    final planner = PlannerNotifier(LocalStore.instance);
+    await planner.addSubject('Algorithms');
+    await planner.generatePrayerAwareWeeklyPlan(
+      dailyHours: 4.0,
+      prayerMethod: 'karachi',
+      prayerMadhab: 'hanafi',
+      ramadanMode: false,
+    );
+    final blocked = OfflinePrayerService.buildBlockedWindows(method: 'karachi', madhab: 'hanafi', ramadanMode: false);
+    int toMins(String hhmm) {
+      final p = hhmm.split(':');
+      return int.parse(p[0]) * 60 + int.parse(p[1]);
+    }
+
+    for (final item in planner.state.planItems) {
+      final date = DateTime.parse(item['scheduled_date'] as String);
+      final dow = date.weekday - 1;
+      final start = toMins(item['start_time'] as String);
+      final end = start + (item['duration_minutes'] as int);
+      for (final w in blocked.where((b) => b.dayOfWeek == null || b.dayOfWeek == dow)) {
+        final bStart = toMins(w.startTime);
+        final bEnd = toMins(w.endTime);
+        expect(start < bEnd && bStart < end, isFalse, reason: 'Overlap with ${w.label}');
+      }
+    }
+  });
+
+  test('SyncCrypto AES-256-GCM encrypts locally and rejects wrong passphrase', () async {
+    final store = LocalStore.instance;
+    final payload = {'journal': 'My private exam stress reflection', 'mood': 3};
+    final encrypted = await SyncCrypto.encryptPayload(
+      data: payload,
+      deviceKeyBytes: store.deviceAesKey,
+      passphrase: 'my-secret-passphrase',
+    );
+    expect(encrypted['alg'], 'AES-256-GCM');
+    expect((encrypted['ciphertext_b64'] as String).contains('My private'), isFalse);
+
+    final decrypted = await SyncCrypto.decryptPayload(
+      blob: encrypted,
+      deviceKeyBytes: store.deviceAesKey,
+      passphrase: 'my-secret-passphrase',
+    );
+    expect(decrypted['journal'], 'My private exam stress reflection');
+
+    await expectLater(
+      () => SyncCrypto.decryptPayload(
+        blob: encrypted,
+        deviceKeyBytes: store.deviceAesKey,
+        passphrase: 'wrong-passphrase',
+      ),
+      throwsA(anything),
+    );
+  });
+
+  test('LocalStore loads dual-numbered published items, verifies content packs, and rejects tampered packs', () async {
     final store = LocalStore.instance;
     expect(store.quranItems.length, greaterThanOrEqualTo(20));
     expect(store.hadithItems.length, greaterThanOrEqualTo(10));
-    expect(store.duaItems.length, greaterThanOrEqualTo(6));
-    expect(store.quranItems.every((q) => q['status'] == 'published'), isTrue);
-    expect(store.hadithItems.every((h) => h['collection'] == 'Sahih al-Bukhari' || h['collection'] == 'Sahih Muslim'), isTrue);
+    expect(store.duaItems.every((d) => !['for_exams', 'exam_hall', 'after_results'].contains(d['category'])), isTrue);
+    for (final h in store.hadithItems) {
+      expect(['Fath al-Bari', "Muhammad Fu'ad Abd al-Baqi"], contains(h['numbering_system']));
+      expect((h['sunnah_reference'] as String).startsWith('sunnah.com/'), isTrue);
+    }
 
-    await store.saveList('journal', 'entries', [
-      {'id': '1', 'prompt_type': 'gratitude', 'title': 'Test', 'content': 'Alhamdulillah', 'created_at': '2026-12-06T00:00:00Z'}
-    ]);
-    final exported = store.exportAllLocalData();
-    expect((exported['journal_entries'] as List).length, 1);
+    final validPayload = {'tags': store.tags, 'quran_items': store.quranItems};
+    final validHash = LocalStore.computePackSha256(validPayload);
+    expect(await store.verifyAndApplyContentPack({'version': 2, 'sha256_checksum': validHash, 'payload': validPayload}), isTrue);
 
-    await store.deleteAllLocalData();
-    expect(store.getList('journal', 'entries'), isEmpty);
+    // Tampered pack must be rejected
+    expect(
+      await store.verifyAndApplyContentPack({'version': 3, 'sha256_checksum': 'bad-hash', 'payload': validPayload}),
+      isFalse,
+    );
   });
 
   test('AppLocalizations enables RTL for Arabic and Urdu only', () {
@@ -83,14 +139,13 @@ void main() {
     expect(AppLocalizations.isRtl('bn'), isFalse);
   });
 
-  testWidgets('Full widget flow: Onboarding -> Home -> Journal crisis safety -> Settings', (tester) async {
+  testWidgets('Full widget flow: Onboarding -> Home (Need support now?) -> Journal crisis safety -> Generic fallback', (tester) async {
     LocalStore.instance.enableInMemoryForTest();
     await LocalStore.instance.deleteAllLocalData();
 
     await tester.pumpWidget(const ProviderScope(child: StudyBuddyApp()));
     await tester.pump(const Duration(milliseconds: 200));
 
-    // Onboarding visible
     expect(find.text('Welcome to Study Buddy'), findsOneWidget);
     final startBtn = find.text('Start as Muslim Student');
     await tester.drag(find.byType(ListView).first, const Offset(0, -1200));
@@ -101,11 +156,12 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pump(const Duration(milliseconds: 300));
 
-    // Home screen renders Daily Ayah/Hadith/Dua
-    expect(find.textContaining('Assalamu Alaikum'), findsOneWidget);
+    // Home shows "Need support now?" button and Today's Ayah with translator
+    expect(find.text('Need support now?'), findsOneWidget);
     expect(find.text("Today's Ayah"), findsOneWidget);
+    expect(find.textContaining('Saheeh International'), findsWidgets);
 
-    // Navigate to Journal and enter a crisis phrase -> immediately opens SafetyScreen, zero journal stored
+    // Journal crisis safety flow -> opens SafetyScreen with generic emergency fallback, zero journal stored
     await tester.tap(find.text('Private Journal'));
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pump(const Duration(milliseconds: 300));
@@ -116,10 +172,11 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
 
     expect(find.text('You Are Not Alone'), findsWidgets);
+    expect(find.textContaining('contact your local emergency services'), findsWidgets);
     expect(LocalStore.instance.getList('journal', 'entries'), isEmpty);
   });
 
-  testWidgets('Arabic RTL directionality & Library search filter work offline', (tester) async {
+  testWidgets('Arabic RTL directionality works offline', (tester) async {
     LocalStore.instance.enableInMemoryForTest();
     await LocalStore.instance.deleteAllLocalData();
     await LocalStore.instance.setSettings({

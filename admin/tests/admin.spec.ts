@@ -18,12 +18,15 @@ test("Admin panel login, aggregate analytics, content workflow, helplines & feat
 
   await page.getByRole("button", { name: "Mark Reviewed" }).first().click();
   await expect(page.getByText("Item transitioned to reviewed.")).toBeVisible();
-  await page.getByRole("button", { name: "Publish" }).first().click();
+  await page.getByRole("button", { name: "Publish", exact: true }).first().click();
   await expect(page.getByText("Item transitioned to published.")).toBeVisible();
 
-  // Check Feature Flags tab: AI assistant starts disabled
+  await page.getByRole("button", { name: "Publish Signed Content Pack" }).click();
+  await expect(page.getByText(/Signed Content Pack v\d+ published/)).toBeVisible();
+
+  // Check Feature Flags tab: audio disabled until licenses confirmed
   await page.getByRole("button", { name: "Feature Flags" }).click();
-  await expect(page.getByText("ai_assistant_enabled")).toBeVisible();
+  await expect(page.getByText("audio_duas_enabled")).toBeVisible();
 
   // Check Helplines tab
   await page.getByRole("button", { name: "helplines" }).click();
