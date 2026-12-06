@@ -85,7 +85,7 @@ docker-compose up --build
 - [x] Phase 2 - Study Planner and Focus: subjects, exams, prayer-aware weekly plan, Pomodoro, session logs, streaks, local notifications, Ramadan mode.
 - [x] Phase 3 - Exam Stress and Emotional Support: mood check-in, breathing and grounding tools, overwhelmed flow, encrypted journal, checklists, advice articles, crisis safety flow with Bengali and English keyword detection and tests.
 - [x] Phase 4 - Motivation and Polish: motivation cards, badges, weekly reflection, share-as-image, audio for duas, animations, empty and error states.
-- [ ] Phase 5 - Admin Panel: roles, content CRUD, review workflow, audit log, helpline editor, feature flags, aggregate analytics.
+- [x] Phase 5 - Admin Panel: roles, content CRUD, review workflow, audit log, helpline editor, feature flags, aggregate analytics.
 - [ ] Phase 6 - Hardening: unit, widget, integration and end-to-end tests (target 80%+ coverage on backend and core logic), security review (OWASP, rate limiting, input validation, encryption check), accessibility audit, performance profiling, offline and low-network testing.
 - [ ] Phase 7 - Release: production deployment, environment config, backups, monitoring, privacy policy and terms, store listing assets and text, signed release build, scholar review checklist, user testing checklist with 10 students.
 - [ ] Phase 8 - Post-launch backlog (document only): more languages, widgets, study groups with moderation, parent/teacher view, optional AI retrieval assistant behind the safety rules.
