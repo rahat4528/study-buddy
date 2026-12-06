@@ -1,0 +1,5892 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Study Buddy API",
+    "description": "Study Buddy API \u2014 Exam Support for Muslim Students. Verified Quran & Sahih Hadith content, prayer-aware study planning, encrypted journaling, and bilingual crisis safety support.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/auth/register": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Register",
+        "operationId": "register_api_v1_auth_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Login",
+        "operationId": "login_api_v1_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Refresh",
+        "operationId": "refresh_api_v1_auth_refresh_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Logout",
+        "operationId": "logout_api_v1_auth_logout_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LogoutRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Get Me",
+        "operationId": "get_me_api_v1_auth_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/profile": {
+      "get": {
+        "tags": [
+          "Profile & Account"
+        ],
+        "summary": "Get Profile",
+        "operationId": "get_profile_api_v1_profile_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileOut"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Profile & Account"
+        ],
+        "summary": "Update Profile",
+        "operationId": "update_profile_api_v1_profile_patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/account/export": {
+      "get": {
+        "tags": [
+          "Profile & Account"
+        ],
+        "summary": "Export My Data",
+        "operationId": "export_my_data_api_v1_account_export_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountExportResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/account": {
+      "delete": {
+        "tags": [
+          "Profile & Account"
+        ],
+        "summary": "Delete My Account",
+        "operationId": "delete_my_account_api_v1_account_delete",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteAccountResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/content/daily": {
+      "get": {
+        "tags": [
+          "Islamic Content & Library"
+        ],
+        "summary": "Get Daily Content",
+        "operationId": "get_daily_content_api_v1_content_daily_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DailyContentResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/content/library": {
+      "get": {
+        "tags": [
+          "Islamic Content & Library"
+        ],
+        "summary": "Get Library",
+        "operationId": "get_library_api_v1_content_library_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tag"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LibraryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/content/duas": {
+      "get": {
+        "tags": [
+          "Islamic Content & Library"
+        ],
+        "summary": "Get Duas Hub",
+        "operationId": "get_duas_hub_api_v1_content_duas_get",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DuaItemOut"
+                  },
+                  "title": "Response Get Duas Hub Api V1 Content Duas Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/content/articles": {
+      "get": {
+        "tags": [
+          "Islamic Content & Library"
+        ],
+        "summary": "Get Articles",
+        "operationId": "get_articles_api_v1_content_articles_get",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ArticleOut"
+                  },
+                  "title": "Response Get Articles Api V1 Content Articles Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/content/favorites": {
+      "get": {
+        "tags": [
+          "Islamic Content & Library"
+        ],
+        "summary": "List Favorites",
+        "operationId": "list_favorites_api_v1_content_favorites_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/FavoriteOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Favorites Api V1 Content Favorites Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Islamic Content & Library"
+        ],
+        "summary": "Add Favorite",
+        "operationId": "add_favorite_api_v1_content_favorites_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FavoriteCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FavoriteOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/content/favorites/{content_type}/{content_id}": {
+      "delete": {
+        "tags": [
+          "Islamic Content & Library"
+        ],
+        "summary": "Remove Favorite",
+        "operationId": "remove_favorite_api_v1_content_favorites__content_type___content_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "content_type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Content Type"
+            }
+          },
+          {
+            "name": "content_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Content Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/planner/subjects": {
+      "get": {
+        "tags": [
+          "Study Planner"
+        ],
+        "summary": "List Subjects",
+        "operationId": "list_subjects_api_v1_planner_subjects_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SubjectOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Subjects Api V1 Planner Subjects Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Study Planner"
+        ],
+        "summary": "Create Subject",
+        "operationId": "create_subject_api_v1_planner_subjects_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubjectCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubjectOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/planner/subjects/{subject_id}": {
+      "delete": {
+        "tags": [
+          "Study Planner"
+        ],
+        "summary": "Delete Subject",
+        "operationId": "delete_subject_api_v1_planner_subjects__subject_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "subject_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Subject Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/planner/topics": {
+      "get": {
+        "tags": [
+          "Study Planner"
+        ],
+        "summary": "List Topics",
+        "operationId": "list_topics_api_v1_planner_topics_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "subject_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Subject Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TopicOut"
+                  },
+                  "title": "Response List Topics Api V1 Planner Topics Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Study Planner"
+        ],
+        "summary": "Create Topic",
+        "operationId": "create_topic_api_v1_planner_topics_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TopicCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TopicOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/planner/topics/{topic_id}": {
+      "patch": {
+        "tags": [
+          "Study Planner"
+        ],
+        "summary": "Update Topic",
+        "operationId": "update_topic_api_v1_planner_topics__topic_id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "topic_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Topic Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TopicUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TopicOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/planner/topics/{topic_id}/spaced-revision": {
+      "post": {
+        "tags": [
+          "Study Planner"
+        ],
+        "summary": "Advance Spaced Revision",
+        "operationId": "advance_spaced_revision_api_v1_planner_topics__topic_id__spaced_revision_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "topic_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Topic Id"
+            }
+          },
+          {
+            "name": "mastered_today",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Mastered Today"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TopicOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/planner/exams": {
+      "get": {
+        "tags": [
+          "Study Planner"
+        ],
+        "summary": "List Exams",
+        "operationId": "list_exams_api_v1_planner_exams_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ExamOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Exams Api V1 Planner Exams Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Study Planner"
+        ],
+        "summary": "Create Exam",
+        "operationId": "create_exam_api_v1_planner_exams_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExamCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/planner/exams/{exam_id}": {
+      "delete": {
+        "tags": [
+          "Study Planner"
+        ],
+        "summary": "Delete Exam",
+        "operationId": "delete_exam_api_v1_planner_exams__exam_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "exam_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Exam Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/planner/plan": {
+      "get": {
+        "tags": [
+          "Study Planner"
+        ],
+        "summary": "Get Weekly Plan",
+        "operationId": "get_weekly_plan_api_v1_planner_plan_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "week_start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Week Start"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PlanItemOut"
+                  },
+                  "title": "Response Get Weekly Plan Api V1 Planner Plan Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/planner/plan/generate": {
+      "post": {
+        "tags": [
+          "Study Planner"
+        ],
+        "summary": "Generate Plan",
+        "operationId": "generate_plan_api_v1_planner_plan_generate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WeeklyPlanGenerateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PlanItemOut"
+                  },
+                  "type": "array",
+                  "title": "Response Generate Plan Api V1 Planner Plan Generate Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/planner/plan/{item_id}": {
+      "patch": {
+        "tags": [
+          "Study Planner"
+        ],
+        "summary": "Update Plan Item",
+        "operationId": "update_plan_item_api_v1_planner_plan__item_id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanItemUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanItemOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/planner/plan/recover-missed": {
+      "post": {
+        "tags": [
+          "Study Planner"
+        ],
+        "summary": "Recover Missed",
+        "operationId": "recover_missed_api_v1_planner_plan_recover_missed_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "from_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "From Date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PlanItemOut"
+                  },
+                  "title": "Response Recover Missed Api V1 Planner Plan Recover Missed Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/planner/summary": {
+      "get": {
+        "tags": [
+          "Study Planner"
+        ],
+        "summary": "Weekly Summary",
+        "operationId": "weekly_summary_api_v1_planner_summary_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "week_start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Week Start"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeeklySummaryOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/focus/sessions": {
+      "get": {
+        "tags": [
+          "Focus & Motivation"
+        ],
+        "summary": "List Study Sessions",
+        "operationId": "list_study_sessions_api_v1_focus_sessions_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/StudySessionOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Study Sessions Api V1 Focus Sessions Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Focus & Motivation"
+        ],
+        "summary": "Log Study Session",
+        "operationId": "log_study_session_api_v1_focus_sessions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudySessionCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudySessionOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/focus/stats": {
+      "get": {
+        "tags": [
+          "Focus & Motivation"
+        ],
+        "summary": "Get Focus Stats",
+        "operationId": "get_focus_stats_api_v1_focus_stats_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FocusStatsOut"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/focus/motivation": {
+      "get": {
+        "tags": [
+          "Focus & Motivation"
+        ],
+        "summary": "Get Daily Motivation",
+        "operationId": "get_daily_motivation_api_v1_focus_motivation_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DailyMotivationOut"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/focus/reflections": {
+      "get": {
+        "tags": [
+          "Focus & Motivation"
+        ],
+        "summary": "List Reflections",
+        "operationId": "list_reflections_api_v1_focus_reflections_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/WeeklyReflectionOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Reflections Api V1 Focus Reflections Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Focus & Motivation"
+        ],
+        "summary": "Create Reflection",
+        "operationId": "create_reflection_api_v1_focus_reflections_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WeeklyReflectionCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeeklyReflectionOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/wellbeing/helplines": {
+      "get": {
+        "tags": [
+          "Wellbeing, Journal & Crisis Safety"
+        ],
+        "summary": "List Helplines",
+        "operationId": "list_helplines_api_v1_wellbeing_helplines_get",
+        "parameters": [
+          {
+            "name": "country_code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 8,
+              "default": "BD",
+              "title": "Country Code"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HelplineOut"
+                  },
+                  "title": "Response List Helplines Api V1 Wellbeing Helplines Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/wellbeing/mood-checkins": {
+      "get": {
+        "tags": [
+          "Wellbeing, Journal & Crisis Safety"
+        ],
+        "summary": "List Mood Checkins",
+        "operationId": "list_mood_checkins_api_v1_wellbeing_mood_checkins_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MoodCheckinOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Mood Checkins Api V1 Wellbeing Mood Checkins Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Wellbeing, Journal & Crisis Safety"
+        ],
+        "summary": "Create Mood Checkin",
+        "operationId": "create_mood_checkin_api_v1_wellbeing_mood_checkins_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoodCheckinCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MoodCheckinOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/wellbeing/journal": {
+      "get": {
+        "tags": [
+          "Wellbeing, Journal & Crisis Safety"
+        ],
+        "summary": "List Journal Entries",
+        "operationId": "list_journal_entries_api_v1_wellbeing_journal_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/JournalEntryOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Journal Entries Api V1 Wellbeing Journal Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Wellbeing, Journal & Crisis Safety"
+        ],
+        "summary": "Create Journal Entry",
+        "operationId": "create_journal_entry_api_v1_wellbeing_journal_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JournalEntryCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JournalEntryOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/wellbeing/journal/{entry_id}": {
+      "delete": {
+        "tags": [
+          "Wellbeing, Journal & Crisis Safety"
+        ],
+        "summary": "Delete Journal Entry",
+        "operationId": "delete_journal_entry_api_v1_wellbeing_journal__entry_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "entry_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Entry Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/wellbeing/overwhelmed": {
+      "post": {
+        "tags": [
+          "Wellbeing, Journal & Crisis Safety"
+        ],
+        "summary": "Overwhelmed Support",
+        "operationId": "overwhelmed_support_api_v1_wellbeing_overwhelmed_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OverwhelmedRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverwhelmedResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/assistant/retrieve": {
+      "post": {
+        "tags": [
+          "Optional Retrieval Assistant"
+        ],
+        "summary": "Retrieve Islamic Guidance",
+        "operationId": "retrieve_islamic_guidance_api_v1_assistant_retrieve_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssistantRetrieveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantRetrieveResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/content/{content_type}": {
+      "get": {
+        "tags": [
+          "Admin Panel (RBAC)"
+        ],
+        "summary": "List All Content For Admin",
+        "operationId": "list_all_content_for_admin_api_v1_admin_content__content_type__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "content_type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Content Type"
+            }
+          },
+          {
+            "name": "status_filter",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status Filter"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/content/quran": {
+      "post": {
+        "tags": [
+          "Admin Panel (RBAC)"
+        ],
+        "summary": "Create Quran Draft",
+        "operationId": "create_quran_draft_api_v1_admin_content_quran_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminQuranCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuranItemOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/content/hadith": {
+      "post": {
+        "tags": [
+          "Admin Panel (RBAC)"
+        ],
+        "summary": "Create Hadith Draft",
+        "operationId": "create_hadith_draft_api_v1_admin_content_hadith_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminHadithCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HadithItemOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/content/dua": {
+      "post": {
+        "tags": [
+          "Admin Panel (RBAC)"
+        ],
+        "summary": "Create Dua Draft",
+        "operationId": "create_dua_draft_api_v1_admin_content_dua_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminDuaCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuaItemOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/content/article": {
+      "post": {
+        "tags": [
+          "Admin Panel (RBAC)"
+        ],
+        "summary": "Create Article Draft",
+        "operationId": "create_article_draft_api_v1_admin_content_article_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminArticleCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArticleOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/content/{content_type}/{content_id}/review": {
+      "post": {
+        "tags": [
+          "Admin Panel (RBAC)"
+        ],
+        "summary": "Transition Content Status",
+        "operationId": "transition_content_status_api_v1_admin_content__content_type___content_id__review_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "content_type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Content Type"
+            }
+          },
+          {
+            "name": "content_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Content Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewTransitionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/content/{content_type}/{content_id}": {
+      "delete": {
+        "tags": [
+          "Admin Panel (RBAC)"
+        ],
+        "summary": "Delete Content Item",
+        "operationId": "delete_content_item_api_v1_admin_content__content_type___content_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "content_type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Content Type"
+            }
+          },
+          {
+            "name": "content_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Content Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/helplines": {
+      "get": {
+        "tags": [
+          "Admin Panel (RBAC)"
+        ],
+        "summary": "Admin List Helplines",
+        "operationId": "admin_list_helplines_api_v1_admin_helplines_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/HelplineOut"
+                  },
+                  "type": "array",
+                  "title": "Response Admin List Helplines Api V1 Admin Helplines Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Admin Panel (RBAC)"
+        ],
+        "summary": "Admin Create Helpline",
+        "operationId": "admin_create_helpline_api_v1_admin_helplines_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HelplineCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelplineOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/helplines/{helpline_id}": {
+      "patch": {
+        "tags": [
+          "Admin Panel (RBAC)"
+        ],
+        "summary": "Admin Update Helpline",
+        "operationId": "admin_update_helpline_api_v1_admin_helplines__helpline_id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "helpline_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Helpline Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HelplineCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelplineOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Admin Panel (RBAC)"
+        ],
+        "summary": "Admin Delete Helpline",
+        "operationId": "admin_delete_helpline_api_v1_admin_helplines__helpline_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "helpline_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Helpline Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/feature-flags": {
+      "get": {
+        "tags": [
+          "Admin Panel (RBAC)"
+        ],
+        "summary": "List Feature Flags",
+        "operationId": "list_feature_flags_api_v1_admin_feature_flags_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/FeatureFlagOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Feature Flags Api V1 Admin Feature Flags Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/feature-flags/{key}": {
+      "patch": {
+        "tags": [
+          "Admin Panel (RBAC)"
+        ],
+        "summary": "Update Feature Flag",
+        "operationId": "update_feature_flag_api_v1_admin_feature_flags__key__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeatureFlagUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeatureFlagOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/audit-logs": {
+      "get": {
+        "tags": [
+          "Admin Panel (RBAC)"
+        ],
+        "summary": "List Audit Logs",
+        "operationId": "list_audit_logs_api_v1_admin_audit_logs_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 100,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AuditLogOut"
+                  },
+                  "title": "Response List Audit Logs Api V1 Admin Audit Logs Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/analytics": {
+      "get": {
+        "tags": [
+          "Admin Panel (RBAC)"
+        ],
+        "summary": "Get Aggregate Analytics",
+        "description": "Anonymous aggregate counts only. Zero individual journal or mood records.",
+        "operationId": "get_aggregate_analytics_api_v1_admin_analytics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AggregateAnalyticsOut"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Health Check",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health Check Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AccountExportResponse": {
+        "properties": {
+          "exported_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Exported At"
+          },
+          "user": {
+            "type": "object",
+            "title": "User"
+          },
+          "profile": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile"
+          },
+          "subjects": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Subjects"
+          },
+          "topics": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Topics"
+          },
+          "exams": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Exams"
+          },
+          "plan_items": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Plan Items"
+          },
+          "study_sessions": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Study Sessions"
+          },
+          "mood_checkins": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Mood Checkins"
+          },
+          "journal_entries": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Journal Entries"
+          },
+          "favorites": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Favorites"
+          },
+          "weekly_reflections": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Weekly Reflections"
+          },
+          "badges": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Badges"
+          }
+        },
+        "type": "object",
+        "required": [
+          "exported_at",
+          "user",
+          "profile",
+          "subjects",
+          "topics",
+          "exams",
+          "plan_items",
+          "study_sessions",
+          "mood_checkins",
+          "journal_entries",
+          "favorites",
+          "weekly_reflections",
+          "badges"
+        ],
+        "title": "AccountExportResponse"
+      },
+      "AdminArticleCreate": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 2,
+            "title": "Slug"
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 2,
+            "title": "Category"
+          },
+          "title_en": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title En"
+          },
+          "title_bn": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title Bn"
+          },
+          "summary_en": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Summary En"
+          },
+          "body_en": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Body En"
+          },
+          "body_bn": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Body Bn"
+          },
+          "read_time_minutes": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 1.0,
+            "title": "Read Time Minutes",
+            "default": 3
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "category",
+          "title_en",
+          "title_bn",
+          "summary_en",
+          "body_en",
+          "body_bn"
+        ],
+        "title": "AdminArticleCreate"
+      },
+      "AdminDuaCreate": {
+        "properties": {
+          "category": {
+            "type": "string",
+            "pattern": "^(before_study|increase_knowledge|ease_difficulty|exam_hall|anxiety|after_results)$",
+            "title": "Category"
+          },
+          "title_en": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title En"
+          },
+          "title_bn": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title Bn"
+          },
+          "arabic_text": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Arabic Text"
+          },
+          "transliteration": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Transliteration"
+          },
+          "translation_en": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Translation En"
+          },
+          "translation_bn": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Translation Bn"
+          },
+          "translation_ur": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Translation Ur"
+          },
+          "reference": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 3,
+            "title": "Reference"
+          },
+          "source_name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Source Name"
+          },
+          "source_license": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Source License"
+          },
+          "audio_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audio Url"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags"
+          }
+        },
+        "type": "object",
+        "required": [
+          "category",
+          "title_en",
+          "title_bn",
+          "arabic_text",
+          "transliteration",
+          "translation_en",
+          "translation_bn",
+          "translation_ur",
+          "reference",
+          "source_name",
+          "source_license"
+        ],
+        "title": "AdminDuaCreate"
+      },
+      "AdminHadithCreate": {
+        "properties": {
+          "collection": {
+            "type": "string",
+            "pattern": "^(Sahih al-Bukhari|Sahih Muslim)$",
+            "title": "Collection"
+          },
+          "book_number": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Book Number"
+          },
+          "book_name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Book Name"
+          },
+          "hadith_number": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Hadith Number"
+          },
+          "reference": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 3,
+            "title": "Reference"
+          },
+          "narrator": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Narrator"
+          },
+          "arabic_text": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Arabic Text"
+          },
+          "translation_en": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Translation En"
+          },
+          "translation_bn": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Translation Bn"
+          },
+          "translation_ur": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Translation Ur"
+          },
+          "source_name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Source Name"
+          },
+          "source_license": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Source License"
+          },
+          "source_url": {
+            "type": "string",
+            "maxLength": 300,
+            "title": "Source Url",
+            "default": ""
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags"
+          }
+        },
+        "type": "object",
+        "required": [
+          "collection",
+          "book_number",
+          "book_name",
+          "hadith_number",
+          "reference",
+          "narrator",
+          "arabic_text",
+          "translation_en",
+          "translation_bn",
+          "translation_ur",
+          "source_name",
+          "source_license"
+        ],
+        "title": "AdminHadithCreate"
+      },
+      "AdminQuranCreate": {
+        "properties": {
+          "surah_number": {
+            "type": "integer",
+            "maximum": 114.0,
+            "minimum": 1.0,
+            "title": "Surah Number"
+          },
+          "ayah_number": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Ayah Number"
+          },
+          "surah_name_en": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Surah Name En"
+          },
+          "surah_name_ar": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Surah Name Ar"
+          },
+          "reference": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 3,
+            "title": "Reference"
+          },
+          "arabic_text": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Arabic Text"
+          },
+          "translation_en": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Translation En"
+          },
+          "translation_bn": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Translation Bn"
+          },
+          "translation_ur": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Translation Ur"
+          },
+          "source_name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Source Name"
+          },
+          "source_license": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Source License"
+          },
+          "source_url": {
+            "type": "string",
+            "maxLength": 300,
+            "title": "Source Url",
+            "default": ""
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags"
+          }
+        },
+        "type": "object",
+        "required": [
+          "surah_number",
+          "ayah_number",
+          "surah_name_en",
+          "surah_name_ar",
+          "reference",
+          "arabic_text",
+          "translation_en",
+          "translation_bn",
+          "translation_ur",
+          "source_name",
+          "source_license"
+        ],
+        "title": "AdminQuranCreate"
+      },
+      "AggregateAnalyticsOut": {
+        "properties": {
+          "total_users": {
+            "type": "integer",
+            "title": "Total Users"
+          },
+          "total_study_sessions": {
+            "type": "integer",
+            "title": "Total Study Sessions"
+          },
+          "total_study_minutes": {
+            "type": "integer",
+            "title": "Total Study Minutes"
+          },
+          "published_quran": {
+            "type": "integer",
+            "title": "Published Quran"
+          },
+          "published_hadith": {
+            "type": "integer",
+            "title": "Published Hadith"
+          },
+          "published_duas": {
+            "type": "integer",
+            "title": "Published Duas"
+          },
+          "published_articles": {
+            "type": "integer",
+            "title": "Published Articles"
+          },
+          "pending_review_count": {
+            "type": "integer",
+            "title": "Pending Review Count"
+          },
+          "popular_topics": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Popular Topics"
+          },
+          "privacy_note": {
+            "type": "string",
+            "title": "Privacy Note",
+            "default": "Aggregate counts only. Individual journals and mood entries are never exposed to admins."
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_users",
+          "total_study_sessions",
+          "total_study_minutes",
+          "published_quran",
+          "published_hadith",
+          "published_duas",
+          "published_articles",
+          "pending_review_count",
+          "popular_topics"
+        ],
+        "title": "AggregateAnalyticsOut"
+      },
+      "ArticleOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "title_en": {
+            "type": "string",
+            "title": "Title En"
+          },
+          "title_bn": {
+            "type": "string",
+            "title": "Title Bn"
+          },
+          "summary_en": {
+            "type": "string",
+            "title": "Summary En"
+          },
+          "body_en": {
+            "type": "string",
+            "title": "Body En"
+          },
+          "body_bn": {
+            "type": "string",
+            "title": "Body Bn"
+          },
+          "read_time_minutes": {
+            "type": "integer",
+            "title": "Read Time Minutes"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "verified_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verified By"
+          },
+          "reviewed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed At"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "slug",
+          "category",
+          "title_en",
+          "title_bn",
+          "summary_en",
+          "body_en",
+          "body_bn",
+          "read_time_minutes",
+          "status",
+          "verified_by",
+          "reviewed_at"
+        ],
+        "title": "ArticleOut"
+      },
+      "AssistantRetrieveRequest": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Message"
+          },
+          "country_code": {
+            "type": "string",
+            "maxLength": 8,
+            "minLength": 2,
+            "title": "Country Code",
+            "default": "BD"
+          }
+        },
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "AssistantRetrieveRequest"
+      },
+      "AssistantRetrieveResponse": {
+        "properties": {
+          "language": {
+            "type": "string",
+            "title": "Language"
+          },
+          "crisis_safety": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CrisisSafetyPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reply": {
+            "type": "string",
+            "title": "Reply"
+          },
+          "quran_items": {
+            "items": {
+              "$ref": "#/components/schemas/QuranItemOut"
+            },
+            "type": "array",
+            "title": "Quran Items"
+          },
+          "hadith_items": {
+            "items": {
+              "$ref": "#/components/schemas/HadithItemOut"
+            },
+            "type": "array",
+            "title": "Hadith Items"
+          },
+          "dua_items": {
+            "items": {
+              "$ref": "#/components/schemas/DuaItemOut"
+            },
+            "type": "array",
+            "title": "Dua Items"
+          },
+          "scholar_notice": {
+            "type": "string",
+            "title": "Scholar Notice",
+            "default": "For religious rulings, consult a qualified scholar."
+          }
+        },
+        "type": "object",
+        "required": [
+          "language",
+          "reply"
+        ],
+        "title": "AssistantRetrieveResponse"
+      },
+      "AuditLogOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "target_type": {
+            "type": "string",
+            "title": "Target Type"
+          },
+          "target_id": {
+            "type": "string",
+            "title": "Target Id"
+          },
+          "details": {
+            "type": "object",
+            "title": "Details"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "actor_email",
+          "action",
+          "target_type",
+          "target_id",
+          "details",
+          "created_at"
+        ],
+        "title": "AuditLogOut"
+      },
+      "BlockedWindow": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 64,
+            "title": "Label"
+          },
+          "start_time": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "title": "Start Time"
+          },
+          "end_time": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "title": "End Time"
+          },
+          "day_of_week": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 6.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Day Of Week"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "start_time",
+          "end_time"
+        ],
+        "title": "BlockedWindow",
+        "description": "Prayer, Jumuah, or Ramadan suhoor/iftar/taraweeh interval computed offline on device."
+      },
+      "CrisisSafetyPayload": {
+        "properties": {
+          "crisis_detected": {
+            "type": "boolean",
+            "title": "Crisis Detected"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language"
+          },
+          "gentle_message": {
+            "type": "string",
+            "title": "Gentle Message"
+          },
+          "trusted_person_prompt": {
+            "type": "string",
+            "title": "Trusted Person Prompt"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer",
+            "default": "Study Buddy provides wellbeing support, not medical diagnosis or therapy."
+          },
+          "helplines": {
+            "items": {
+              "$ref": "#/components/schemas/HelplineOut"
+            },
+            "type": "array",
+            "title": "Helplines"
+          }
+        },
+        "type": "object",
+        "required": [
+          "crisis_detected",
+          "language",
+          "gentle_message",
+          "trusted_person_prompt",
+          "helplines"
+        ],
+        "title": "CrisisSafetyPayload"
+      },
+      "DailyContentResponse": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "ayah": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuranItemOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hadith": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HadithItemOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dua": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DuaItemOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scholar_notice": {
+            "type": "string",
+            "title": "Scholar Notice",
+            "default": "For religious rulings, consult a qualified scholar."
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "ayah",
+          "hadith",
+          "dua"
+        ],
+        "title": "DailyContentResponse"
+      },
+      "DailyMotivationOut": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "niyyah_statement": {
+            "type": "string",
+            "title": "Niyyah Statement"
+          },
+          "why_i_study": {
+            "type": "string",
+            "title": "Why I Study"
+          },
+          "motivation_title": {
+            "type": "string",
+            "title": "Motivation Title"
+          },
+          "motivation_message": {
+            "type": "string",
+            "title": "Motivation Message"
+          },
+          "arabic_reminder": {
+            "type": "string",
+            "title": "Arabic Reminder"
+          },
+          "reference": {
+            "type": "string",
+            "title": "Reference"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "niyyah_statement",
+          "why_i_study",
+          "motivation_title",
+          "motivation_message",
+          "arabic_reminder",
+          "reference"
+        ],
+        "title": "DailyMotivationOut"
+      },
+      "DeleteAccountResponse": {
+        "properties": {
+          "deleted": {
+            "type": "boolean",
+            "title": "Deleted"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "deleted",
+          "message"
+        ],
+        "title": "DeleteAccountResponse"
+      },
+      "DuaItemOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "title_en": {
+            "type": "string",
+            "title": "Title En"
+          },
+          "title_bn": {
+            "type": "string",
+            "title": "Title Bn"
+          },
+          "arabic_text": {
+            "type": "string",
+            "title": "Arabic Text"
+          },
+          "transliteration": {
+            "type": "string",
+            "title": "Transliteration"
+          },
+          "translation_en": {
+            "type": "string",
+            "title": "Translation En"
+          },
+          "translation_bn": {
+            "type": "string",
+            "title": "Translation Bn"
+          },
+          "translation_ur": {
+            "type": "string",
+            "title": "Translation Ur"
+          },
+          "reference": {
+            "type": "string",
+            "title": "Reference"
+          },
+          "source_name": {
+            "type": "string",
+            "title": "Source Name"
+          },
+          "source_license": {
+            "type": "string",
+            "title": "Source License"
+          },
+          "audio_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audio Url"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "verified_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verified By"
+          },
+          "reviewed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed At"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "title_en",
+          "title_bn",
+          "arabic_text",
+          "transliteration",
+          "translation_en",
+          "translation_bn",
+          "translation_ur",
+          "reference",
+          "source_name",
+          "source_license",
+          "audio_url",
+          "status",
+          "verified_by",
+          "reviewed_at"
+        ],
+        "title": "DuaItemOut"
+      },
+      "ExamCreate": {
+        "properties": {
+          "subject_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject Id"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "exam_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Exam Date"
+          },
+          "target_grade": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 32
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Grade"
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 1000,
+            "title": "Notes",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "exam_date"
+        ],
+        "title": "ExamCreate"
+      },
+      "ExamOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "subject_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "exam_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Exam Date"
+          },
+          "target_grade": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Grade"
+          },
+          "notes": {
+            "type": "string",
+            "title": "Notes"
+          },
+          "days_remaining": {
+            "type": "integer",
+            "title": "Days Remaining",
+            "default": 0
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "subject_id",
+          "title",
+          "exam_date",
+          "target_grade",
+          "notes",
+          "created_at"
+        ],
+        "title": "ExamOut"
+      },
+      "FavoriteCreateRequest": {
+        "properties": {
+          "content_type": {
+            "type": "string",
+            "pattern": "^(quran|hadith|dua|article)$",
+            "title": "Content Type"
+          },
+          "content_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Content Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "content_type",
+          "content_id"
+        ],
+        "title": "FavoriteCreateRequest"
+      },
+      "FavoriteOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "content_type": {
+            "type": "string",
+            "title": "Content Type"
+          },
+          "content_id": {
+            "type": "string",
+            "title": "Content Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "content_type",
+          "content_id",
+          "created_at"
+        ],
+        "title": "FavoriteOut"
+      },
+      "FeatureFlagOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "key",
+          "enabled",
+          "description",
+          "updated_at"
+        ],
+        "title": "FeatureFlagOut"
+      },
+      "FeatureFlagUpdate": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "enabled"
+        ],
+        "title": "FeatureFlagUpdate"
+      },
+      "FocusStatsOut": {
+        "properties": {
+          "total_sessions": {
+            "type": "integer",
+            "title": "Total Sessions"
+          },
+          "total_minutes": {
+            "type": "integer",
+            "title": "Total Minutes"
+          },
+          "today_minutes": {
+            "type": "integer",
+            "title": "Today Minutes"
+          },
+          "current_streak_days": {
+            "type": "integer",
+            "title": "Current Streak Days"
+          },
+          "longest_streak_days": {
+            "type": "integer",
+            "title": "Longest Streak Days"
+          },
+          "gentle_encouragement": {
+            "type": "string",
+            "title": "Gentle Encouragement"
+          },
+          "badges": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Badges"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_sessions",
+          "total_minutes",
+          "today_minutes",
+          "current_streak_days",
+          "longest_streak_days",
+          "gentle_encouragement",
+          "badges"
+        ],
+        "title": "FocusStatsOut"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HadithItemOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "collection": {
+            "type": "string",
+            "title": "Collection"
+          },
+          "book_number": {
+            "type": "integer",
+            "title": "Book Number"
+          },
+          "book_name": {
+            "type": "string",
+            "title": "Book Name"
+          },
+          "hadith_number": {
+            "type": "string",
+            "title": "Hadith Number"
+          },
+          "reference": {
+            "type": "string",
+            "title": "Reference"
+          },
+          "narrator": {
+            "type": "string",
+            "title": "Narrator"
+          },
+          "arabic_text": {
+            "type": "string",
+            "title": "Arabic Text"
+          },
+          "translation_en": {
+            "type": "string",
+            "title": "Translation En"
+          },
+          "translation_bn": {
+            "type": "string",
+            "title": "Translation Bn"
+          },
+          "translation_ur": {
+            "type": "string",
+            "title": "Translation Ur"
+          },
+          "source_name": {
+            "type": "string",
+            "title": "Source Name"
+          },
+          "source_license": {
+            "type": "string",
+            "title": "Source License"
+          },
+          "source_url": {
+            "type": "string",
+            "title": "Source Url"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "verified_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verified By"
+          },
+          "reviewed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed At"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "collection",
+          "book_number",
+          "book_name",
+          "hadith_number",
+          "reference",
+          "narrator",
+          "arabic_text",
+          "translation_en",
+          "translation_bn",
+          "translation_ur",
+          "source_name",
+          "source_license",
+          "source_url",
+          "status",
+          "verified_by",
+          "reviewed_at"
+        ],
+        "title": "HadithItemOut"
+      },
+      "HelplineCreate": {
+        "properties": {
+          "country_code": {
+            "type": "string",
+            "maxLength": 8,
+            "minLength": 2,
+            "title": "Country Code"
+          },
+          "country_name": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Country Name"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 2,
+            "title": "Name"
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 2,
+            "title": "Phone"
+          },
+          "sms_or_chat": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sms Or Chat"
+          },
+          "hours": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Hours",
+            "default": "24/7"
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 1000,
+            "title": "Notes",
+            "default": ""
+          },
+          "is_emergency": {
+            "type": "boolean",
+            "title": "Is Emergency",
+            "default": false
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "country_code",
+          "country_name",
+          "name",
+          "phone"
+        ],
+        "title": "HelplineCreate"
+      },
+      "HelplineOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "country_code": {
+            "type": "string",
+            "title": "Country Code"
+          },
+          "country_name": {
+            "type": "string",
+            "title": "Country Name"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "phone": {
+            "type": "string",
+            "title": "Phone"
+          },
+          "sms_or_chat": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sms Or Chat"
+          },
+          "hours": {
+            "type": "string",
+            "title": "Hours"
+          },
+          "notes": {
+            "type": "string",
+            "title": "Notes"
+          },
+          "is_emergency": {
+            "type": "boolean",
+            "title": "Is Emergency"
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "country_code",
+          "country_name",
+          "name",
+          "phone",
+          "sms_or_chat",
+          "hours",
+          "notes",
+          "is_emergency",
+          "is_active"
+        ],
+        "title": "HelplineOut"
+      },
+      "JournalEntryCreate": {
+        "properties": {
+          "prompt_type": {
+            "type": "string",
+            "pattern": "^(gratitude|worry_dump|what_i_can_control|free|freeform)$",
+            "title": "Prompt Type",
+            "default": "free"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Title",
+            "default": ""
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 8000,
+            "minLength": 1,
+            "title": "Content"
+          },
+          "country_code": {
+            "type": "string",
+            "maxLength": 8,
+            "minLength": 2,
+            "title": "Country Code",
+            "default": "BD"
+          }
+        },
+        "type": "object",
+        "required": [
+          "content"
+        ],
+        "title": "JournalEntryCreate"
+      },
+      "JournalEntryOut": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "prompt_type": {
+            "type": "string",
+            "title": "Prompt Type"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "content": {
+            "type": "string",
+            "title": "Content"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          },
+          "crisis_safety": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CrisisSafetyPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "prompt_type",
+          "title",
+          "content"
+        ],
+        "title": "JournalEntryOut"
+      },
+      "LibraryResponse": {
+        "properties": {
+          "tags": {
+            "items": {
+              "$ref": "#/components/schemas/TagOut"
+            },
+            "type": "array",
+            "title": "Tags"
+          },
+          "quran_items": {
+            "items": {
+              "$ref": "#/components/schemas/QuranItemOut"
+            },
+            "type": "array",
+            "title": "Quran Items"
+          },
+          "hadith_items": {
+            "items": {
+              "$ref": "#/components/schemas/HadithItemOut"
+            },
+            "type": "array",
+            "title": "Hadith Items"
+          },
+          "dua_items": {
+            "items": {
+              "$ref": "#/components/schemas/DuaItemOut"
+            },
+            "type": "array",
+            "title": "Dua Items"
+          },
+          "articles": {
+            "items": {
+              "$ref": "#/components/schemas/ArticleOut"
+            },
+            "type": "array",
+            "title": "Articles"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tags",
+          "quran_items",
+          "hadith_items",
+          "dua_items",
+          "articles"
+        ],
+        "title": "LibraryResponse"
+      },
+      "LoginRequest": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "LoginRequest"
+      },
+      "LogoutRequest": {
+        "properties": {
+          "refresh_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refresh Token"
+          }
+        },
+        "type": "object",
+        "title": "LogoutRequest"
+      },
+      "MoodCheckinCreate": {
+        "properties": {
+          "mood_score": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Mood Score"
+          },
+          "emotion_label": {
+            "type": "string",
+            "pattern": "^(calm|hopeful|tired|anxious|overwhelmed)$",
+            "title": "Emotion Label",
+            "default": "anxious"
+          },
+          "stress_level": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Stress Level",
+            "default": 3
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Note",
+            "default": ""
+          },
+          "country_code": {
+            "type": "string",
+            "maxLength": 8,
+            "minLength": 2,
+            "title": "Country Code",
+            "default": "BD"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mood_score"
+        ],
+        "title": "MoodCheckinCreate"
+      },
+      "MoodCheckinOut": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "mood_score": {
+            "type": "integer",
+            "title": "Mood Score"
+          },
+          "emotion_label": {
+            "type": "string",
+            "title": "Emotion Label"
+          },
+          "stress_level": {
+            "type": "integer",
+            "title": "Stress Level"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "crisis_safety": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CrisisSafetyPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "mood_score",
+          "emotion_label",
+          "stress_level",
+          "note"
+        ],
+        "title": "MoodCheckinOut"
+      },
+      "OverwhelmedRequest": {
+        "properties": {
+          "feeling": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Feeling",
+            "default": "anxious"
+          },
+          "hours_until_exam": {
+            "type": "integer",
+            "maximum": 2000.0,
+            "minimum": 0.0,
+            "title": "Hours Until Exam",
+            "default": 24
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Message",
+            "default": ""
+          },
+          "country_code": {
+            "type": "string",
+            "maxLength": 8,
+            "minLength": 2,
+            "title": "Country Code",
+            "default": "BD"
+          }
+        },
+        "type": "object",
+        "title": "OverwhelmedRequest"
+      },
+      "OverwhelmedResponse": {
+        "properties": {
+          "language": {
+            "type": "string",
+            "title": "Language"
+          },
+          "crisis_safety": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CrisisSafetyPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "direct_reply": {
+            "type": "string",
+            "title": "Direct Reply"
+          },
+          "practical_steps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Practical Steps"
+          },
+          "ayah": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuranItemOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hadith": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HadithItemOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dua": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DuaItemOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scholar_notice": {
+            "type": "string",
+            "title": "Scholar Notice",
+            "default": "For religious rulings, consult a qualified scholar."
+          }
+        },
+        "type": "object",
+        "required": [
+          "language",
+          "direct_reply",
+          "practical_steps"
+        ],
+        "title": "OverwhelmedResponse"
+      },
+      "PlanItemOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "subject_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject Id"
+          },
+          "topic_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topic Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "scheduled_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Scheduled Date"
+          },
+          "start_time": {
+            "type": "string",
+            "title": "Start Time"
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "title": "Duration Minutes"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "is_revision": {
+            "type": "boolean",
+            "title": "Is Revision"
+          },
+          "ramadan_slot": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ramadan Slot"
+          },
+          "sort_order": {
+            "type": "integer",
+            "title": "Sort Order"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "subject_id",
+          "topic_id",
+          "title",
+          "scheduled_date",
+          "start_time",
+          "duration_minutes",
+          "status",
+          "is_revision",
+          "ramadan_slot",
+          "sort_order",
+          "created_at"
+        ],
+        "title": "PlanItemOut"
+      },
+      "PlanItemUpdate": {
+        "properties": {
+          "scheduled_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scheduled Date"
+          },
+          "start_time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Time"
+          },
+          "duration_minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 240.0,
+                "minimum": 15.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Minutes"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(planned|completed|missed|rescheduled|recovered)$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "sort_order": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sort Order"
+          }
+        },
+        "type": "object",
+        "title": "PlanItemUpdate"
+      },
+      "ProfileOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "user_id": {
+            "type": "string",
+            "title": "User Id"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "self_confirmed_muslim_student": {
+            "type": "boolean",
+            "title": "Self Confirmed Muslim Student"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language"
+          },
+          "translation_lang": {
+            "type": "string",
+            "title": "Translation Lang"
+          },
+          "education_level": {
+            "type": "string",
+            "title": "Education Level"
+          },
+          "daily_study_hours_goal": {
+            "type": "number",
+            "title": "Daily Study Hours Goal"
+          },
+          "country_code": {
+            "type": "string",
+            "title": "Country Code"
+          },
+          "prayer_method": {
+            "type": "string",
+            "title": "Prayer Method"
+          },
+          "prayer_madhab": {
+            "type": "string",
+            "title": "Prayer Madhab"
+          },
+          "ramadan_mode": {
+            "type": "boolean",
+            "title": "Ramadan Mode"
+          },
+          "notifications_enabled": {
+            "type": "boolean",
+            "title": "Notifications Enabled"
+          },
+          "wellbeing_disclaimer_accepted": {
+            "type": "boolean",
+            "title": "Wellbeing Disclaimer Accepted"
+          },
+          "niyyah_statement": {
+            "type": "string",
+            "title": "Niyyah Statement"
+          },
+          "why_i_study": {
+            "type": "string",
+            "title": "Why I Study"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "user_id",
+          "display_name",
+          "self_confirmed_muslim_student",
+          "language",
+          "translation_lang",
+          "education_level",
+          "daily_study_hours_goal",
+          "country_code",
+          "prayer_method",
+          "prayer_madhab",
+          "ramadan_mode",
+          "notifications_enabled",
+          "wellbeing_disclaimer_accepted",
+          "niyyah_statement",
+          "why_i_study",
+          "updated_at"
+        ],
+        "title": "ProfileOut"
+      },
+      "ProfileUpdateRequest": {
+        "properties": {
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name"
+          },
+          "self_confirmed_muslim_student": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Self Confirmed Muslim Student"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(en|bn|ar|ur)$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "translation_lang": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(en|bn|ur)$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Translation Lang"
+          },
+          "education_level": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Education Level"
+          },
+          "daily_study_hours_goal": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 16.0,
+                "minimum": 0.5
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Daily Study Hours Goal"
+          },
+          "country_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 8,
+                "minLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country Code"
+          },
+          "prayer_method": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prayer Method"
+          },
+          "prayer_madhab": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(shafi|hanafi)$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prayer Madhab"
+          },
+          "ramadan_mode": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ramadan Mode"
+          },
+          "notifications_enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notifications Enabled"
+          },
+          "wellbeing_disclaimer_accepted": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wellbeing Disclaimer Accepted"
+          },
+          "niyyah_statement": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Niyyah Statement"
+          },
+          "why_i_study": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Why I Study"
+          }
+        },
+        "type": "object",
+        "title": "ProfileUpdateRequest"
+      },
+      "QuranItemOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "surah_number": {
+            "type": "integer",
+            "title": "Surah Number"
+          },
+          "ayah_number": {
+            "type": "integer",
+            "title": "Ayah Number"
+          },
+          "surah_name_en": {
+            "type": "string",
+            "title": "Surah Name En"
+          },
+          "surah_name_ar": {
+            "type": "string",
+            "title": "Surah Name Ar"
+          },
+          "reference": {
+            "type": "string",
+            "title": "Reference"
+          },
+          "arabic_text": {
+            "type": "string",
+            "title": "Arabic Text"
+          },
+          "translation_en": {
+            "type": "string",
+            "title": "Translation En"
+          },
+          "translation_bn": {
+            "type": "string",
+            "title": "Translation Bn"
+          },
+          "translation_ur": {
+            "type": "string",
+            "title": "Translation Ur"
+          },
+          "source_name": {
+            "type": "string",
+            "title": "Source Name"
+          },
+          "source_license": {
+            "type": "string",
+            "title": "Source License"
+          },
+          "source_url": {
+            "type": "string",
+            "title": "Source Url"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "verified_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verified By"
+          },
+          "reviewed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed At"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "surah_number",
+          "ayah_number",
+          "surah_name_en",
+          "surah_name_ar",
+          "reference",
+          "arabic_text",
+          "translation_en",
+          "translation_bn",
+          "translation_ur",
+          "source_name",
+          "source_license",
+          "source_url",
+          "status",
+          "verified_by",
+          "reviewed_at"
+        ],
+        "title": "QuranItemOut"
+      },
+      "RefreshRequest": {
+        "properties": {
+          "refresh_token": {
+            "type": "string",
+            "minLength": 10,
+            "title": "Refresh Token"
+          }
+        },
+        "type": "object",
+        "required": [
+          "refresh_token"
+        ],
+        "title": "RefreshRequest"
+      },
+      "RegisterRequest": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 8,
+            "title": "Password"
+          },
+          "display_name": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Display Name",
+            "default": "Student"
+          },
+          "self_confirmed_muslim_student": {
+            "type": "boolean",
+            "title": "Self Confirmed Muslim Student",
+            "default": true
+          },
+          "language": {
+            "type": "string",
+            "pattern": "^(en|bn|ar|ur)$",
+            "title": "Language",
+            "default": "en"
+          },
+          "education_level": {
+            "type": "string",
+            "maxLength": 64,
+            "title": "Education Level",
+            "default": "university"
+          },
+          "country_code": {
+            "type": "string",
+            "maxLength": 8,
+            "minLength": 2,
+            "title": "Country Code",
+            "default": "BD"
+          },
+          "wellbeing_disclaimer_accepted": {
+            "type": "boolean",
+            "title": "Wellbeing Disclaimer Accepted",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "RegisterRequest"
+      },
+      "ReviewTransitionRequest": {
+        "properties": {
+          "to_status": {
+            "type": "string",
+            "pattern": "^(draft|reviewed|published)$",
+            "title": "To Status"
+          },
+          "verified_by": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Verified By",
+            "default": ""
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 1000,
+            "title": "Notes",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "to_status"
+        ],
+        "title": "ReviewTransitionRequest"
+      },
+      "StudySessionCreate": {
+        "properties": {
+          "subject_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject Id"
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "maximum": 300.0,
+            "minimum": 1.0,
+            "title": "Duration Minutes"
+          },
+          "pomodoro_cycles": {
+            "type": "integer",
+            "maximum": 16.0,
+            "minimum": 1.0,
+            "title": "Pomodoro Cycles",
+            "default": 1
+          },
+          "paused_for_prayer": {
+            "type": "boolean",
+            "title": "Paused For Prayer",
+            "default": false
+          },
+          "ambient_mode": {
+            "type": "string",
+            "maxLength": 32,
+            "title": "Ambient Mode",
+            "default": "silence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "duration_minutes"
+        ],
+        "title": "StudySessionCreate"
+      },
+      "StudySessionOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "subject_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject Id"
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "title": "Duration Minutes"
+          },
+          "pomodoro_cycles": {
+            "type": "integer",
+            "title": "Pomodoro Cycles"
+          },
+          "paused_for_prayer": {
+            "type": "boolean",
+            "title": "Paused For Prayer"
+          },
+          "ambient_mode": {
+            "type": "string",
+            "title": "Ambient Mode"
+          },
+          "completed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Completed At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "subject_id",
+          "duration_minutes",
+          "pomodoro_cycles",
+          "paused_for_prayer",
+          "ambient_mode",
+          "completed_at"
+        ],
+        "title": "StudySessionOut"
+      },
+      "SubjectCreate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "color_hex": {
+            "type": "string",
+            "maxLength": 16,
+            "title": "Color Hex",
+            "default": "#2E7D5B"
+          },
+          "difficulty": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Difficulty",
+            "default": 3
+          },
+          "priority": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Priority",
+            "default": 3
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "SubjectCreate"
+      },
+      "SubjectOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "color_hex": {
+            "type": "string",
+            "title": "Color Hex"
+          },
+          "difficulty": {
+            "type": "integer",
+            "title": "Difficulty"
+          },
+          "priority": {
+            "type": "integer",
+            "title": "Priority"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "color_hex",
+          "difficulty",
+          "priority",
+          "created_at"
+        ],
+        "title": "SubjectOut"
+      },
+      "TagOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name_en": {
+            "type": "string",
+            "title": "Name En"
+          },
+          "name_bn": {
+            "type": "string",
+            "title": "Name Bn"
+          },
+          "name_ar": {
+            "type": "string",
+            "title": "Name Ar"
+          },
+          "name_ur": {
+            "type": "string",
+            "title": "Name Ur"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "slug",
+          "name_en",
+          "name_bn",
+          "name_ar",
+          "name_ur"
+        ],
+        "title": "TagOut"
+      },
+      "TokenResponse": {
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "title": "Access Token"
+          },
+          "refresh_token": {
+            "type": "string",
+            "title": "Refresh Token"
+          },
+          "token_type": {
+            "type": "string",
+            "title": "Token Type",
+            "default": "bearer"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_token",
+          "refresh_token",
+          "user"
+        ],
+        "title": "TokenResponse"
+      },
+      "TopicCreate": {
+        "properties": {
+          "subject_id": {
+            "type": "string",
+            "title": "Subject Id"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "difficulty": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Difficulty",
+            "default": 3
+          },
+          "priority": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Priority",
+            "default": 3
+          },
+          "estimated_minutes": {
+            "type": "integer",
+            "maximum": 300.0,
+            "minimum": 10.0,
+            "title": "Estimated Minutes",
+            "default": 45
+          }
+        },
+        "type": "object",
+        "required": [
+          "subject_id",
+          "title"
+        ],
+        "title": "TopicCreate"
+      },
+      "TopicOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "subject_id": {
+            "type": "string",
+            "title": "Subject Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "difficulty": {
+            "type": "integer",
+            "title": "Difficulty"
+          },
+          "priority": {
+            "type": "integer",
+            "title": "Priority"
+          },
+          "estimated_minutes": {
+            "type": "integer",
+            "title": "Estimated Minutes"
+          },
+          "completed": {
+            "type": "boolean",
+            "title": "Completed"
+          },
+          "revision_stage": {
+            "type": "integer",
+            "title": "Revision Stage"
+          },
+          "next_revision_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Revision Date"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "subject_id",
+          "title",
+          "difficulty",
+          "priority",
+          "estimated_minutes",
+          "completed",
+          "revision_stage",
+          "next_revision_date",
+          "created_at"
+        ],
+        "title": "TopicOut"
+      },
+      "TopicUpdate": {
+        "properties": {
+          "title": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "difficulty": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 5.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Difficulty"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 5.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Priority"
+          },
+          "estimated_minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 300.0,
+                "minimum": 10.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Minutes"
+          },
+          "completed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed"
+          }
+        },
+        "type": "object",
+        "title": "TopicUpdate"
+      },
+      "UserOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "email",
+          "role",
+          "is_active",
+          "created_at"
+        ],
+        "title": "UserOut"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "WeeklyPlanGenerateRequest": {
+        "properties": {
+          "week_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Week Start"
+          },
+          "daily_study_hours": {
+            "type": "number",
+            "maximum": 14.0,
+            "minimum": 0.5,
+            "title": "Daily Study Hours",
+            "default": 3.0
+          },
+          "ramadan_mode": {
+            "type": "boolean",
+            "title": "Ramadan Mode",
+            "default": false
+          },
+          "blocked_windows": {
+            "items": {
+              "$ref": "#/components/schemas/BlockedWindow"
+            },
+            "type": "array",
+            "title": "Blocked Windows"
+          }
+        },
+        "type": "object",
+        "required": [
+          "week_start"
+        ],
+        "title": "WeeklyPlanGenerateRequest"
+      },
+      "WeeklyReflectionCreate": {
+        "properties": {
+          "week_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Week Start"
+          },
+          "wins": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Wins",
+            "default": ""
+          },
+          "challenges": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Challenges",
+            "default": ""
+          },
+          "gratitude_note": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Gratitude Note",
+            "default": ""
+          },
+          "next_week_niyyah": {
+            "type": "string",
+            "maxLength": 1000,
+            "title": "Next Week Niyyah",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "week_start"
+        ],
+        "title": "WeeklyReflectionCreate"
+      },
+      "WeeklyReflectionOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "week_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Week Start"
+          },
+          "wins": {
+            "type": "string",
+            "title": "Wins"
+          },
+          "challenges": {
+            "type": "string",
+            "title": "Challenges"
+          },
+          "gratitude_note": {
+            "type": "string",
+            "title": "Gratitude Note"
+          },
+          "next_week_niyyah": {
+            "type": "string",
+            "title": "Next Week Niyyah"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "week_start",
+          "wins",
+          "challenges",
+          "gratitude_note",
+          "next_week_niyyah",
+          "created_at"
+        ],
+        "title": "WeeklyReflectionOut"
+      },
+      "WeeklySummaryOut": {
+        "properties": {
+          "week_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Week Start"
+          },
+          "total_planned": {
+            "type": "integer",
+            "title": "Total Planned"
+          },
+          "completed": {
+            "type": "integer",
+            "title": "Completed"
+          },
+          "missed": {
+            "type": "integer",
+            "title": "Missed"
+          },
+          "planned_minutes": {
+            "type": "integer",
+            "title": "Planned Minutes"
+          },
+          "completed_minutes": {
+            "type": "integer",
+            "title": "Completed Minutes"
+          },
+          "completion_rate": {
+            "type": "number",
+            "title": "Completion Rate"
+          },
+          "gentle_message": {
+            "type": "string",
+            "title": "Gentle Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "week_start",
+          "total_planned",
+          "completed",
+          "missed",
+          "planned_minutes",
+          "completed_minutes",
+          "completion_rate",
+          "gentle_message"
+        ],
+        "title": "WeeklySummaryOut"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

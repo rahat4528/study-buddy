@@ -28,11 +28,11 @@ class Settings(BaseSettings):
     rate_limit_requests_per_minute: int = 120
 
     # Default staff bootstrap (dev/local only; override via env in prod)
-    default_admin_email: str = "admin@studybuddy.local"
+    default_admin_email: str = "admin@studybuddy.app"
     default_admin_password: str = "AdminPass123!"
-    default_editor_email: str = "editor@studybuddy.local"
+    default_editor_email: str = "editor@studybuddy.app"
     default_editor_password: str = "EditorPass123!"
-    default_reviewer_email: str = "reviewer@studybuddy.local"
+    default_reviewer_email: str = "reviewer@studybuddy.app"
     default_reviewer_password: str = "ReviewerPass123!"
 
     def resolved_fernet_key(self) -> bytes:

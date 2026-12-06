@@ -47,3 +47,6 @@ Thumbs.db
 .idea/
 .vscode/
 *.log
+
+.github/workflows/ci.yml
+
