@@ -30,23 +30,24 @@
 ## 2. Authentic Hadith Collections (Sahih al-Bukhari & Sahih Muslim ONLY)
 
 - **Collections Permitted**: Strictly **Sahih al-Bukhari** and **Sahih Muslim**. No weak (da'if), fabricated, or unverified collections are accepted by the schema or validator.
+- **Explicit Numbering Systems**:
+  - **Sahih al-Bukhari**: **Fath al-Bari** numbering (`numbering_system = "Fath al-Bari"`), paired with `sunnah_reference` (`sunnah.com/bukhari:<num> (Book X, Hadith Y)`).
+  - **Sahih Muslim**: **Muhammad Fu'ad Abd al-Baqi** numbering (`numbering_system = "Muhammad Fu'ad Abd al-Baqi"`), paired with `sunnah_reference` (`sunnah.com/muslim:<num> (Book X, Hadith Y)`).
+  - Both the numbering system and exact reference are shown in the mobile **Settings -> About & Content Sources** and on item cards.
 - **Dataset Source**: `fawazahmed0/hadith-api` (`https://github.com/fawazahmed0/hadith-api`, served via jsDelivr CDN `@1`), structured with canonical Sunnah.com book & hadith numbering.
-- **Repository License**: **The Unlicense** (public domain dedication for the API dataset packaging; translator credits preserved).
-- **Editions Used**:
-  - **Sahih al-Bukhari**: `ara-bukhari` (Arabic), `eng-bukhari` (English — Dr. M. Muhsin Khan), `ben-bukhari` (Bengali), `urd-bukhari` (Urdu)
-  - **Sahih Muslim**: `ara-muslim` (Arabic), `eng-muslim` (English — Abdul Hamid Siddiqui), `ben-muslim` (Bengali), `urd-muslim` (Urdu)
-- **Numbering Note**: In `fawazahmed0/hadith-api`, Sahih Muslim uses sequential API indices (`hadithnumber`), while canonical Sahih Muslim references (e.g., `1907`, `2664`, `2699`, `2999`) are stored in `arabicnumber`. Our import script matches canonical `arabicnumber` across all four language editions and stores both canonical `hadith_number` and `book_number`/`book_name`.
+- **Repository License**: **The Unlicense** (public domain dedication for the API dataset packaging; translator credits preserved: Dr. M. Muhsin Khan for Sahih al-Bukhari; Abdul Hamid Siddiqui for Sahih Muslim; Islamic Foundation Bangladesh for Bengali).
 
 ---
 
-## 3. Duas Hub Sources
+## 3. Duas Hub Sources & Labeling Rule
 All seeded Duas in `content/seed/dua_items.json` are extracted verbatim from either:
-1. **Verified Quranic Duas** (Tanzil Uthmani + translations): e.g., `20:114`, `20:25-28`, `2:286`, `2:201`, `18:10`, `27:19`.
-2. **Verified Prophetic Duas from Sahih al-Bukhari & Sahih Muslim**: e.g., Sahih al-Bukhari `6369` (refuge from anxiety, grief, laziness, and incapacity), Sahih Muslim `2722` / `2721` (beneficial knowledge & guidance).
+1. **Verified Quranic Duas** (Tanzil Uthmani + translations): e.g., `18:10`, `20:114`, `20:25`, `20:26`, `2:286`, `9:129`.
+2. **Verified Prophetic Duas from Sahih al-Bukhari & Sahih Muslim**: e.g., Sahih al-Bukhari `6369` (Fath al-Bari numbering — seeking refuge from anxiety and grief).
 
-Transliteration is provided as a reading aid only (clearly labeled as Latin transliteration, never replacing the Arabic script).
+**Strict Labeling Policy**: No dua is ever labeled "for exams", "for the exam hall", or "for results" unless the canonical source text itself mentions it. Accurate general labels are used instead: `before_beginning_work`, `for_increase_in_knowledge`, `for_ease_in_difficulty`, `for_anxiety_and_worry`, and `for_reliance_on_allah`.
 
----
+## 4. Audio Policy
+No unverified third-party dua audio files are bundled in v1 (`audio_url = null`). Audio remains disabled behind `audio_duas_enabled = false` until recitation licensing is explicitly confirmed.
 
-## 4. Practical Advice Articles
-Wellbeing and study habit articles (sleep, nutrition, exercise, procrastination, social comparison, handling a bad result) are original evidence-based educational study guides—not religious rulings—and go through the same `draft -> reviewed -> published` workflow.
+## 5. Source Checksum Integrity
+Every item in `content/seed/` carries a `source_checksum` (SHA-256) recorded in `content/checksums.json`. `content/scripts/validate_content.py` verifies every item against `content/checksums.json` and rejects any item with missing or altered text or references.

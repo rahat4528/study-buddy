@@ -1,0 +1,79 @@
+[
+  {
+    "slug": "patience",
+    "name_en": "Patience (Sabr)",
+    "name_bn": "ধৈর্য (সবর)",
+    "name_ar": "الصبر",
+    "name_ur": "صبر"
+  },
+  {
+    "slug": "tawakkul",
+    "name_en": "Reliance on Allah (Tawakkul)",
+    "name_bn": "আল্লাহর উপর ভরসা (তাওয়াক্কুল)",
+    "name_ar": "التوكل على الله",
+    "name_ur": "توکل علی اللہ"
+  },
+  {
+    "slug": "hope_and_ease",
+    "name_en": "Hope and Ease",
+    "name_bn": "আশা ও স্বস্তি",
+    "name_ar": "الأمل واليسر",
+    "name_ur": "امید اور آسانی"
+  },
+  {
+    "slug": "seeking_knowledge",
+    "name_en": "Seeking Knowledge",
+    "name_bn": "জ্ঞান অন্বেষণ",
+    "name_ar": "طلب العلم",
+    "name_ur": "علم کی جستجو"
+  },
+  {
+    "slug": "gratitude",
+    "name_en": "Gratitude (Shukr)",
+    "name_bn": "কৃতজ্ঞতা (শুকর)",
+    "name_ar": "الشكر",
+    "name_ur": "شکر"
+  },
+  {
+    "slug": "anxiety_and_worry",
+    "name_en": "Anxiety and Worry",
+    "name_bn": "উদ্বেগ ও দুশ্চিন্তা",
+    "name_ar": "القلق والهم",
+    "name_ur": "پریشانی اور فکر"
+  },
+  {
+    "slug": "hard_work",
+    "name_en": "Hard Work and Consistency",
+    "name_bn": "পরিশ্রম ও ধারাবাহিকতা",
+    "name_ar": "الاجتهاد والمواظبة",
+    "name_ur": "محنت اور استقامت"
+  },
+  {
+    "slug": "time_management",
+    "name_en": "Time Management",
+    "name_bn": "সময়ের সদ্ব্যবহার",
+    "name_ar": "تنظيم الوقت",
+    "name_ur": "وقت کی پابندی"
+  },
+  {
+    "slug": "failure_and_retry",
+    "name_en": "Failure and Trying Again",
+    "name_bn": "ব্যর্থতা ও নতুন চেষ্টা",
+    "name_ar": "المحاولة بعد الإخفاق",
+    "name_ur": "ناکامی کے بعد دوبارہ کوشش"
+  },
+  {
+    "slug": "parents_and_family",
+    "name_en": "Parents and Family",
+    "name_bn": "মা-বাবা ও পরিবার",
+    "name_ar": "الوالدان والأسرة",
+    "name_ur": "والدین اور خاندان"
+  },
+  {
+    "slug": "sincerity",
+    "name_en": "Sincerity (Ikhlas)",
+    "name_bn": "ইখলাস (নিষ্ঠা)",
+    "name_ar": "الإخلاص",
+    "name_ur": "اخلاص"
+  }
+]

@@ -4,17 +4,18 @@
     "category": "sleep",
     "title_en": "Protecting Your Sleep During Exam Season",
     "title_bn": "পরীক্ষার সময় ঘুমের সঠিক যত্ন",
-    "summary_en": "Why 7–8 hours of sleep strengthens memory consolidation better than all-night cramming.",
-    "body_en": "Pulling an all-nighter feels productive in the moment, but your brain moves new concepts from short-term working memory into long-term recall during deep and REM sleep. Aim for a steady sleep window after Isha and consider a brief 20-minute Qaylulah (midday rest) after Dhuhr when schedules allow. Keep screens away 30 minutes before bed, dim lights, and finish the night with calm adhkar rather than scrolling.",
-    "body_bn": "রাত জেগে পড়া সাময়িকভাবে কার্যকর মনে হলেও গভীর ঘুমের সময়ই মস্তিষ্ক নতুন তথ্য দীর্ঘমেয়াদী স্মৃতিতে সংরক্ষণ করে। ইশার পর নিয়মিত ঘুমানোর চেষ্টা করুন এবং সম্ভব হলে যোহরের পর ২০ মিনিটের বিশ্রাম (কায়লুলা) নিন।",
+    "summary_en": "Why 7-8 hours of sleep strengthens memory consolidation better than all-night cramming.",
+    "body_en": "Pulling an all-nighter feels productive in the moment, but your brain moves new concepts from short-term working memory into long-term recall during deep and REM sleep. Aim for a steady sleep window after Isha and consider a brief 20-minute Qaylulah (midday rest) after Dhuhr when schedules allow. Keep screens away 30 minutes before bed and finish the night calmly.",
+    "body_bn": "রাত জেগে পড়া সাময়িকভাবে কার্যকর মনে হলেও গভীর ঘুমের সময়ই মস্তিষ্ক নতুন তথ্য দীর্ঘমেয়াদী স্মৃতিতে সংরক্ষণ করে। ইশার পর নিয়মিত ঘুমানোর চেষ্টা করুন এবং সম্ভব হলে যোহরের পর ২০ মিনিটের বিশ্রাম নিন।",
     "read_time_minutes": 3,
     "tags": [
       "time_management",
       "hard_work"
     ],
+    "source_checksum": "b83097ec5d5f3eb5494a567aa2e9ea89856122e6cd1fcef0969f8729b26df2f8",
     "status": "published",
     "verified_by": "Study Buddy Editorial Review",
-    "reviewed_at": "2026-12-06T20:42:42.721022+00:00"
+    "reviewed_at": "2026-12-06T21:22:38.817753+00:00"
   },
   {
     "slug": "fueling-your-brain-nutrition",
@@ -22,87 +23,90 @@
     "title_en": "Simple Exam-Day Nutrition & Hydration",
     "title_bn": "পরীক্ষার দিনে সহজ পুষ্টি ও পানিশূন্যতা রোধ",
     "summary_en": "Steady energy foods that prevent mid-exam crashes—plus tips for fasting students in Ramadan.",
-    "body_en": "Heavy sugary snacks cause a rapid energy spike followed by brain fog. Choose complex carbohydrates (oats, whole-grain toast, rice with lentils), protein (eggs, yogurt, nuts), dates, and plenty of water. If you are fasting during Ramadan, prioritize slow-digesting protein and hydration at Suhoor and schedule demanding problem-solving during your peak morning focus hours.",
+    "body_en": "Heavy sugary snacks cause a rapid energy spike followed by brain fog. Choose complex carbohydrates (oats, whole-grain toast, rice with lentils), protein (eggs, yogurt, nuts), dates, and plenty of water. If fasting during Ramadan, prioritize slow-digesting protein and hydration at Suhoor and schedule demanding problem-solving during morning hours.",
     "body_bn": "অতিরিক্ত চিনিযুক্ত খাবারের বদলে ওটস, ডাল, ডিম, বাদাম, খেজুর ও পর্যাপ্ত পানি বেছে নিন। রমজানে রোজা রাখলে সেহরিতে ধীরে হজম হয় এমন খাবার ও পর্যাপ্ত পানি নিন।",
     "read_time_minutes": 3,
     "tags": [
       "hard_work",
       "gratitude"
     ],
+    "source_checksum": "10bda8e5d0521ce21a7fe654ea3604fc7e34a05f877373b09a252f902b5d8712",
     "status": "published",
     "verified_by": "Study Buddy Editorial Review",
-    "reviewed_at": "2026-12-06T20:42:42.721022+00:00"
+    "reviewed_at": "2026-12-06T21:22:38.817753+00:00"
   },
   {
-    "slug": "movement-breaks-reduce-stress",
+    "slug": "movement-and-walking-for-focus",
     "category": "exercise",
-    "title_en": "10-Minute Movement Breaks to Reset Focus",
-    "title_bn": "মনোযোগ ফেরাতে ১০ মিনিটের হালকা ব্যায়াম",
-    "summary_en": "Short walks and stretching lower cortisol and help you return to your desk calmer.",
-    "body_en": "Sitting still for four hours straight slows blood flow and builds physical tension in your neck and shoulders. Between two Pomodoro blocks, step away from your desk: take a brisk 10-minute walk, stretch your shoulders, or make fresh wudu. Gentle physical movement signals to your nervous system that you are safe and restores focus.",
-    "body_bn": "টানা কয়েক ঘণ্টা বসে থাকলে ঘাড়ে-কাঁধে চাপ জমে। দুইটি ফোকাস সেশনের মাঝে ১০ মিনিট হাঁটুন, স্ট্রেচ করুন অথবা নতুন করে অজু করুন।",
+    "title_en": "Short Walks & Movement to Reset Exam Stress",
+    "title_bn": "মানসিক চাপ কমাতে হাঁটা ও হালকা ব্যায়াম",
+    "summary_en": "How a 15-minute brisk walk between study blocks lowers cortisol and sharpens recall.",
+    "body_en": "Sitting over notes for 6 hours straight lowers focus and raises physical tension. Between two 45-minute study blocks, stand up, stretch your shoulders, make wudu, or take a brisk 15-minute walk outside without your phone. Physical movement clears stress hormones and helps you return to your desk calmer.",
+    "body_bn": "টানা দীর্ঘ সময় বসে থাকলে মনোযোগ কমে যায়। দুটি পড়াশোনার সেশনের মাঝে ১৫ মিনিট হাঁটুন, স্ট্রেচিং করুন বা অযু করে আসুন।",
     "read_time_minutes": 2,
     "tags": [
       "anxiety_and_worry",
-      "time_management"
+      "hard_work"
     ],
+    "source_checksum": "87d4fd5755a339c1adafbebc15cfa76c902a790d396cb480478bf58b5bc10dc5",
     "status": "published",
     "verified_by": "Study Buddy Editorial Review",
-    "reviewed_at": "2026-12-06T20:42:42.721022+00:00"
+    "reviewed_at": "2026-12-06T21:22:38.817753+00:00"
   },
   {
-    "slug": "overcoming-procrastination-gently",
+    "slug": "overcoming-procrastination-bismillah",
     "category": "procrastination",
-    "title_en": "Beating Procrastination Without Self-Blame",
-    "title_bn": "নিজেকে দোষারোপ না করে গড়িমসি কাটিয়ে ওঠা",
-    "summary_en": "Procrastination is usually emotional overwhelm—not laziness. Use the 5-minute start method.",
-    "body_en": "Most students delay starting a chapter because it feels too big or intimidating, not because they do not care. Shrink the first step until it feels almost too easy: open the notebook, write the title, and solve just one example for 5 minutes. Renew your intention (niyyah), ask Allah for ease, and focus on steady small steps rather than perfection.",
-    "body_bn": "অধিকাংশ শিক্ষার্থী অলসতার কারণে নয়, বরং মানসিক চাপে পড়া শুরু করতে দেরি করে। কাজটিকে ছোট করুন—মাত্র ৫ মিনিটের জন্য খাতা খুলে একটি উদাহরণ সমাধান করুন।",
+    "title_en": "Overcoming Procrastination One Small Step at a Time",
+    "title_bn": "আলস্য কাটিয়ে ছোট পদক্ষেপে পড়া শুরু করা",
+    "summary_en": "Breaking perfectionism and starting with 10 calm minutes after saying Bismillah.",
+    "body_en": "Procrastination during exam season is usually fear of a huge syllabus, not laziness. Shrink the starting line: pick one tiny sub-topic, say Bismillah, and commit to just 10 minutes on the timer. Momentum follows action, and steady sincere steps are beloved to Allah.",
+    "body_bn": "পরীক্ষার সময় আলস্যের মূল কারণ প্রায়ই বিশাল সিলেবাস নিয়ে ভয়। সিলেবাসকে ছোট অংশে ভাগ করুন, বিসমিল্লাহ বলুন এবং মাত্র ১০ মিনিটের জন্য শুরু করুন।",
     "read_time_minutes": 3,
     "tags": [
       "hard_work",
-      "sincerity",
-      "time_management"
+      "sincerity"
     ],
+    "source_checksum": "9a7303fc529fe79366d7f5878d2f621e46a09d94a808c0de5ac0fdb2017ed58f",
     "status": "published",
     "verified_by": "Study Buddy Editorial Review",
-    "reviewed_at": "2026-12-06T20:42:42.721022+00:00"
+    "reviewed_at": "2026-12-06T21:22:38.817753+00:00"
   },
   {
-    "slug": "stopping-the-comparison-trap",
+    "slug": "avoiding-comparison-with-peers",
     "category": "comparison",
-    "title_en": "Stepping Out of the Comparison Trap",
-    "title_bn": "অন্যদের সাথে তুলনা করার ফাঁদ থেকে বেরিয়ে আসা",
-    "summary_en": "Why measuring your chapter 2 against someone else's chapter 10 drains barakah and confidence.",
-    "body_en": "Hearing classmates talk about how many past papers they finished can trigger panic right before an exam. Remember that everyone has different strengths, family responsibilities, and starting points. Make dua for your classmates' success, limit stressful group chats the night before an exam, and measure your progress only against yesterday's effort.",
-    "body_bn": "সহপাঠীদের প্রস্তুতির কথা শুনে ঘাবড়ে যাবেন না। সবার পরিস্থিতি ভিন্ন। অন্যদের জন্য দোয়া করুন এবং গতকালের নিজের চেয়ে আজ একটু এগিয়ে থাকাই লক্ষ্য করুন।",
+    "title_en": "Letting Go of Comparing Yourself to Classmates",
+    "title_bn": "সহপাঠীদের সাথে তুলনা করা বন্ধ করার উপায়",
+    "summary_en": "Focusing on your own sincere effort and Allah's unique plan for your path.",
+    "body_en": "Hearing how many chapters someone else finished outside the library easily sparks panic. Everyone learns at a different pace and carries different responsibilities. Focus on your own plan, keep your niyyah sincere, and ask Allah for barakah in your own hours.",
+    "body_bn": "অন্যরা কত অধ্যায় শেষ করেছে তা নিয়ে চিন্তা করলে অহেতুক চাপ বাড়ে। নিজের পরিকল্পনা ও সময়ের বরকতের দিকে মনোযোগ দিন।",
     "read_time_minutes": 3,
     "tags": [
-      "gratitude",
+      "tawakkul",
       "sincerity",
-      "anxiety_and_worry"
+      "gratitude"
     ],
+    "source_checksum": "d3b7aa163852086c4759d0cfee883996c3423d24bfc1e1a2cf3df61128382719",
     "status": "published",
     "verified_by": "Study Buddy Editorial Review",
-    "reviewed_at": "2026-12-06T20:42:42.721022+00:00"
+    "reviewed_at": "2026-12-06T21:22:38.817753+00:00"
   },
   {
-    "slug": "handling-a-disappointing-result",
+    "slug": "handling-a-bad-result-with-tawakkul",
     "category": "bad_result",
-    "title_en": "Handling a Difficult or Disappointing Result",
-    "title_bn": "প্রত্যাশিত ফলাফল না এলে নিজেকে সামলানো",
-    "summary_en": "One grade never defines your worth or your future. A practical and faith-grounded recovery plan.",
-    "body_en": "When a grade falls short of your hopes, pause before judging yourself. Allow yourself to feel disappointed without slipping into despair. Your worth before Allah is measured by your character, sincerity, and effort—not a single transcript. Review what went wrong calmly with a teacher, adjust your study method, speak kindly with your family, and take your next step with tawakkul.",
-    "body_bn": "একটি পরীক্ষার ফলাফল কখনোই আপনার সম্পূর্ণ মূল্য বা ভবিষ্যৎ নির্ধারণ করে না। হতাশ না হয়ে শিক্ষকের সাথে ভুলগুলো বিশ্লেষণ করুন, পরিবারের সাথে কথা বলুন এবং আল্লাহর উপর ভরসা রেখে আবার শুরু করুন।",
+    "title_en": "Handling a Disappointing Result with Faith & Resilience",
+    "title_bn": "খারাপ ফলাফল ধৈর্য ও তাওয়াক্কুলের সাথে সামলানো",
+    "summary_en": "Separating your worth from a single grade and turning setbacks into a structured retry.",
+    "body_en": "A grade measures one exam on one day—it does not measure your worth as a believer or your future. Allow yourself to feel disappointed without despair, make istighfar and dua, review your paper to spot concrete gaps, and rebuild a gentle study plan for the next opportunity.",
+    "body_bn": "একটি পরীক্ষার নম্বর আপনার সম্পূর্ণ জীবন বা মূল্য নির্ধারণ করে না। হতাশ না হয়ে আল্লাহর ওপর ভরসা রাখুন, ভুলগুলো বিশ্লেষণ করুন এবং নতুন পরিকল্পনায় এগিয়ে যান।",
     "read_time_minutes": 4,
     "tags": [
       "failure_and_retry",
       "patience",
-      "tawakkul",
-      "parents_and_family"
+      "tawakkul"
     ],
+    "source_checksum": "272f2efeae914c7ece9d87cb450a6fef8bd67f8d820142c435117465dfc6f80f",
     "status": "published",
     "verified_by": "Study Buddy Editorial Review",
-    "reviewed_at": "2026-12-06T20:42:42.721022+00:00"
+    "reviewed_at": "2026-12-06T21:22:38.817753+00:00"
   }
 ]

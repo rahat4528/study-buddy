@@ -1,0 +1,60 @@
+{
+  "generated_at": "2026-12-06T21:22:38.818885+00:00",
+  "quran": {
+    "Quran 94:5": "b85f6468f64b243317fcdbded0b4dea806d534a4b211821cab79997032f698af",
+    "Quran 94:6": "deb55b906584321ca963bfeb876f96c284a6a1ae3ecd86d4c010b89f637c53b6",
+    "Quran 2:286": "390e6d7bd114618d5c2d768076472c9eb5bdc90b8e2bb0475515d380aecea90a",
+    "Quran 20:25": "61b703e48cb58bec1aad9624c8418a6346a8a83bf93ec5a47a1d7e0f1f8b7871",
+    "Quran 20:26": "0d26c8157d065c667917e34e7187a9b5d1bdb3367137a22c416036d003f949b6",
+    "Quran 20:27": "5921fde88053306e0225b0a8fa8eb3697d031d7ce8847354ded22bfb4efecbef",
+    "Quran 20:28": "103e5c208134f31966dbeec4a288128e154882cc51601b4aca743a0687596c68",
+    "Quran 20:114": "00c46832d734633f6ebd825555f8c715b907dd3b7cd9774674e435bc55648aa4",
+    "Quran 13:28": "afccc7befb7fef4fc3fcbb22e2924b67c8b78d2b8fffb7125a32b3056561df69",
+    "Quran 65:3": "de9eeaf98866e0403c793b83a713fca6b43f29c390a85e57948a42c7d68116a4",
+    "Quran 2:153": "f5affe082b689a95cbfa273b410a64a48b1027345728b8bfbacba17f42f7d6d7",
+    "Quran 14:7": "6c8e5880416e98482b121a71e82eb4ffd99191c0a638eb80b84b8d71a5c68bb5",
+    "Quran 53:39": "ed05d7e530ff3b29c5fd44893cc3281288ad806e12bc9bb950b93ab1aabe9429",
+    "Quran 103:1": "ae2a4eaa077414d3a9e478d9da26f46930e4139c34da8428931ffd8541150659",
+    "Quran 103:2": "69e4c17890a59cba69dad4ad423ab6ad4a9d455def39b420c1ed714c97559575",
+    "Quran 103:3": "f217309a04d9eca3d2fff2786c4387762be1130342d05ef3602904ae5ea95095",
+    "Quran 39:53": "083c9442039ef29aaea7e8b55a3bc2695ca5622706e486be3900b1eb2d55af98",
+    "Quran 17:23": "be01a242828edda56d5f0c28a846e1f827508cbeb2225eed5854f40a25f54eb9",
+    "Quran 17:24": "11b21939717a164764cc934737a67f54e0eacd72197982024f55047c151f157a",
+    "Quran 98:5": "7736334f1e0c08814eb9df7242c106e011440397786b9e3d8aba97150b4c9dff",
+    "Quran 18:10": "b229095fb2c6ddcf1135c98deddf0d665f25518fe487562ab6bf3a864af9d9d0",
+    "Quran 2:201": "5dbc6fd9b9d1ed0e948e7d2a792bcb494e6364e9d87f82b2b681aa4d006404ec",
+    "Quran 27:19": "54f50fed958038bdc9488b4603e003f96786e1df180ade8315e073b2d00931b0",
+    "Quran 9:129": "4fb08f6eb37994bfe0d8926946e21220dbca449c776fbd0fa1e6fa82f2e28f69"
+  },
+  "hadith": {
+    "Sahih al-Bukhari:1": "8d5d64632250b3a10fb19028b60f350ef14504ecd7f2a762b11af600510a4f94",
+    "Sahih Muslim:1907": "8c0b83e1fe0fdc9e35d1d5cba510d7342fa4224d954cc88fc0bc606a260513a0",
+    "Sahih al-Bukhari:6412": "9a27e6eebce8baa94fd11fe64832ecabdc0f1867778a21c0dbe5f79579a5dbde",
+    "Sahih Muslim:2664": "d11bd096efd2af3b07f70535ad62249b824edb67764c2747dc0d231485bf5adc",
+    "Sahih Muslim:2699": "446622cb87e0f8a653b6421ed82adebe81c545c25181eebe9872af7dd987b0cd",
+    "Sahih Muslim:2999": "34511bd00556507bb216ccfe519e63f91c7e4266e4953ec1e7befb55f70e2e92",
+    "Sahih al-Bukhari:6464": "170fdbf41cd9471de8f096b35230930983d9e4acec2cc2bd9614ec80f2d8531b",
+    "Sahih Muslim:2573": "129d23f658fc8a19f4aa630b22191ca83e2c83014cb7c7959c325f74e440f03d",
+    "Sahih al-Bukhari:71": "8b5aca56fb1a12575d6c56e87a75248363c3868af2a33abcc7202b8e6a1e5bd9",
+    "Sahih al-Bukhari:5971": "51244802a1b082c84f6975aedeac531d9fd0b541591a93f44617c5dc9d4f8f15",
+    "Sahih Muslim:2548": "e0063f4b26048dcb097a65b399318f5b6f3e03757315230ca0300be07315b69f",
+    "Sahih al-Bukhari:6369": "3a56186d7708f7a631fc5b9049faa8108f52fa02bb57bae2b9e05f9933be18b7"
+  },
+  "duas": {
+    "before_beginning_work:Quran 18:10": "76918f6bff0affaf89ad35be8f2e7aa3bfa0c1501bdb6c074742c447bb84b173",
+    "for_increase_in_knowledge:Quran 20:114": "9fec6614da47f410797527ada5873911a1cd38444a110c6fbc49d418df9c6803",
+    "for_ease_in_difficulty:Quran 20:25": "5e9bdbfa47593786a15109aa064bbe90caf16468da448c311935654876306e61",
+    "for_ease_in_difficulty:Quran 20:26": "0b71f226006dc26b141405aea741720573bcb69705f23bbe6859b76aa2533dce",
+    "for_reliance_on_allah:Quran 2:286": "bb42eff5e5cd4453ba186f04873f72304cf1caab978aa4d43a2757d249ee80a3",
+    "for_anxiety_and_worry:Sahih al-Bukhari 6369 (Fath al-Bari)": "334da1abf22891f6a887aff49d7f005d8871612cfe4baed2fa3c862f00cd1096",
+    "for_reliance_on_allah:Quran 9:129": "fb25ac40dc94d38454bdda169bca66d079b4de10f1d2986af27fb2ef7a37d28c"
+  },
+  "articles": {
+    "protect-your-sleep-before-exams": "b83097ec5d5f3eb5494a567aa2e9ea89856122e6cd1fcef0969f8729b26df2f8",
+    "fueling-your-brain-nutrition": "10bda8e5d0521ce21a7fe654ea3604fc7e34a05f877373b09a252f902b5d8712",
+    "movement-and-walking-for-focus": "87d4fd5755a339c1adafbebc15cfa76c902a790d396cb480478bf58b5bc10dc5",
+    "overcoming-procrastination-bismillah": "9a7303fc529fe79366d7f5878d2f621e46a09d94a808c0de5ac0fdb2017ed58f",
+    "avoiding-comparison-with-peers": "d3b7aa163852086c4759d0cfee883996c3423d24bfc1e1a2cf3df61128382719",
+    "handling-a-bad-result-with-tawakkul": "272f2efeae914c7ece9d87cb450a6fef8bd67f8d820142c435117465dfc6f80f"
+  }
+}

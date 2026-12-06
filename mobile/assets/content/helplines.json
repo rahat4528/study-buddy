@@ -1,0 +1,101 @@
+[
+  {
+    "country_code": "BD",
+    "country_name": "Bangladesh",
+    "name": "Kaan Pete Roi (Emotional Support Helpline)",
+    "phone": "+880 1779-554391",
+    "sms_or_chat": "https://shuni.org",
+    "hours": "3:00 PM - 3:00 AM BST (Daily)",
+    "notes": "Free, confidential emotional support in Bengali and English.",
+    "is_emergency": false,
+    "is_active": true
+  },
+  {
+    "country_code": "BD",
+    "country_name": "Bangladesh",
+    "name": "Bangladesh National Emergency Service",
+    "phone": "999",
+    "sms_or_chat": null,
+    "hours": "24/7",
+    "notes": "Immediate emergency ambulance and police assistance.",
+    "is_emergency": true,
+    "is_active": true
+  },
+  {
+    "country_code": "US",
+    "country_name": "United States",
+    "name": "988 Suicide & Crisis Lifeline",
+    "phone": "988",
+    "sms_or_chat": "Text 988 or chat at 988lifeline.org",
+    "hours": "24/7",
+    "notes": "Free, confidential support nationwide.",
+    "is_emergency": true,
+    "is_active": true
+  },
+  {
+    "country_code": "GB",
+    "country_name": "United Kingdom",
+    "name": "Samaritans",
+    "phone": "116 123",
+    "sms_or_chat": "jo@samaritans.org",
+    "hours": "24/7",
+    "notes": "Free confidential listening service.",
+    "is_emergency": false,
+    "is_active": true
+  },
+  {
+    "country_code": "CA",
+    "country_name": "Canada",
+    "name": "Suicide Crisis Helpline",
+    "phone": "988",
+    "sms_or_chat": "Text 988",
+    "hours": "24/7",
+    "notes": "Bilingual crisis support across Canada.",
+    "is_emergency": true,
+    "is_active": true
+  },
+  {
+    "country_code": "MY",
+    "country_name": "Malaysia",
+    "name": "Befrienders KL",
+    "phone": "+60 3-7627 2929",
+    "sms_or_chat": "sam@befrienders.org.my",
+    "hours": "24/7",
+    "notes": "Confidential emotional support.",
+    "is_emergency": false,
+    "is_active": true
+  },
+  {
+    "country_code": "PK",
+    "country_name": "Pakistan",
+    "name": "Umang Mental Health Helpline",
+    "phone": "+92 311 7786264",
+    "sms_or_chat": "https://www.umang.com.pk",
+    "hours": "24/7",
+    "notes": "Confidential mental health support in Urdu and English.",
+    "is_emergency": false,
+    "is_active": true
+  },
+  {
+    "country_code": "IN",
+    "country_name": "India",
+    "name": "Tele-MANAS National Helpline",
+    "phone": "14416",
+    "sms_or_chat": "1-800-891-4416",
+    "hours": "24/7",
+    "notes": "Free 24/7 government mental health support.",
+    "is_emergency": false,
+    "is_active": true
+  },
+  {
+    "country_code": "INTL",
+    "country_name": "International",
+    "name": "Find A Helpline (Global Directory)",
+    "phone": "Local Emergency Services",
+    "sms_or_chat": "https://findahelpline.com",
+    "hours": "24/7",
+    "notes": "Free, confidential support directory in 130+ countries.",
+    "is_emergency": false,
+    "is_active": true
+  }
+]

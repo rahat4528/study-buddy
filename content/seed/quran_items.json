@@ -9,6 +9,9 @@
     "translation_en": "For indeed, with hardship [will be] ease.",
     "translation_bn": "নিশ্চয় কষ্টের সাথে স্বস্তি রয়েছে।",
     "translation_ur": "ہاں ہاں مشکل کے ساتھ آسانی بھی ہے",
+    "translator_en": "Saheeh International",
+    "translator_bn": "Muhiuddin Khan",
+    "translator_ur": "Fateh Muhammad Jalandhry",
     "tags": [
       "hope_and_ease",
       "patience",
@@ -17,9 +20,10 @@
     "source_name": "Tanzil Project (Uthmani) via AlQuran Cloud",
     "source_license": "CC BY 3.0 (https://tanzil.net/docs/text_license)",
     "source_url": "https://tanzil.net/#94:5",
+    "source_checksum": "b85f6468f64b243317fcdbded0b4dea806d534a4b211821cab79997032f698af",
     "status": "published",
     "verified_by": "PENDING_SCHOLAR_FINAL_REVIEW (Automated Source Verification)",
-    "reviewed_at": "2026-12-06T20:42:22.112177+00:00"
+    "reviewed_at": "2026-12-06T21:22:06.814219+00:00"
   },
   {
     "surah_number": 94,
@@ -31,16 +35,21 @@
     "translation_en": "Indeed, with hardship [will be] ease.",
     "translation_bn": "নিশ্চয় কষ্টের সাথে স্বস্তি রয়েছে।",
     "translation_ur": "(اور) بے شک مشکل کے ساتھ آسانی ہے",
+    "translator_en": "Saheeh International",
+    "translator_bn": "Muhiuddin Khan",
+    "translator_ur": "Fateh Muhammad Jalandhry",
     "tags": [
       "hope_and_ease",
-      "patience"
+      "patience",
+      "failure_and_retry"
     ],
     "source_name": "Tanzil Project (Uthmani) via AlQuran Cloud",
     "source_license": "CC BY 3.0 (https://tanzil.net/docs/text_license)",
     "source_url": "https://tanzil.net/#94:6",
+    "source_checksum": "deb55b906584321ca963bfeb876f96c284a6a1ae3ecd86d4c010b89f637c53b6",
     "status": "published",
     "verified_by": "PENDING_SCHOLAR_FINAL_REVIEW (Automated Source Verification)",
-    "reviewed_at": "2026-12-06T20:42:22.112177+00:00"
+    "reviewed_at": "2026-12-06T21:22:06.814219+00:00"
   },
   {
     "surah_number": 2,
@@ -52,6 +61,9 @@
     "translation_en": "Allah does not charge a soul except [with that within] its capacity. It will have [the consequence of] what [good] it has gained, and it will bear [the consequence of] what [evil] it has earned. \"Our Lord, do not impose blame upon us if we have forgotten or erred. Our Lord, and lay not upon us a burden like that which You laid upon those before us. Our Lord, and burden us not with that which we have no ability to bear. And pardon us; and forgive us; and have mercy upon us. You are our protector, so give us victory over the disbelieving people.\"",
     "translation_bn": "আল্লাহ কাউকে তার সাধ্যাতীত কোন কাজের ভার দেন না, সে তাই পায় যা সে উপার্জন করে এবং তাই তার উপর বর্তায় যা সে করে। হে আমাদের পালনকর্তা, যদি আমরা ভুলে যাই কিংবা ভুল করি, তবে আমাদেরকে অপরাধী করো না। হে আমাদের পালনকর্তা! এবং আমাদের উপর এমন দায়িত্ব অর্পণ করো না, যেমন আমাদের পূর্ববর্তীদের উপর অর্পণ করেছ, হে আমাদের প্রভূ! এবং আমাদের দ্বারা ঐ বোঝা বহন করিও না, যা বহন করার শক্তি আমাদের নাই। আমাদের পাপ মোচন কর। আমাদেরকে ক্ষমা কর এবং আমাদের প্রতি দয়া কর। তুমিই আমাদের প্রভু। সুতরাং কাফের সম্প্রদায়ের বিরুদ্ধে আমাদের কে সাহায্যে কর।",
     "translation_ur": "خدا کسی شخص کو اس کی طاقت سے زیادہ تکلیف نہیں دیتا۔ اچھے کام کرے گا تو اس کو ان کا فائدہ ملے گا برے کرے گا تو اسے ان کا نقصان پہنچے گا۔ اے پروردگار اگر ہم سے بھول یا چوک ہوگئی ہو تو ہم سے مؤاخذہ نہ کیجیو۔ اے پروردگار ہم پر ایسا بوجھ نہ ڈالیو جیسا تو نے ہم سے پہلے لوگوں پر ڈالا تھا۔ اے پروردگار جتنا بوجھ اٹھانے کی ہم میں طاقت نہیں اتنا ہمارے سر پر نہ رکھیو۔ اور (اے پروردگار) ہمارے گناہوں سے درگزر کر اور ہمیں بخش دے۔ اور ہم پر رحم فرما۔ تو ہی ہمارا مالک ہے اور ہم کو کافروں پر غالب فرما",
+    "translator_en": "Saheeh International",
+    "translator_bn": "Muhiuddin Khan",
+    "translator_ur": "Fateh Muhammad Jalandhry",
     "tags": [
       "anxiety_and_worry",
       "hope_and_ease",
@@ -60,9 +72,10 @@
     "source_name": "Tanzil Project (Uthmani) via AlQuran Cloud",
     "source_license": "CC BY 3.0 (https://tanzil.net/docs/text_license)",
     "source_url": "https://tanzil.net/#2:286",
+    "source_checksum": "390e6d7bd114618d5c2d768076472c9eb5bdc90b8e2bb0475515d380aecea90a",
     "status": "published",
     "verified_by": "PENDING_SCHOLAR_FINAL_REVIEW (Automated Source Verification)",
-    "reviewed_at": "2026-12-06T20:42:22.112177+00:00"
+    "reviewed_at": "2026-12-06T21:22:06.814219+00:00"
   },
   {
     "surah_number": 20,
@@ -74,17 +87,21 @@
     "translation_en": "[Moses] said, \"My Lord, expand for me my breast [with assurance]",
     "translation_bn": "মূসা বললেনঃ হে আমার পালনকর্তা আমার বক্ষ প্রশস্ত করে দিন।",
     "translation_ur": "کہا میرے پروردگار (اس کام کے لئے) میرا سینہ کھول دے",
+    "translator_en": "Saheeh International",
+    "translator_bn": "Muhiuddin Khan",
+    "translator_ur": "Fateh Muhammad Jalandhry",
     "tags": [
-      "seeking_knowledge",
       "anxiety_and_worry",
+      "seeking_knowledge",
       "hope_and_ease"
     ],
     "source_name": "Tanzil Project (Uthmani) via AlQuran Cloud",
     "source_license": "CC BY 3.0 (https://tanzil.net/docs/text_license)",
     "source_url": "https://tanzil.net/#20:25",
+    "source_checksum": "61b703e48cb58bec1aad9624c8418a6346a8a83bf93ec5a47a1d7e0f1f8b7871",
     "status": "published",
     "verified_by": "PENDING_SCHOLAR_FINAL_REVIEW (Automated Source Verification)",
-    "reviewed_at": "2026-12-06T20:42:22.112177+00:00"
+    "reviewed_at": "2026-12-06T21:22:06.814219+00:00"
   },
   {
     "surah_number": 20,
@@ -96,16 +113,20 @@
     "translation_en": "And ease for me my task",
     "translation_bn": "এবং আমার কাজ সহজ করে দিন।",
     "translation_ur": "اور میرا کام آسان کردے",
+    "translator_en": "Saheeh International",
+    "translator_bn": "Muhiuddin Khan",
+    "translator_ur": "Fateh Muhammad Jalandhry",
     "tags": [
-      "seeking_knowledge",
-      "hope_and_ease"
+      "hope_and_ease",
+      "seeking_knowledge"
     ],
     "source_name": "Tanzil Project (Uthmani) via AlQuran Cloud",
     "source_license": "CC BY 3.0 (https://tanzil.net/docs/text_license)",
     "source_url": "https://tanzil.net/#20:26",
+    "source_checksum": "0d26c8157d065c667917e34e7187a9b5d1bdb3367137a22c416036d003f949b6",
     "status": "published",
     "verified_by": "PENDING_SCHOLAR_FINAL_REVIEW (Automated Source Verification)",
-    "reviewed_at": "2026-12-06T20:42:22.112177+00:00"
+    "reviewed_at": "2026-12-06T21:22:06.814219+00:00"
   },
   {
     "surah_number": 20,
@@ -117,6 +138,9 @@
     "translation_en": "And untie the knot from my tongue",
     "translation_bn": "এবং আমার জিহবা থেকে জড়তা দূর করে দিন।",
     "translation_ur": "اور میری زبان کی گرہ کھول دے",
+    "translator_en": "Saheeh International",
+    "translator_bn": "Muhiuddin Khan",
+    "translator_ur": "Fateh Muhammad Jalandhry",
     "tags": [
       "seeking_knowledge",
       "anxiety_and_worry"
@@ -124,9 +148,10 @@
     "source_name": "Tanzil Project (Uthmani) via AlQuran Cloud",
     "source_license": "CC BY 3.0 (https://tanzil.net/docs/text_license)",
     "source_url": "https://tanzil.net/#20:27",
+    "source_checksum": "5921fde88053306e0225b0a8fa8eb3697d031d7ce8847354ded22bfb4efecbef",
     "status": "published",
     "verified_by": "PENDING_SCHOLAR_FINAL_REVIEW (Automated Source Verification)",
-    "reviewed_at": "2026-12-06T20:42:22.112177+00:00"
+    "reviewed_at": "2026-12-06T21:22:06.814219+00:00"
   },
   {
     "surah_number": 20,
@@ -138,16 +163,19 @@
     "translation_en": "That they may understand my speech.",
     "translation_bn": "যাতে তারা আমার কথা বুঝতে পারে।",
     "translation_ur": "تاکہ وہ بات سمجھ لیں",
+    "translator_en": "Saheeh International",
+    "translator_bn": "Muhiuddin Khan",
+    "translator_ur": "Fateh Muhammad Jalandhry",
     "tags": [
-      "seeking_knowledge",
-      "hope_and_ease"
+      "seeking_knowledge"
     ],
     "source_name": "Tanzil Project (Uthmani) via AlQuran Cloud",
     "source_license": "CC BY 3.0 (https://tanzil.net/docs/text_license)",
     "source_url": "https://tanzil.net/#20:28",
+    "source_checksum": "103e5c208134f31966dbeec4a288128e154882cc51601b4aca743a0687596c68",
     "status": "published",
     "verified_by": "PENDING_SCHOLAR_FINAL_REVIEW (Automated Source Verification)",
-    "reviewed_at": "2026-12-06T20:42:22.112177+00:00"
+    "reviewed_at": "2026-12-06T21:22:06.814219+00:00"
   },
   {
     "surah_number": 20,
@@ -159,15 +187,20 @@
     "translation_en": "So high [above all] is Allah, the Sovereign, the Truth. And, [O Muhammad], do not hasten with [recitation of] the Qur'an before its revelation is completed to you, and say, \"My Lord, increase me in knowledge.\"",
     "translation_bn": "সত্যিকার অধীশ্বর আল্লাহ মহান। আপনার প্রতি আল্লাহর ওহী সম্পুর্ণ হওয়ার পূর্বে আপনি কোরআন গ্রহণের ব্যপারে তাড়াহুড়া করবেন না এবং বলুনঃ হে আমার পালনকর্তা, আমার জ্ঞান বৃদ্ধি করুন।",
     "translation_ur": "تو خدا جو سچا بادشاہ ہے عالی قدر ہے۔ اور قرآن کی وحی جو تمہاری طرف بھیجی جاتی ہے اس کے پورا ہونے سے پہلے قرآن کے (پڑھنے کے) لئے جلدی نہ کیا کرو اور دعا کرو کہ میرے پروردگار مجھے اور زیادہ علم دے",
+    "translator_en": "Saheeh International",
+    "translator_bn": "Muhiuddin Khan",
+    "translator_ur": "Fateh Muhammad Jalandhry",
     "tags": [
-      "seeking_knowledge"
+      "seeking_knowledge",
+      "hard_work"
     ],
     "source_name": "Tanzil Project (Uthmani) via AlQuran Cloud",
     "source_license": "CC BY 3.0 (https://tanzil.net/docs/text_license)",
     "source_url": "https://tanzil.net/#20:114",
+    "source_checksum": "00c46832d734633f6ebd825555f8c715b907dd3b7cd9774674e435bc55648aa4",
     "status": "published",
     "verified_by": "PENDING_SCHOLAR_FINAL_REVIEW (Automated Source Verification)",
-    "reviewed_at": "2026-12-06T20:42:22.112177+00:00"
+    "reviewed_at": "2026-12-06T21:22:06.814219+00:00"
   },
   {
     "surah_number": 13,
@@ -179,6 +212,9 @@
     "translation_en": "Those who have believed and whose hearts are assured by the remembrance of Allah. Unquestionably, by the remembrance of Allah hearts are assured.\"",
     "translation_bn": "যারা বিশ্বাস স্থাপন করে এবং তাদের অন্তর আল্লাহর যিকির দ্বারা শান্তি লাভ করে; জেনে রাখ, আল্লাহর যিকির দ্বারাই অন্তর সমূহ শান্তি পায়।",
     "translation_ur": "(یعنی) جو لوگ ایمان لاتے اور جن کے دل یادِ خدا سے آرام پاتے ہیں (ان کو) اور سن رکھو کہ خدا کی یاد سے دل آرام پاتے ہیں",
+    "translator_en": "Saheeh International",
+    "translator_bn": "Muhiuddin Khan",
+    "translator_ur": "Fateh Muhammad Jalandhry",
     "tags": [
       "anxiety_and_worry",
       "tawakkul",
@@ -187,9 +223,10 @@
     "source_name": "Tanzil Project (Uthmani) via AlQuran Cloud",
     "source_license": "CC BY 3.0 (https://tanzil.net/docs/text_license)",
     "source_url": "https://tanzil.net/#13:28",
+    "source_checksum": "afccc7befb7fef4fc3fcbb22e2924b67c8b78d2b8fffb7125a32b3056561df69",
     "status": "published",
     "verified_by": "PENDING_SCHOLAR_FINAL_REVIEW (Automated Source Verification)",
-    "reviewed_at": "2026-12-06T20:42:22.112177+00:00"
+    "reviewed_at": "2026-12-06T21:22:06.814219+00:00"
   },
   {
     "surah_number": 65,
@@ -201,16 +238,20 @@
     "translation_en": "And will provide for him from where he does not expect. And whoever relies upon Allah - then He is sufficient for him. Indeed, Allah will accomplish His purpose. Allah has already set for everything a [decreed] extent.",
     "translation_bn": "এবং তাকে তার ধারণাতীত জায়গা থেকে রিযিক দেবেন। যে ব্যক্তি আল্লাহর উপর ভরসা করে তার জন্যে তিনিই যথেষ্ট। আল্লাহ তার কাজ পূর্ণ করবেন। আল্লাহ সবকিছুর জন্যে একটি পরিমাণ স্থির করে রেখেছেন।",
     "translation_ur": "اور اس کو ایسی جگہ سے رزق دے گا جہاں سے (وہم و) گمان بھی نہ ہو۔ اور جو خدا پر بھروسہ رکھے گا تو وہ اس کو کفایت کرے گا۔ خدا اپنے کام کو (جو وہ کرنا چاہتا ہے) پورا کردیتا ہے۔ خدا نے ہر چیز کا اندازہ مقرر کر رکھا ہے",
+    "translator_en": "Saheeh International",
+    "translator_bn": "Muhiuddin Khan",
+    "translator_ur": "Fateh Muhammad Jalandhry",
     "tags": [
       "tawakkul",
-      "anxiety_and_worry"
+      "hope_and_ease"
     ],
     "source_name": "Tanzil Project (Uthmani) via AlQuran Cloud",
     "source_license": "CC BY 3.0 (https://tanzil.net/docs/text_license)",
     "source_url": "https://tanzil.net/#65:3",
+    "source_checksum": "de9eeaf98866e0403c793b83a713fca6b43f29c390a85e57948a42c7d68116a4",
     "status": "published",
     "verified_by": "PENDING_SCHOLAR_FINAL_REVIEW (Automated Source Verification)",
-    "reviewed_at": "2026-12-06T20:42:22.112177+00:00"
+    "reviewed_at": "2026-12-06T21:22:06.814219+00:00"
   },
   {
     "surah_number": 2,
@@ -222,6 +263,9 @@
     "translation_en": "O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient.",
     "translation_bn": "হে মুমিন গন! তোমরা ধৈর্য্য ও নামাযের মাধ্যমে সাহায্য প্রার্থনা কর। নিশ্চিতই আল্লাহ ধৈর্য্যশীলদের সাথে রয়েছেন।",
     "translation_ur": "اے ایمان والو صبر اور نماز سے مدد لیا کرو بےشک خدا صبر کرنے والوں کے ساتھ ہے",
+    "translator_en": "Saheeh International",
+    "translator_bn": "Muhiuddin Khan",
+    "translator_ur": "Fateh Muhammad Jalandhry",
     "tags": [
       "patience",
       "tawakkul"
@@ -229,9 +273,10 @@
     "source_name": "Tanzil Project (Uthmani) via AlQuran Cloud",
     "source_license": "CC BY 3.0 (https://tanzil.net/docs/text_license)",
     "source_url": "https://tanzil.net/#2:153",
+    "source_checksum": "f5affe082b689a95cbfa273b410a64a48b1027345728b8bfbacba17f42f7d6d7",
     "status": "published",
     "verified_by": "PENDING_SCHOLAR_FINAL_REVIEW (Automated Source Verification)",
-    "reviewed_at": "2026-12-06T20:42:22.112177+00:00"
+    "reviewed_at": "2026-12-06T21:22:06.814219+00:00"
   },
   {
     "surah_number": 14,
@@ -243,15 +288,19 @@
     "translation_en": "And [remember] when your Lord proclaimed, 'If you are grateful, I will surely increase you [in favor]; but if you deny, indeed, My punishment is severe.' \"",
     "translation_bn": "যখন তোমাদের পালনকর্তা ঘোষণা করলেন যে, যদি কৃতজ্ঞতা স্বীকার কর, তবে তোমাদেরকে আরও দেব এবং যদি অকৃতজ্ঞ হও তবে নিশ্চয়ই আমার শাস্তি হবে কঠোর।",
     "translation_ur": "اور جب تمہارے پروردگار نے (تم کو) آگاہ کیا کہ اگر شکر کرو گے تو میں تمہیں زیادہ دوں گا اور اگر ناشکری کرو گے تو (یاد رکھو کہ) میرا عذاب بھی سخت ہے",
+    "translator_en": "Saheeh International",
+    "translator_bn": "Muhiuddin Khan",
+    "translator_ur": "Fateh Muhammad Jalandhry",
     "tags": [
       "gratitude"
     ],
     "source_name": "Tanzil Project (Uthmani) via AlQuran Cloud",
     "source_license": "CC BY 3.0 (https://tanzil.net/docs/text_license)",
     "source_url": "https://tanzil.net/#14:7",
+    "source_checksum": "6c8e5880416e98482b121a71e82eb4ffd99191c0a638eb80b84b8d71a5c68bb5",
     "status": "published",
     "verified_by": "PENDING_SCHOLAR_FINAL_REVIEW (Automated Source Verification)",
-    "reviewed_at": "2026-12-06T20:42:22.112177+00:00"
+    "reviewed_at": "2026-12-06T21:22:06.814219+00:00"
   },
   {
     "surah_number": 53,
@@ -263,16 +312,20 @@
     "translation_en": "And that there is not for man except that [good] for which he strives",
     "translation_bn": "এবং মানুষ তাই পায়, যা সে করে,",
     "translation_ur": "اور یہ کہ انسان کو وہی ملتا ہے جس کی وہ کوشش کرتا ہے",
+    "translator_en": "Saheeh International",
+    "translator_bn": "Muhiuddin Khan",
+    "translator_ur": "Fateh Muhammad Jalandhry",
     "tags": [
       "hard_work",
-      "seeking_knowledge"
+      "failure_and_retry"
     ],
     "source_name": "Tanzil Project (Uthmani) via AlQuran Cloud",
     "source_license": "CC BY 3.0 (https://tanzil.net/docs/text_license)",
     "source_url": "https://tanzil.net/#53:39",
+    "source_checksum": "ed05d7e530ff3b29c5fd44893cc3281288ad806e12bc9bb950b93ab1aabe9429",
     "status": "published",
     "verified_by": "PENDING_SCHOLAR_FINAL_REVIEW (Automated Source Verification)",
-    "reviewed_at": "2026-12-06T20:42:22.112177+00:00"
+    "reviewed_at": "2026-12-06T21:22:06.814219+00:00"
   },
   {
     "surah_number": 103,
@@ -284,15 +337,19 @@
     "translation_en": "By time,",
     "translation_bn": "কসম যুগের (সময়ের),",
     "translation_ur": "عصر کی قسم",
+    "translator_en": "Saheeh International",
+    "translator_bn": "Muhiuddin Khan",
+    "translator_ur": "Fateh Muhammad Jalandhry",
     "tags": [
       "time_management"
     ],
     "source_name": "Tanzil Project (Uthmani) via AlQuran Cloud",
     "source_license": "CC BY 3.0 (https://tanzil.net/docs/text_license)",
     "source_url": "https://tanzil.net/#103:1",
+    "source_checksum": "ae2a4eaa077414d3a9e478d9da26f46930e4139c34da8428931ffd8541150659",
     "status": "published",
     "verified_by": "PENDING_SCHOLAR_FINAL_REVIEW (Automated Source Verification)",
-    "reviewed_at": "2026-12-06T20:42:22.112177+00:00"
+    "reviewed_at": "2026-12-06T21:22:06.814219+00:00"
   },
   {
     "surah_number": 103,
@@ -304,15 +361,19 @@
     "translation_en": "Indeed, mankind is in loss,",
     "translation_bn": "নিশ্চয় মানুষ ক্ষতিগ্রস্ত;",
     "translation_ur": "کہ انسان نقصان میں ہے",
+    "translator_en": "Saheeh International",
+    "translator_bn": "Muhiuddin Khan",
+    "translator_ur": "Fateh Muhammad Jalandhry",
     "tags": [
       "time_management"
     ],
     "source_name": "Tanzil Project (Uthmani) via AlQuran Cloud",
     "source_license": "CC BY 3.0 (https://tanzil.net/docs/text_license)",
     "source_url": "https://tanzil.net/#103:2",
+    "source_checksum": "69e4c17890a59cba69dad4ad423ab6ad4a9d455def39b420c1ed714c97559575",
     "status": "published",
     "verified_by": "PENDING_SCHOLAR_FINAL_REVIEW (Automated Source Verification)",
-    "reviewed_at": "2026-12-06T20:42:22.112177+00:00"
+    "reviewed_at": "2026-12-06T21:22:06.814219+00:00"
   },
   {
     "surah_number": 103,
@@ -324,17 +385,20 @@
     "translation_en": "Except for those who have believed and done righteous deeds and advised each other to truth and advised each other to patience.",
     "translation_bn": "কিন্তু তারা নয়, যারা বিশ্বাস স্থাপন করে ও সৎকর্ম করে এবং পরস্পরকে তাকীদ করে সত্যের এবং তাকীদ করে সবরের।",
     "translation_ur": "مگر وہ لوگ جو ایمان لائے اور نیک عمل کرتے رہے اور آپس میں حق (بات) کی تلقین اور صبر کی تاکید کرتے رہے",
+    "translator_en": "Saheeh International",
+    "translator_bn": "Muhiuddin Khan",
+    "translator_ur": "Fateh Muhammad Jalandhry",
     "tags": [
       "time_management",
-      "patience",
-      "hard_work"
+      "patience"
     ],
     "source_name": "Tanzil Project (Uthmani) via AlQuran Cloud",
     "source_license": "CC BY 3.0 (https://tanzil.net/docs/text_license)",
     "source_url": "https://tanzil.net/#103:3",
+    "source_checksum": "f217309a04d9eca3d2fff2786c4387762be1130342d05ef3602904ae5ea95095",
     "status": "published",
     "verified_by": "PENDING_SCHOLAR_FINAL_REVIEW (Automated Source Verification)",
-    "reviewed_at": "2026-12-06T20:42:22.112177+00:00"
+    "reviewed_at": "2026-12-06T21:22:06.814219+00:00"
   },
   {
     "surah_number": 39,
@@ -346,16 +410,20 @@
     "translation_en": "Say, \"O My servants who have transgressed against themselves [by sinning], do not despair of the mercy of Allah. Indeed, Allah forgives all sins. Indeed, it is He who is the Forgiving, the Merciful.\"",
     "translation_bn": "বলুন, হে আমার বান্দাগণ যারা নিজেদের উপর যুলুম করেছ তোমরা আল্লাহর রহমত থেকে নিরাশ হয়ো না। নিশ্চয় আল্লাহ সমস্ত গোনাহ মাফ করেন। তিনি ক্ষমাশীল, পরম দয়ালু।",
     "translation_ur": "(اے پیغمبر میری طرف سے لوگوں کو) کہہ دو کہ اے میرے بندو جنہوں نے اپنی جانوں پر زیادتی کی ہے خدا کی رحمت سے ناامید نہ ہونا۔ خدا تو سب گناہوں کو بخش دیتا ہے۔ (اور) وہ تو بخشنے والا مہربان ہے",
+    "translator_en": "Saheeh International",
+    "translator_bn": "Muhiuddin Khan",
+    "translator_ur": "Fateh Muhammad Jalandhry",
     "tags": [
-      "failure_and_retry",
-      "hope_and_ease"
+      "hope_and_ease",
+      "failure_and_retry"
     ],
     "source_name": "Tanzil Project (Uthmani) via AlQuran Cloud",
     "source_license": "CC BY 3.0 (https://tanzil.net/docs/text_license)",
     "source_url": "https://tanzil.net/#39:53",
+    "source_checksum": "083c9442039ef29aaea7e8b55a3bc2695ca5622706e486be3900b1eb2d55af98",
     "status": "published",
     "verified_by": "PENDING_SCHOLAR_FINAL_REVIEW (Automated Source Verification)",
-    "reviewed_at": "2026-12-06T20:42:22.112177+00:00"
+    "reviewed_at": "2026-12-06T21:22:06.814219+00:00"
   },
   {
     "surah_number": 17,
@@ -367,15 +435,19 @@
     "translation_en": "And your Lord has decreed that you not worship except Him, and to parents, good treatment. Whether one or both of them reach old age [while] with you, say not to them [so much as], \"uff,\" and do not repel them but speak to them a noble word.",
     "translation_bn": "তোমার পালনকর্তা আদেশ করেছেন যে, তাঁকে ছাড়া অন্য কারও এবাদত করো না এবং পিতা-মাতার সাথে সদ্ব-ব্যবহার কর। তাদের মধ্যে কেউ অথবা উভয়েই যদি তোমার জীবদ্দশায় বার্ধক্যে উপনীত হয়; তবে তাদেরকে ‘উহ’ শব্দটিও বলো না এবং তাদেরকে ধমক দিও না এবং বল তাদেরকে শিষ্ঠাচারপূর্ণ কথা।",
     "translation_ur": "اور تمہارے پروردگار نے ارشاد فرمایا ہے کہ اس کے سوا کسی کی عبادت نہ کرو اور ماں باپ کے ساتھ بھلائی کرتے رہو۔ اگر ان میں سے ایک یا دونوں تمہارے سامنے بڑھاپے کو پہنچ جائیں تو اُن کو اُف تک نہ کہنا اور نہ انہیں جھڑکنا اور اُن سے بات ادب کے ساتھ کرنا",
+    "translator_en": "Saheeh International",
+    "translator_bn": "Muhiuddin Khan",
+    "translator_ur": "Fateh Muhammad Jalandhry",
     "tags": [
       "parents_and_family"
     ],
     "source_name": "Tanzil Project (Uthmani) via AlQuran Cloud",
     "source_license": "CC BY 3.0 (https://tanzil.net/docs/text_license)",
     "source_url": "https://tanzil.net/#17:23",
+    "source_checksum": "be01a242828edda56d5f0c28a846e1f827508cbeb2225eed5854f40a25f54eb9",
     "status": "published",
     "verified_by": "PENDING_SCHOLAR_FINAL_REVIEW (Automated Source Verification)",
-    "reviewed_at": "2026-12-06T20:42:22.112177+00:00"
+    "reviewed_at": "2026-12-06T21:22:06.814219+00:00"
   },
   {
     "surah_number": 17,
@@ -387,6 +459,9 @@
     "translation_en": "And lower to them the wing of humility out of mercy and say, \"My Lord, have mercy upon them as they brought me up [when I was] small.\"",
     "translation_bn": "তাদের সামনে ভালবাসার সাথে, নম্রভাবে মাথা নত করে দাও এবং বলঃ হে পালনকর্তা, তাদের উভয়ের প্রতি রহম কর, যেমন তারা আমাকে শৈশবকালে লালন-পালন করেছেন।",
     "translation_ur": "اور عجزو نیاز سے ان کے آگے جھکے رہو اور ان کے حق میں دعا کرو کہ اے پروردگار جیسا انہوں نے مجھے بچپن میں (شفقت سے) پرورش کیا ہے تو بھی اُن (کے حال) پر رحمت فرما",
+    "translator_en": "Saheeh International",
+    "translator_bn": "Muhiuddin Khan",
+    "translator_ur": "Fateh Muhammad Jalandhry",
     "tags": [
       "parents_and_family",
       "gratitude"
@@ -394,9 +469,10 @@
     "source_name": "Tanzil Project (Uthmani) via AlQuran Cloud",
     "source_license": "CC BY 3.0 (https://tanzil.net/docs/text_license)",
     "source_url": "https://tanzil.net/#17:24",
+    "source_checksum": "11b21939717a164764cc934737a67f54e0eacd72197982024f55047c151f157a",
     "status": "published",
     "verified_by": "PENDING_SCHOLAR_FINAL_REVIEW (Automated Source Verification)",
-    "reviewed_at": "2026-12-06T20:42:22.112177+00:00"
+    "reviewed_at": "2026-12-06T21:22:06.814219+00:00"
   },
   {
     "surah_number": 98,
@@ -408,15 +484,19 @@
     "translation_en": "And they were not commanded except to worship Allah, [being] sincere to Him in religion, inclining to truth, and to establish prayer and to give zakah. And that is the correct religion.",
     "translation_bn": "তাদেরকে এছাড়া কোন নির্দেশ করা হয়নি যে, তারা খাঁটি মনে একনিষ্ঠভাবে আল্লাহর এবাদত করবে, নামায কায়েম করবে এবং যাকাত দেবে। এটাই সঠিক ধর্ম।",
     "translation_ur": "اور ان کو حکم تو یہی ہوا تھا کہ اخلاص عمل کے ساتھ خدا کی عبادت کریں (اور) یکسو ہو کراورنماز پڑھیں اور زکوٰة دیں اور یہی سچا دین ہے",
+    "translator_en": "Saheeh International",
+    "translator_bn": "Muhiuddin Khan",
+    "translator_ur": "Fateh Muhammad Jalandhry",
     "tags": [
       "sincerity"
     ],
     "source_name": "Tanzil Project (Uthmani) via AlQuran Cloud",
     "source_license": "CC BY 3.0 (https://tanzil.net/docs/text_license)",
     "source_url": "https://tanzil.net/#98:5",
+    "source_checksum": "7736334f1e0c08814eb9df7242c106e011440397786b9e3d8aba97150b4c9dff",
     "status": "published",
     "verified_by": "PENDING_SCHOLAR_FINAL_REVIEW (Automated Source Verification)",
-    "reviewed_at": "2026-12-06T20:42:22.112177+00:00"
+    "reviewed_at": "2026-12-06T21:22:06.814219+00:00"
   },
   {
     "surah_number": 18,
@@ -428,6 +508,9 @@
     "translation_en": "[Mention] when the youths retreated to the cave and said, \"Our Lord, grant us from Yourself mercy and prepare for us from our affair right guidance.\"",
     "translation_bn": "যখন যুবকরা পাহাড়ের গুহায় আশ্রয়গ্রহণ করে তখন দোআ করেঃ হে আমাদের পালনকর্তা, আমাদেরকে নিজের কাছ থেকে রহমত দান করুন এবং আমাদের জন্যে আমাদের কাজ সঠিকভাবে পূর্ণ করুন।",
     "translation_ur": "جب وہ جوان غار میں جا رہے تو کہنے لگے کہ اے ہمارے پروردگار ہم پر اپنے ہاں سے رحمت نازل فرما۔ اور ہمارے کام درستی (کے سامان) مہیا کر",
+    "translator_en": "Saheeh International",
+    "translator_bn": "Muhiuddin Khan",
+    "translator_ur": "Fateh Muhammad Jalandhry",
     "tags": [
       "hope_and_ease",
       "seeking_knowledge",
@@ -436,9 +519,10 @@
     "source_name": "Tanzil Project (Uthmani) via AlQuran Cloud",
     "source_license": "CC BY 3.0 (https://tanzil.net/docs/text_license)",
     "source_url": "https://tanzil.net/#18:10",
+    "source_checksum": "b229095fb2c6ddcf1135c98deddf0d665f25518fe487562ab6bf3a864af9d9d0",
     "status": "published",
     "verified_by": "PENDING_SCHOLAR_FINAL_REVIEW (Automated Source Verification)",
-    "reviewed_at": "2026-12-06T20:42:22.112177+00:00"
+    "reviewed_at": "2026-12-06T21:22:06.814219+00:00"
   },
   {
     "surah_number": 2,
@@ -450,6 +534,9 @@
     "translation_en": "But among them is he who says, \"Our Lord, give us in this world [that which is] good and in the Hereafter [that which is] good and protect us from the punishment of the Fire.\"",
     "translation_bn": "আর তাদের মধ্যে কেউ কেউ বলে-হে পরওয়ারদেগার! আমাদিগকে দুনয়াতেও কল্যাণ দান কর এবং আখেরাতেও কল্যাণ দান কর এবং আমাদিগকে দোযখের আযাব থেকে রক্ষা কর।",
     "translation_ur": "اور بعضے ایسے ہیں کہ دعا کرتے ہیں کہ پروردگار ہم کو دنیا میں بھی نعمت عطا فرما اور آخرت میں بھی نعمت بخشیو اور دوزخ کے عذاب سے محفوظ رکھیو",
+    "translator_en": "Saheeh International",
+    "translator_bn": "Muhiuddin Khan",
+    "translator_ur": "Fateh Muhammad Jalandhry",
     "tags": [
       "gratitude",
       "hope_and_ease"
@@ -457,9 +544,10 @@
     "source_name": "Tanzil Project (Uthmani) via AlQuran Cloud",
     "source_license": "CC BY 3.0 (https://tanzil.net/docs/text_license)",
     "source_url": "https://tanzil.net/#2:201",
+    "source_checksum": "5dbc6fd9b9d1ed0e948e7d2a792bcb494e6364e9d87f82b2b681aa4d006404ec",
     "status": "published",
     "verified_by": "PENDING_SCHOLAR_FINAL_REVIEW (Automated Source Verification)",
-    "reviewed_at": "2026-12-06T20:42:22.112177+00:00"
+    "reviewed_at": "2026-12-06T21:22:06.814219+00:00"
   },
   {
     "surah_number": 27,
@@ -471,6 +559,9 @@
     "translation_en": "So [Solomon] smiled, amused at her speech, and said, \"My Lord, enable me to be grateful for Your favor which You have bestowed upon me and upon my parents and to do righteousness of which You approve. And admit me by Your mercy into [the ranks of] Your righteous servants.\"",
     "translation_bn": "তার কথা শুনে সুলায়মান মুচকি হাসলেন এবং বললেন, হে আমার পালনকর্তা, তুমি আমাকে সামর্থ?2470;াও যাতে আমি তোমার সেই নিয়ামতের কৃতজ্ঞতা প্রকাশ করতে পারি, যা তুমি আমাকে ও আমার পিতা-মাতাকে দান করেছ এবং যাতে আমি তোমার পছন্দনীয় সৎকর্ম করতে পারি এবং আমাকে নিজ অনুগ্রহে তোমার সৎকর্মপরায়ন বান্দাদের অন্তর্ভুক্ত কর।",
     "translation_ur": "تو وہ اس کی بات سن کر ہنس پڑے اور کہنے لگے کہ اے پروردگار! مجھے توفیق عطا فرما کہ جو احسان تونے مجھ پر اور میرے ماں باپ پر کئے ہیں ان کا شکر کروں اور ایسے نیک کام کروں کہ تو ان سے خوش ہوجائے اور مجھے اپنی رحمت سے اپنے نیک بندوں میں داخل فرما",
+    "translator_en": "Saheeh International",
+    "translator_bn": "Muhiuddin Khan",
+    "translator_ur": "Fateh Muhammad Jalandhry",
     "tags": [
       "gratitude",
       "parents_and_family"
@@ -478,9 +569,10 @@
     "source_name": "Tanzil Project (Uthmani) via AlQuran Cloud",
     "source_license": "CC BY 3.0 (https://tanzil.net/docs/text_license)",
     "source_url": "https://tanzil.net/#27:19",
+    "source_checksum": "54f50fed958038bdc9488b4603e003f96786e1df180ade8315e073b2d00931b0",
     "status": "published",
     "verified_by": "PENDING_SCHOLAR_FINAL_REVIEW (Automated Source Verification)",
-    "reviewed_at": "2026-12-06T20:42:22.112177+00:00"
+    "reviewed_at": "2026-12-06T21:22:06.814219+00:00"
   },
   {
     "surah_number": 9,
@@ -492,6 +584,9 @@
     "translation_en": "But if they turn away, [O Muhammad], say, \"Sufficient for me is Allah; there is no deity except Him. On Him I have relied, and He is the Lord of the Great Throne.\"",
     "translation_bn": "এ সত্ত্বেও যদি তারা বিমুখ হয়ে থাকে, তবে বলে দাও, আল্লাহই আমার জন্য যথেষ্ট, তিনি ব্যতীত আর কারো বন্দেগী নেই। আমি তাঁরই ভরসা করি এবং তিনিই মহান আরশের অধিপতি।",
     "translation_ur": "پھر اگر یہ لوگ پھر جائیں (اور نہ مانیں) تو کہہ دو کہ خدا مجھے کفایت کرتا ہے اس کے سوا کوئی معبود نہیں اسی پر میرا بھروسہ ہے اور وہی عرش عظیم کا مالک ہے",
+    "translator_en": "Saheeh International",
+    "translator_bn": "Muhiuddin Khan",
+    "translator_ur": "Fateh Muhammad Jalandhry",
     "tags": [
       "tawakkul",
       "anxiety_and_worry"
@@ -499,8 +594,9 @@
     "source_name": "Tanzil Project (Uthmani) via AlQuran Cloud",
     "source_license": "CC BY 3.0 (https://tanzil.net/docs/text_license)",
     "source_url": "https://tanzil.net/#9:129",
+    "source_checksum": "4fb08f6eb37994bfe0d8926946e21220dbca449c776fbd0fa1e6fa82f2e28f69",
     "status": "published",
     "verified_by": "PENDING_SCHOLAR_FINAL_REVIEW (Automated Source Verification)",
-    "reviewed_at": "2026-12-06T20:42:22.112177+00:00"
+    "reviewed_at": "2026-12-06T21:22:06.814219+00:00"
   }
 ]
