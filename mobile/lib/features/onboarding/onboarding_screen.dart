@@ -18,10 +18,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final _examController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+  final _trustedNameController = TextEditingController();
+  final _trustedPhoneController = TextEditingController();
 
   bool _selfConfirmedMuslim = true;
   bool _disclaimerAccepted = true;
   String _language = 'en';
+  String _ageBand = '18_plus';
   String _educationLevel = 'university';
   String _countryCode = 'BD';
   double _dailyHours = 3.0;
@@ -39,6 +42,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     _examController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
+    _trustedNameController.dispose();
+    _trustedPhoneController.dispose();
     super.dispose();
   }
 
@@ -57,7 +62,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
     var isGuest = true;
     var email = '';
-    if (_createAccount && _emailController.text.contains('@') && _passwordController.text.length >= 8) {
+    final canUseCloud = _ageBand != 'under_13';
+    if (canUseCloud && _createAccount && _emailController.text.contains('@') && _passwordController.text.length >= 8) {
       final res = await api.register(
         email: _emailController.text.trim(),
         password: _passwordController.text,
@@ -90,6 +96,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       notificationsEnabled: _notifications,
       isGuest: isGuest,
       accountEmail: email,
+      ageBand: _ageBand,
+      trustedContactName: _trustedNameController.text.trim(),
+      trustedContactPhone: _trustedPhoneController.text.trim(),
     );
 
     if (_subjectController.text.trim().isNotEmpty) {
@@ -160,6 +169,24 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               DropdownMenuItem(value: 'ur', child: Text('اردو (Urdu - RTL)')),
             ],
             onChanged: (v) => setState(() => _language = v ?? 'en'),
+          ),
+          const SizedBox(height: 12),
+          DropdownButtonFormField<String>(
+            initialValue: _ageBand,
+            decoration: const InputDecoration(labelText: 'Age Band (stored on device only)'),
+            items: const [
+              DropdownMenuItem(value: 'under_13', child: Text('Under 13 (Local-only privacy mode)')),
+              DropdownMenuItem(value: '13_to_17', child: Text('13 to 17')),
+              DropdownMenuItem(value: '18_plus', child: Text('18+ (University / Adult)')),
+            ],
+            onChanged: (v) {
+              setState(() {
+                _ageBand = v ?? '18_plus';
+                if (_ageBand == 'under_13') {
+                  _createAccount = false;
+                }
+              });
+            },
           ),
           const SizedBox(height: 12),
           DropdownButtonFormField<String>(
@@ -246,26 +273,52 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             ],
             onChanged: (v) => setState(() => _prayerMadhab = v ?? 'hanafi'),
           ),
+          TextField(
+            controller: _trustedNameController,
+            decoration: const InputDecoration(
+              labelText: 'Trusted Contact Name (optional, on device only)',
+              hintText: 'e.g. Mother, Older Brother, Mentor',
+            ),
+          ),
+          const SizedBox(height: 10),
+          TextField(
+            controller: _trustedPhoneController,
+            keyboardType: TextInputType.phone,
+            decoration: const InputDecoration(
+              labelText: 'Trusted Contact Phone (optional, on device only)',
+              hintText: 'For one-tap Call or SMS on the Support screen',
+            ),
+          ),
+          const SizedBox(height: 10),
           SwitchListTile(
             value: _notifications,
             onChanged: (v) => setState(() => _notifications = v),
             title: const Text('Study & Daily Reminder Notifications'),
           ),
-          SwitchListTile(
-            value: _createAccount,
-            onChanged: (v) => setState(() => _createAccount = v),
-            title: const Text('Create Optional Cloud Sync Account'),
-            subtitle: const Text('Leave OFF to use Study Buddy 100% offline as a guest.'),
-          ),
-          if (_createAccount) ...[
-            const SizedBox(height: 8),
-            TextField(controller: _emailController, decoration: const InputDecoration(labelText: 'Email')),
-            const SizedBox(height: 8),
-            TextField(
-              controller: _passwordController,
-              obscureText: true,
-              decoration: const InputDecoration(labelText: 'Password (min 8 chars)'),
+          if (_ageBand == 'under_13')
+            const ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.lock, color: Color(0xFF1E6B4F)),
+              title: Text('Under-13 Local-Only Mode Active'),
+              subtitle: Text('No account, cloud sync, or telemetry is allowed for users under 13.'),
+            )
+          else ...[
+            SwitchListTile(
+              value: _createAccount,
+              onChanged: (v) => setState(() => _createAccount = v),
+              title: const Text('Create Optional Cloud Sync Account'),
+              subtitle: const Text('Leave OFF to use Study Buddy 100% offline as a guest.'),
             ),
+            if (_createAccount) ...[
+              const SizedBox(height: 8),
+              TextField(controller: _emailController, decoration: const InputDecoration(labelText: 'Email')),
+              const SizedBox(height: 8),
+              TextField(
+                controller: _passwordController,
+                obscureText: true,
+                decoration: const InputDecoration(labelText: 'Password (min 8 chars)'),
+              ),
+            ],
           ],
           const SizedBox(height: 20),
           FilledButton(

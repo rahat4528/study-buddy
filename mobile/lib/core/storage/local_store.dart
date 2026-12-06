@@ -39,6 +39,7 @@ class LocalStore {
   List<Map<String, dynamic>> hadithItems = [];
   List<Map<String, dynamic>> duaItems = [];
   List<Map<String, dynamic>> articles = [];
+  List<Map<String, dynamic>> bundledHelplines = [];
   List<Map<String, dynamic>> syncedHelplines = [];
 
   Future<void> init({String? testPath, bool inMemory = false}) async {
@@ -63,8 +64,11 @@ class LocalStore {
     if (quranItems.isEmpty) {
       await loadSeedAssets();
     }
-    // Load any previously synced DB helplines cached locally
+    // Load any previously synced DB helplines cached locally, or fall back to bundled data file
     syncedHelplines = getList('settings', 'cached_helplines');
+    if (syncedHelplines.isEmpty && bundledHelplines.isNotEmpty) {
+      syncedHelplines = List<Map<String, dynamic>>.from(bundledHelplines);
+    }
     _ready = true;
   }
 
@@ -105,6 +109,14 @@ class LocalStore {
     hadithItems = (await loadList('hadith_items.json')).where((e) => e['status'] == 'published').toList();
     duaItems = (await loadList('dua_items.json')).where((e) => e['status'] == 'published').toList();
     articles = (await loadList('articles.json')).where((e) => e['status'] == 'published').toList();
+    try {
+      bundledHelplines = (await loadList('helplines.json'))
+          .where((e) => e['is_active'] != false)
+          .toList();
+      if (syncedHelplines.isEmpty) {
+        syncedHelplines = List<Map<String, dynamic>>.from(bundledHelplines);
+      }
+    } catch (_) {}
   }
 
   static dynamic _sortJsonDeep(dynamic value) {
@@ -248,7 +260,7 @@ class LocalStore {
   }
 
   Future<void> deleteAllLocalData() async {
-    syncedHelplines = [];
+    syncedHelplines = List<Map<String, dynamic>>.from(bundledHelplines);
     if (_inMemory) {
       _memSettings.clear();
       _memPlanner.clear();

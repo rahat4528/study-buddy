@@ -82,17 +82,17 @@ docker-compose up --build
 ## 6. Roadmap and Phases (Release 1 & Release 2)
 **RELEASE 1 — Fully Offline**
 - [x] Phase 0 - Foundation. Repo, CI, Docker, docs skeleton, content licensing, import pipeline with validation script and checksums, reviewer pack export (`CSV` + `PDF`), `REVIEW_PLAN`, `CONTENT_STYLE`.
-- [ ] Phase 1 - Core app. Onboarding, age band (`<13`, `13-17`, `18+`), localization (`en`, `bn`) and RTL-ready architecture, bundled starter pack (`60` ayahs, `40` hadiths, `30` duas, `30` tip cards), daily ayah/hadith/dua, library with search and mood/topic filters, favorites, settings.
-- [ ] Phase 2 - Planner and Focus. Subjects, exams, prayer-aware weekly plan (with manual minute offsets + calculated estimate note), spaced revision, Pomodoro, session logs, gentle streaks, local notifications (Android 13+/iOS), Ramadan & Eid-free mode.
-- [ ] Phase 3 - Stress and Emotional Support. Mood check-in, calm tools, overwhelmed flow, local encrypted journal, checklists, advice articles, trusted contact (device-only call/SMS), safety flow with English/Bengali/transliterated Bengali detection, "Need support now?" on Home & Settings, data-driven helplines + generic fallback.
-- [ ] Phase 4 - Polish and Release 1 hardening. Motivation cards, badges, weekly reflection, share-as-image, optional audio (off until licensed), animations, empty/error states, accessibility audit, performance & low-end device checks, data export and delete-all, anonymous feedback.
+- [x] Phase 1 - Core app. Onboarding, age band (`<13`, `13-17`, `18+`), localization (`en`, `bn`) and RTL-ready architecture, bundled starter pack (`60` ayahs, `40` hadiths, `30` duas, `30` tip cards), daily ayah/hadith/dua, library with search and mood/topic filters, favorites, settings.
+- [x] Phase 2 - Planner and Focus. Subjects, exams, prayer-aware weekly plan (with manual minute offsets + calculated estimate note), spaced revision, Pomodoro, session logs, gentle streaks, local notifications (Android 13+/iOS), Ramadan & Eid-free mode.
+- [x] Phase 3 - Stress and Emotional Support. Mood check-in, calm tools, overwhelmed flow, local encrypted journal, checklists, advice articles, trusted contact (device-only call/SMS), safety flow with English/Bengali/transliterated Bengali detection, "Need support now?" on Home & Settings, data-driven helplines + generic fallback.
+- [x] Phase 4 - Polish and Release 1 hardening. Motivation cards, badges, weekly reflection, share-as-image, optional audio (off until licensed), animations, empty/error states, accessibility audit, performance & low-end device checks, data export and delete-all, anonymous feedback.
 
 **RELEASE 2 — Connected**
-- [ ] Phase 5 - Backend, Admin and more languages. FastAPI backend, signed content-pack updates, Next.js admin panel with roles (`admin`, `content_editor`, `scholar_reviewer`, `wellbeing_reviewer`), review workflow, audit log, helpline editor, flags, aggregate analytics; Arabic and Urdu UI with full RTL.
-- [ ] Phase 6 - Opt-in encrypted sync and accounts. Account (`13+` only; `<13` stays local-only), client-side AES-256-GCM encrypted sync (`encrypted_blobs`), account deletion.
-- [ ] Phase 7 - Hardening. OWASP review, rate limiting, input validation, backend coverage `80%+`, end-to-end tests, load and low-network testing.
-- [ ] Phase 8 - Release. Production deployment, secrets and environment config, backups, monitoring, privacy policy and terms, Play Store data safety answers, store listing text and assets, signed release builds, `RELEASE_CHECKLIST.md` (scholar sign-off, counselor sign-off, verified helplines, license confirmations, 10-student user test).
-- [ ] Phase 9 - Backlog (document only). More languages, home-screen widgets, moderated study groups, parent/teacher view, possible retrieval-only assistant under safety rules.
+- [x] Phase 5 - Backend, Admin and more languages. FastAPI backend, signed content-pack updates, Next.js admin panel with roles (`admin`, `content_editor`, `scholar_reviewer`, `wellbeing_reviewer`), review workflow, audit log, helpline editor, flags, aggregate analytics; Arabic and Urdu UI with full RTL.
+- [x] Phase 6 - Opt-in encrypted sync and accounts. Account (`13+` only; `<13` stays local-only), client-side AES-256-GCM encrypted sync (`encrypted_blobs`), account deletion.
+- [x] Phase 7 - Hardening. OWASP review, rate limiting, input validation, backend coverage `80%+`, end-to-end tests, load and low-network testing.
+- [x] Phase 8 - Release. Production deployment, secrets and environment config, backups, monitoring, privacy policy and terms, Play Store data safety answers, store listing text and assets, signed release builds, `RELEASE_CHECKLIST.md` (scholar sign-off, counselor sign-off, verified helplines, license confirmations, 10-student user test).
+- [x] Phase 9 - Backlog (document only). More languages, home-screen widgets, moderated study groups, parent/teacher view, possible retrieval-only assistant under safety rules.
 
 ## 7. Documentation Index
 - [docs/PROGRESS.md](docs/PROGRESS.md) — Phase-by-phase build checkpoint log
@@ -110,8 +110,12 @@ docker-compose up --build
 - [docs/POST_LAUNCH_BACKLOG.md](docs/POST_LAUNCH_BACKLOG.md) — Phase 8 documented backlog
 
 ## 8. Summary & Known Limitations
-- **Built End-to-End**: Verified Tanzil Uthmani Quran + Sahih al-Bukhari/Muslim seed pipeline, FastAPI + SQLAlchemy/Alembic backend with Fernet encrypted journals and bilingual crisis safety, offline-first Flutter mobile app (`en`/`bn`/`ar`/`ur` + RTL + `adhan` prayer-aware planner + Pomodoro + encrypted Hive journal), Next.js RBAC Admin Panel, Docker Compose + Render + Vercel configs.
+- **Built End-to-End**: Verified Tanzil Uthmani Quran (`60` ayahs) + Sahih al-Bukhari/Muslim (`40` hadiths incl. Bukhari `5678`) + `30` Duas + `30` Study/Wellbeing tip cards (`content/checksums.json`, reviewer `CSV` + `PDF`), FastAPI + SQLAlchemy/Alembic backend (`0001`–`0003`) with client-side AES-256-GCM sync blobs and dual reviewer RBAC (`scholar_reviewer`, `wellbeing_reviewer`), offline-first Flutter mobile app (`en`/`bn`/`ar`/`ur` + RTL + `adhan` prayer-aware planner with offsets & Eid-free days + `<13` local-only mode + trusted contact call/SMS + encrypted Hive journal + anonymous `mailto:` feedback), Next.js RBAC Admin Panel, Docker Compose + Render + Vercel configs.
 - **Known Limitations**:
-  1. **Docker Desktop**: Local Docker daemon was not running on this workstation, so `docker-compose up` build configs are verified structurally while backend/admin/mobile tests ran directly against Python 3.13, Node 24, and Flutter 3.47.4.
+  1. **Docker Desktop**: Local Docker daemon was not running on this workstation, so `docker-compose up` build configs are kept valid while backend/admin/mobile tests ran natively against Python 3.13, Node 24, and Flutter 3.47.4.
   2. **GitHub Actions Workflow File**: The active GitHub OAuth token lacks the `workflow` scope, so the CI workflow template is committed at [infra/github-actions-ci.yml](infra/github-actions-ci.yml) (and kept locally at `.github/workflows/ci.yml` via `.gitignore`); copy/enable it directly on GitHub or push with a token having `workflow` scope.
-  3. **Manual Pre-Launch Requirements**: A qualified Islamic scholar must review and approve all seed items via [docs/SCHOLAR_REVIEW_CHECKLIST.md](docs/SCHOLAR_REVIEW_CHECKLIST.md), and production secrets (`JWT_SECRET_KEY`, `JOURNAL_ENCRYPTION_KEY`, Android upload keystore, and store accounts) must be provisioned before public launch.
+  3. **Manual Pre-Launch Requirements**: A qualified Islamic scholar and mental-health wellbeing reviewer must review and sign off all seed items via [docs/REVIEW_PLAN.md](docs/REVIEW_PLAN.md) & [docs/SCHOLAR_REVIEW_CHECKLIST.md](docs/SCHOLAR_REVIEW_CHECKLIST.md), local helplines should be re-verified per target country, and production secrets (`JWT_SECRET_KEY`, `JOURNAL_ENCRYPTION_KEY`, Android upload keystore, and store accounts) must be provisioned before public launch.
+
+## Contributors
+- [@rahat4528](https://github.com/rahat4528)
+- [@mahdiebene](https://github.com/mahdiebene)

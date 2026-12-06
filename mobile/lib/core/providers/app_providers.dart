@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:study_buddy/core/network/api_client.dart';
@@ -24,6 +26,10 @@ class SettingsState {
     required this.whyIStudy,
     required this.isGuest,
     required this.accountEmail,
+    required this.ageBand,
+    required this.trustedContactName,
+    required this.trustedContactPhone,
+    required this.prayerOffsets,
   });
 
   final bool onboarded;
@@ -44,6 +50,12 @@ class SettingsState {
   final String whyIStudy;
   final bool isGuest;
   final String accountEmail;
+  final String ageBand;
+  final String trustedContactName;
+  final String trustedContactPhone;
+  final Map<String, int> prayerOffsets;
+
+  bool get isUnder13 => ageBand == 'under_13';
 
   SettingsState copyWith({
     bool? onboarded,
@@ -64,6 +76,10 @@ class SettingsState {
     String? whyIStudy,
     bool? isGuest,
     String? accountEmail,
+    String? ageBand,
+    String? trustedContactName,
+    String? trustedContactPhone,
+    Map<String, int>? prayerOffsets,
   }) {
     return SettingsState(
       onboarded: onboarded ?? this.onboarded,
@@ -84,6 +100,10 @@ class SettingsState {
       whyIStudy: whyIStudy ?? this.whyIStudy,
       isGuest: isGuest ?? this.isGuest,
       accountEmail: accountEmail ?? this.accountEmail,
+      ageBand: ageBand ?? this.ageBand,
+      trustedContactName: trustedContactName ?? this.trustedContactName,
+      trustedContactPhone: trustedContactPhone ?? this.trustedContactPhone,
+      prayerOffsets: prayerOffsets ?? this.prayerOffsets,
     );
   }
 }
@@ -93,6 +113,16 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
 
   final LocalStore _store;
   final ApiClient _api;
+
+  static Map<String, int> _decodeOffsets(String raw) {
+    if (raw.isEmpty) return const {};
+    try {
+      final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      return decoded.map((k, v) => MapEntry(k, (v as num).toInt()));
+    } catch (_) {
+      return const {};
+    }
+  }
 
   static SettingsState _load(LocalStore s) => SettingsState(
         onboarded: s.getSetting<bool>('onboarded', false),
@@ -113,6 +143,10 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
         whyIStudy: s.getSetting<String>('why_i_study', 'To build useful skills, honor my parents, and serve my ummah.'),
         isGuest: s.getSetting<bool>('is_guest', true),
         accountEmail: s.getSetting<String>('account_email', ''),
+        ageBand: s.getSetting<String>('age_band', '18_plus'),
+        trustedContactName: s.getSetting<String>('trusted_contact_name', ''),
+        trustedContactPhone: s.getSetting<String>('trusted_contact_phone', ''),
+        prayerOffsets: _decodeOffsets(s.getSetting<String>('prayer_offsets_json', '')),
       );
 
   Future<void> update({
@@ -134,7 +168,13 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
     String? whyIStudy,
     bool? isGuest,
     String? accountEmail,
+    String? ageBand,
+    String? trustedContactName,
+    String? trustedContactPhone,
+    Map<String, int>? prayerOffsets,
   }) async {
+    final effectiveAge = ageBand ?? state.ageBand;
+    final forceLocalOnly = effectiveAge == 'under_13';
     state = state.copyWith(
       onboarded: onboarded,
       displayName: displayName,
@@ -152,8 +192,12 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
       arabicFont: arabicFont,
       niyyah: niyyah,
       whyIStudy: whyIStudy,
-      isGuest: isGuest,
-      accountEmail: accountEmail,
+      isGuest: forceLocalOnly ? true : isGuest,
+      accountEmail: forceLocalOnly ? '' : accountEmail,
+      ageBand: ageBand,
+      trustedContactName: trustedContactName,
+      trustedContactPhone: trustedContactPhone,
+      prayerOffsets: prayerOffsets,
     );
     await _store.setSettings({
       'onboarded': state.onboarded,
@@ -174,6 +218,10 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
       'why_i_study': state.whyIStudy,
       'is_guest': state.isGuest,
       'account_email': state.accountEmail,
+      'age_band': state.ageBand,
+      'trusted_contact_name': state.trustedContactName,
+      'trusted_contact_phone': state.trustedContactPhone,
+      'prayer_offsets_json': jsonEncode(state.prayerOffsets),
     });
   }
 
@@ -296,13 +344,10 @@ class PlannerNotifier extends StateNotifier<PlannerState> {
     required String prayerMethod,
     required String prayerMadhab,
     required bool ramadanMode,
+    Map<String, int> prayerOffsets = const {},
+    bool skipEidDays = true,
+    DateTime? startDate,
   }) async {
-    final blocked = OfflinePrayerService.buildBlockedWindows(
-      method: prayerMethod,
-      madhab: prayerMadhab,
-      ramadanMode: ramadanMode,
-    );
-
     final units = <String>[];
     for (final t in state.topics) {
       units.add(t['title'] as String);
@@ -317,7 +362,7 @@ class PlannerNotifier extends StateNotifier<PlannerState> {
     }
 
     final generated = <Map<String, dynamic>>[];
-    final today = DateTime.now();
+    final today = startDate ?? DateTime.now();
     final targetMins = (dailyHours * 60).round();
     const blockMins = 45;
     final dayStart = ramadanMode ? 330 : 360;
@@ -326,6 +371,16 @@ class PlannerNotifier extends StateNotifier<PlannerState> {
 
     for (var d = 0; d < 7; d++) {
       final date = today.add(Duration(days: d));
+      if (skipEidDays && OfflinePrayerService.isEidDay(date)) {
+        continue;
+      }
+      final blocked = OfflinePrayerService.buildBlockedWindows(
+        method: prayerMethod,
+        madhab: prayerMadhab,
+        ramadanMode: ramadanMode,
+        offsets: prayerOffsets,
+        date: date,
+      );
       final dateStr = date.toIso8601String().split('T').first;
       final dow = date.weekday - 1; // 0=Mon..6=Sun
       final dayBlocked = blocked

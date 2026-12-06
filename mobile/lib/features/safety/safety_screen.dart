@@ -109,6 +109,66 @@ class _SafetyScreenState extends ConsumerState<SafetyScreen> {
           ),
           const SizedBox(height: 12),
 
+          // Trusted contact card (saved strictly on device) if configured
+          if (settings.trustedContactName.trim().isNotEmpty || settings.trustedContactPhone.trim().isNotEmpty) ...[
+            Card(
+              color: const Color(0xFFF3EFE6),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(Icons.person_pin_circle, color: Color(0xFF1E6B4F)),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            settings.trustedContactName.trim().isNotEmpty
+                                ? 'Trusted Contact: ${settings.trustedContactName.trim()}'
+                                : 'Your Trusted Contact (Saved on Device)',
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (settings.trustedContactPhone.trim().isNotEmpty) ...[
+                      const SizedBox(height: 4),
+                      Text(settings.trustedContactPhone.trim()),
+                      const SizedBox(height: 10),
+                      Wrap(
+                        spacing: 8,
+                        children: [
+                          FilledButton.icon(
+                            onPressed: () async {
+                              final clean = settings.trustedContactPhone.replaceAll(RegExp(r'[^0-9+]'), '');
+                              if (clean.isNotEmpty) {
+                                await launchUrl(Uri.parse('tel:$clean'));
+                              }
+                            },
+                            icon: const Icon(Icons.call),
+                            label: Text('Call ${settings.trustedContactName.trim().isNotEmpty ? settings.trustedContactName.trim() : "Contact"}'),
+                          ),
+                          OutlinedButton.icon(
+                            onPressed: () async {
+                              final clean = settings.trustedContactPhone.replaceAll(RegExp(r'[^0-9+]'), '');
+                              if (clean.isNotEmpty) {
+                                await launchUrl(Uri.parse('sms:$clean'));
+                              }
+                            },
+                            icon: const Icon(Icons.sms),
+                            label: const Text('Message'),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
+
           // Generic fallback ALWAYS visible even offline or without DB helplines
           Card(
             color: const Color(0xFFFDECEC),

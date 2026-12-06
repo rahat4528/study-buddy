@@ -24,7 +24,15 @@ class _StressScreenState extends ConsumerState<StressScreen> {
 
   // Overwhelmed Islamic conversational flow
   final _overwhelmedController = TextEditingController();
-  ({String reply, List<String> steps, Map<String, dynamic>? ayah, Map<String, dynamic>? hadith, Map<String, dynamic>? dua, String lang})? _guidance;
+  ({
+    String reply,
+    List<String> steps,
+    Map<String, dynamic>? ayah,
+    Map<String, dynamic>? hadith,
+    Map<String, dynamic>? dua,
+    Map<String, dynamic>? tip,
+    String lang,
+  })? _guidance;
 
   // Dhikr counter
   int _dhikrCount = 0;
@@ -80,10 +88,19 @@ class _StressScreenState extends ConsumerState<StressScreen> {
     final direct = CrisisDetector.buildDirectGuidance(topic: topic, language: lang);
     final store = ref.read(localStoreProvider);
 
-    Map<String, dynamic>? pickByTag(List<Map<String, dynamic>> list) {
+    final inferredMood = switch (topic) {
+      'exam_anxiety' || 'overwhelm' => 'anxious',
+      'procrastination' || 'focus' => 'procrastinating',
+      'failure_or_low_grades' || 'consistency' => 'discouraged',
+      'burnout_rest' => 'tired',
+      _ => 'overwhelmed',
+    };
+
+    Map<String, dynamic>? pickByTagOrMood(List<Map<String, dynamic>> list) {
       for (final item in list) {
+        final moodTags = (item['mood_tags'] as List<dynamic>? ?? []).cast<String>();
         final tags = (item['tags'] as List<dynamic>? ?? []).cast<String>();
-        if (tags.contains(topic)) return item;
+        if (moodTags.contains(inferredMood) || tags.contains(topic)) return item;
       }
       return list.isNotEmpty ? list.first : null;
     }
@@ -92,9 +109,10 @@ class _StressScreenState extends ConsumerState<StressScreen> {
       _guidance = (
         reply: direct.reply,
         steps: direct.steps,
-        ayah: pickByTag(store.quranItems),
-        hadith: pickByTag(store.hadithItems),
-        dua: pickByTag(store.duaItems),
+        ayah: pickByTagOrMood(store.quranItems),
+        hadith: pickByTagOrMood(store.hadithItems),
+        dua: pickByTagOrMood(store.duaItems),
+        tip: pickByTagOrMood(store.articles),
         lang: lang,
       );
     });
@@ -198,6 +216,35 @@ class _StressScreenState extends ConsumerState<StressScreen> {
                                 ? _guidance!.hadith!['translation_bn'] as String
                                 : _guidance!.hadith!['translation_en'] as String),
                             Text('${_guidance!.hadith!['reference']}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                          ],
+                          if (_guidance!.tip != null) ...[
+                            const Divider(),
+                            Container(
+                              padding: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFF3EFE6),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    _guidance!.tip!['card_type'] == 'wellbeing_tip' ? 'Wellbeing tip' : 'Study tip',
+                                    style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(_guidance!.tip!['title'] as String? ?? '', style: const TextStyle(fontWeight: FontWeight.w600)),
+                                  Text(_guidance!.tip!['summary'] as String? ?? ''),
+                                ],
+                              ),
+                            ),
+                          ],
+                          if (settings.trustedContactName.trim().isNotEmpty) ...[
+                            const SizedBox(height: 8),
+                            Text(
+                              'Need someone to talk to? Consider messaging ${settings.trustedContactName.trim()} or visiting Safety Support.',
+                              style: const TextStyle(fontSize: 12, fontStyle: FontStyle.italic),
+                            ),
                           ],
                         ],
                       ),

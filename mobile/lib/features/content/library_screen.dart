@@ -16,11 +16,26 @@ class LibraryScreen extends ConsumerStatefulWidget {
 class _LibraryScreenState extends ConsumerState<LibraryScreen> {
   String _query = '';
   String? _selectedTag;
+  String? _selectedMood;
+
+  static const _moodOptions = [
+    'anxious',
+    'tired',
+    'discouraged',
+    'procrastinating',
+    'proud',
+    'grateful',
+    'overwhelmed',
+  ];
 
   bool _matches(Map<String, dynamic> item) {
     if (_selectedTag != null) {
       final tags = (item['tags'] as List<dynamic>? ?? []).cast<String>();
       if (!tags.contains(_selectedTag)) return false;
+    }
+    if (_selectedMood != null) {
+      final moods = (item['mood_tags'] as List<dynamic>? ?? []).cast<String>();
+      if (!moods.contains(_selectedMood)) return false;
     }
     if (_query.trim().isEmpty) return true;
     final q = _query.toLowerCase();
@@ -36,6 +51,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
 
     final quran = store.quranItems.where(_matches).toList();
     final hadith = store.hadithItems.where(_matches).toList();
+    final tips = store.articles.where(_matches).toList();
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.t('library'))),
@@ -79,8 +95,37 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
               ],
             ),
           ),
+          const SizedBox(height: 6),
+          SizedBox(
+            height: 40,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: ChoiceChip(
+                    label: const Text('All Moods'),
+                    selected: _selectedMood == null,
+                    onSelected: (_) => setState(() => _selectedMood = null),
+                  ),
+                ),
+                for (final mood in _moodOptions)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: ChoiceChip(
+                      label: Text(mood[0].toUpperCase() + mood.substring(1)),
+                      selected: _selectedMood == mood,
+                      onSelected: (_) => setState(() {
+                        _selectedMood = _selectedMood == mood ? null : mood;
+                      }),
+                    ),
+                  ),
+              ],
+            ),
+          ),
           Expanded(
-            child: (quran.isEmpty && hadith.isEmpty)
+            child: (quran.isEmpty && hadith.isEmpty && tips.isEmpty)
                 ? const Center(child: Text('No published items match your filter.'))
                 : ListView(
                     padding: const EdgeInsets.all(16),
@@ -183,6 +228,44 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                                       ),
                                     ],
                                   ),
+                                ],
+                              ),
+                            ),
+                          ),
+                      ],
+                      if (tips.isNotEmpty) ...[
+                        const SizedBox(height: 12),
+                        Text(
+                          'Practical Study & Wellbeing Tips (Non-Scripture)',
+                          style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                        ),
+                        const SizedBox(height: 8),
+                        for (final item in tips)
+                          Card(
+                            color: const Color(0xFFF3EFE6),
+                            margin: const EdgeInsets.only(bottom: 10),
+                            child: Padding(
+                              padding: const EdgeInsets.all(14),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Chip(
+                                    visualDensity: VisualDensity.compact,
+                                    backgroundColor: item['card_type'] == 'wellbeing_tip'
+                                        ? const Color(0xFFE7F1EC)
+                                        : const Color(0xFFE9E2D0),
+                                    label: Text(
+                                      item['card_type'] == 'wellbeing_tip' ? 'Wellbeing tip' : 'Study tip',
+                                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    item['title'] as String? ?? '',
+                                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(item['summary'] as String? ?? item['body'] as String? ?? ''),
                                 ],
                               ),
                             ),

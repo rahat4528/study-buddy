@@ -37,6 +37,7 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
     final todayTimes = OfflinePrayerService.computeDailyTimes(
       method: settings.prayerMethod,
       madhab: settings.prayerMadhab,
+      offsets: settings.prayerOffsets,
     );
 
     final totalPlanned = planner.planItems.length;
@@ -60,7 +61,10 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
                     'Hijri: ${OfflinePrayerService.currentHijriLabel()}${OfflinePrayerService.isRamadanHijri() ? ' (Ramadan Detected)' : ''}',
                     style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
                   ),
-                  const Text('Today’s Offline Prayer Schedule (No GPS sent to server)', style: TextStyle(fontSize: 12)),
+                  const Text(
+                    'Prayer times are calculated estimates. Adjust minute offsets in Settings; Eid days stay free automatically.',
+                    style: TextStyle(fontSize: 12),
+                  ),
                   const SizedBox(height: 6),
                   Wrap(
                     spacing: 8,
@@ -96,6 +100,7 @@ class _PlannerScreenState extends ConsumerState<PlannerScreen> {
                       prayerMethod: settings.prayerMethod,
                       prayerMadhab: settings.prayerMadhab,
                       ramadanMode: settings.ramadanMode,
+                      prayerOffsets: settings.prayerOffsets,
                     );
                     if (context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(

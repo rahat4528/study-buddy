@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'package:study_buddy/core/crypto/sync_crypto.dart';
 import 'package:study_buddy/core/l10n/app_localizations.dart';
@@ -110,32 +111,149 @@ class SettingsScreen extends ConsumerWidget {
             onChanged: (v) => notifier.update(notificationsEnabled: v),
             title: const Text('Local Study & Prayer Reminders'),
           ),
-          const Divider(height: 24),
           ListTile(
-            leading: const Icon(Icons.cloud_sync_outlined),
-            title: const Text('Opt-in AES-GCM Encrypted Sync'),
-            subtitle: const Text('Encrypts journal & mood data on-device before upload; server never sees plaintext'),
+            leading: const Icon(Icons.schedule),
+            title: const Text('Prayer Minute Offsets'),
+            subtitle: Text(
+              settings.prayerOffsets.isEmpty
+                  ? 'Prayer times are calculated estimates (0 min offset).'
+                  : 'Calculated estimates • Offsets: ${settings.prayerOffsets.entries.map((e) => '${e.key} ${e.value >= 0 ? '+${e.value}' : '${e.value}'}m').join(', ')}',
+            ),
+            trailing: const Icon(Icons.tune),
             onTap: () async {
-              final api = ref.read(apiClientProvider);
-              if (api.accessToken == null) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Using offline guest mode. Sign in during onboarding or settings to enable sync.')),
-                );
-                return;
-              }
-              final payload = {
-                'journal_entries': store.getList('journal', 'entries'),
-                'mood_checkins': store.getList('wellbeing', 'mood_checkins'),
-              };
-              final encrypted = await SyncCrypto.encryptPayload(data: payload, deviceKeyBytes: store.deviceAesKey);
-              final ok = await api.uploadEncryptedBlob('journal_and_mood', encrypted);
-              if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(ok ? 'Encrypted backup uploaded (AES-256-GCM).' : 'Sync failed (offline).')),
-                );
-              }
+              final draft = Map<String, int>.from(settings.prayerOffsets);
+              const prayers = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+              await showDialog<void>(
+                context: context,
+                builder: (ctx) => StatefulBuilder(
+                  builder: (ctx, setDlgState) => AlertDialog(
+                    title: const Text('Adjust Prayer Minute Offsets'),
+                    content: SingleChildScrollView(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Text('Prayer times are calculated estimates. Fine-tune if your local masjid differs.'),
+                          const SizedBox(height: 8),
+                          for (final p in prayers)
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(p),
+                                Row(
+                                  children: [
+                                    IconButton(
+                                      icon: const Icon(Icons.remove),
+                                      onPressed: () => setDlgState(() {
+                                        draft[p] = ((draft[p] ?? 0) - 1).clamp(-30, 30);
+                                      }),
+                                    ),
+                                    Text('${draft[p] ?? 0}m'),
+                                    IconButton(
+                                      icon: const Icon(Icons.add),
+                                      onPressed: () => setDlgState(() {
+                                        draft[p] = ((draft[p] ?? 0) + 1).clamp(-30, 30);
+                                      }),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                        ],
+                      ),
+                    ),
+                    actions: [
+                      TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Cancel')),
+                      FilledButton(
+                        onPressed: () async {
+                          await notifier.update(prayerOffsets: draft);
+                          if (ctx.mounted) Navigator.of(ctx).pop();
+                        },
+                        child: const Text('Save'),
+                      ),
+                    ],
+                  ),
+                ),
+              );
             },
           ),
+          ListTile(
+            leading: const Icon(Icons.person_pin_circle_outlined),
+            title: const Text('Trusted Contact (On Device Only)'),
+            subtitle: Text(
+              settings.trustedContactName.isEmpty
+                  ? 'Optional contact for one-tap Call/SMS on the Safety screen'
+                  : '${settings.trustedContactName} (${settings.trustedContactPhone})',
+            ),
+            trailing: const Icon(Icons.edit_outlined),
+            onTap: () async {
+              final nameCtrl = TextEditingController(text: settings.trustedContactName);
+              final phoneCtrl = TextEditingController(text: settings.trustedContactPhone);
+              await showDialog<void>(
+                context: context,
+                builder: (ctx) => AlertDialog(
+                  title: const Text('Trusted Contact (Saved Locally)'),
+                  content: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      TextField(controller: nameCtrl, decoration: const InputDecoration(labelText: 'Name')),
+                      const SizedBox(height: 8),
+                      TextField(
+                        controller: phoneCtrl,
+                        keyboardType: TextInputType.phone,
+                        decoration: const InputDecoration(labelText: 'Phone Number'),
+                      ),
+                    ],
+                  ),
+                  actions: [
+                    TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Cancel')),
+                    FilledButton(
+                      onPressed: () async {
+                        await notifier.update(
+                          trustedContactName: nameCtrl.text.trim(),
+                          trustedContactPhone: phoneCtrl.text.trim(),
+                        );
+                        if (ctx.mounted) Navigator.of(ctx).pop();
+                      },
+                      child: const Text('Save'),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+          const Divider(height: 24),
+          if (settings.isUnder13)
+            const ListTile(
+              leading: Icon(Icons.lock, color: Color(0xFF1E6B4F)),
+              title: Text('Under-13 Local-Only Mode'),
+              subtitle: Text('Cloud account, encrypted sync, and telemetry are disabled for users under 13.'),
+            )
+          else
+            ListTile(
+              leading: const Icon(Icons.cloud_sync_outlined),
+              title: const Text('Opt-in AES-GCM Encrypted Sync'),
+              subtitle: const Text('Encrypts journal & mood data on-device before upload; server never sees plaintext'),
+              onTap: () async {
+                final api = ref.read(apiClientProvider);
+                if (api.accessToken == null) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Using offline guest mode. Sign in during onboarding or settings to enable sync.')),
+                  );
+                  return;
+                }
+                final payload = {
+                  'journal_entries': store.getList('journal', 'entries'),
+                  'mood_checkins': store.getList('wellbeing', 'mood_checkins'),
+                };
+                final encrypted = await SyncCrypto.encryptPayload(data: payload, deviceKeyBytes: store.deviceAesKey);
+                final ok = await api.uploadEncryptedBlob('journal_and_mood', encrypted);
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(ok ? 'Encrypted backup uploaded (AES-256-GCM).' : 'Sync failed (offline).')),
+                  );
+                }
+              },
+            ),
           ListTile(
             leading: const Icon(Icons.system_update_outlined),
             title: const Text('Check Verified Content Pack Update'),
@@ -201,6 +319,27 @@ class SettingsScreen extends ConsumerWidget {
             leading: Icon(Icons.privacy_tip_outlined),
             title: Text('Privacy Policy'),
             subtitle: Text('Zero ads, zero trackers, zero GPS upload. Journals are encrypted at rest.'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.feedback_outlined),
+            title: const Text('Send Anonymous Feedback'),
+            subtitle: const Text('Opens an optional email draft with zero account or device identifiers'),
+            onTap: () async {
+              final uri = Uri(
+                scheme: 'mailto',
+                path: 'feedback@studybuddy.app',
+                query: 'subject=Study%20Buddy%20Anonymous%20Feedback&body=App%20feedback%20(no%20personal%20identifiers%20included):',
+              );
+              final opened = await launchUrl(uri);
+              if (!opened && context.mounted) {
+                await Clipboard.setData(const ClipboardData(text: 'feedback@studybuddy.app'));
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Email feedback@studybuddy.app copied to clipboard.')),
+                  );
+                }
+              }
+            },
           ),
           const ListTile(
             leading: Icon(Icons.verified_outlined),
